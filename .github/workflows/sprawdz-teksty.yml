@@ -1,0 +1,28 @@
+name: Sprawdź teksty
+
+# Pilnuje, żeby w pull requestach nie zmieniano kolumn „klucz" i „angielski" —
+# tłumacze wypełniają tylko kolumnę „polski".
+
+on:
+  pull_request:
+    paths:
+      - 'tlumaczenie/**.csv'
+
+jobs:
+  sprawdz:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Ustaw Pythona
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sprawdź kolumny klucz/angielski
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref }}
+        run: python .github/sprawdz_teksty.py
