@@ -1,0 +1,18 @@
+# Pliki tymczasowe systemu i edytorów (żeby nie trafiały do repo tłumaczeń)
+
+# Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# macOS
+.DS_Store
+
+# Pliki blokady Excela / LibreOffice przy otwartym CSV
+~$*
+.~lock.*#
+
+# Pliki tymczasowe
+*.tmp
+*.bak
+*~
