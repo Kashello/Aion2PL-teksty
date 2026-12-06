@@ -36,11 +36,12 @@ def _rows(text):
 
 
 def changed_csv_files(base):
-    out = _run('git', 'diff', '--name-only', '--diff-filter=d', f'{base}...HEAD', '--', f'{PREFIX}*.csv')
+    # Pliki leżą w podfolderach kategorii (tlumaczenie/questy/…), więc bierzemy cały folder i filtrujemy .csv.
+    out = _run('git', 'diff', '--name-only', '--diff-filter=d', f'{base}...HEAD', '--', PREFIX)
     if out.returncode != 0:
         print(out.stderr, file=sys.stderr)
         sys.exit(2)
-    return [line for line in out.stdout.splitlines() if line.strip()]
+    return [line for line in out.stdout.splitlines() if line.strip().lower().endswith('.csv')]
 
 
 def base_text(base, path):
