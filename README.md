@@ -1,2 +1,44 @@
-# Aion2PL-tlumaczenie
-Teksty AION 2 do tłumaczenia na polski (pliki CSV) — projekt Aion2PL by Kashello
+# Aion2PL-teksty
+
+Teksty z gry **AION 2** do tłumaczenia na polski — część projektu **Aion2PL by Kashello**.
+
+Tutaj każdy może pomóc w tłumaczeniu: baza gry jest podzielona na pliki CSV, które otwierają się
+jako tabela i edytuje wprost w przeglądarce.
+
+## 📂 Gdzie są teksty
+
+Wszystkie pliki do tłumaczenia leżą w folderze
+**[`tlumaczenie/`](https://github.com/Kashello/Aion2PL-teksty/tree/main/tlumaczenie)**.
+
+Każdy plik `AION2PL-baza-*.csv` to jedna część bazy (jest ich wiele, każdy mały, żeby dało się go
+otworzyć i edytować na GitHubie). Weź jedną część, przetłumacz i odeślij.
+
+## ✍️ Jak tłumaczyć
+
+1. Wejdź do folderu [`tlumaczenie/`](https://github.com/Kashello/Aion2PL-teksty/tree/main/tlumaczenie)
+   i otwórz wybrany plik `.csv` — wyświetli się jako tabela.
+2. Kliknij ołówek (**Edit this file**) i wpisuj polski tekst w kolumnie **polski**.
+   Nie zmieniaj kolumn **klucz** ani **angielski**.
+3. Zachowaj znaczniki z oryginału, np. `{0}`, `<b>`, `%s`, oraz prawdziwe znaki nowej linii.
+4. Na dole strony wybierz **Propose changes** → **Create pull request**.
+
+Nie musisz brać całego pliku naraz — możesz wypełnić choćby kilka wierszy.
+
+## 📝 Kolumny
+
+| Kolumna | Opis |
+| --- | --- |
+| `klucz` | identyfikator tekstu w grze — **nie zmieniaj** |
+| `angielski` | oryginał z gry — **nie zmieniaj** |
+| `polski` | tutaj wpisz tłumaczenie |
+| `uwagi` | miejsce na komentarz (opcjonalnie) |
+
+## 🔗 Linki
+
+- Repozytorium tekstów: <https://github.com/Kashello/Aion2PL-teksty>
+- Folder z plikami: <https://github.com/Kashello/Aion2PL-teksty/tree/main/tlumaczenie>
+- Launcher spolszczenia: <https://github.com/Kashello/Aion2PL-launcher>
+
+---
+
+Projekt społecznościowy, nieoficjalny, niezwiązany z NCSOFT.
