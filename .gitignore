@@ -16,3 +16,33 @@ desktop.ini
 *.tmp
 *.bak
 *~
+
+# Sekrety — NIGDY nie commitować do publicznego repo
+# (klucze, hasła, tokeny, certyfikaty, dane logowania)
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.pfx
+*.p12
+*.keystore
+*.jks
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*.ppk
+secrets.*
+secret.*
+*secret*
+*password*
+*haslo*
+*credentials*
+*token*
+*apikey*
+*api_key*
+auth.json
+.netrc
+.npmrc
+
