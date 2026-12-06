@@ -1,4 +1,46 @@
 ﻿klucz,angielski,polski,uwagi
+NpcTalk_F48A970A29464AED9562383FB370DE96_cv_text,A proving ground for your ascension.,Pole próby twojego Wzniesienia.,
+NpcTalk_E258170771904572A047A8D4D9BEA802_cv_text,"You'll find communication towers at <QK>Migzatu Brigade Base</>. Luteros and I have the coordinates, we just need you to destroy them.",Wieże komunikacyjne znajdziesz w <QK>bazie Brygady Migzatu</>. Luteros i ja mamy współrzędne. Musisz je tylko zniszczyć.,Mówi: Caelid (mężczyzna)
+NpcTalk_F2AB2B5A20FC4642BAB4765A8882CCC9_cv_text,"Damn it, there are patrols around every corner! Let's take em' out.","Cholera, na każdym kroku są patrole! Wykończmy ich.",Mówi: Nania (kobieta)
+NpcTalk_1262231B33674ECABD05F1634D3CFEA0_cv_text,"Phew, most of this can be salvaged. Supply will still be tight but it'll keep us going a while longer.","Uff, większość z tego da się uratować. Zapasów nadal będzie mało, ale wystarczą nam na trochę dłużej.",
+NpcTalk_BDB52573028D46DEA183594F2DFF04D7_cv_text,I am AION's ego and your guide. I will lead you on the path of Ascension.,Jestem ego AION-u i twoim przewodnikiem. Poprowadzę cię ścieżką Wzniesienia.,
+NpcTalk_8C1AC84F67F741FC9045C503D667F7A8_cv_text,"How are you feeling? You look healthy enough on the outside, at least.",Jak się czujesz? Przynajmniej z wyglądu nic ci nie jest.,Mówi: Nania (kobieta)
+NpcTalk_BF8FA80E2F5B4402B92362048CE42DDA_cv_text,There's a Windstream nearby that connects straight to the Forward Base.,"W pobliżu znajduje się strumień wiatru, który prowadzi prosto do Bazy Wypadowej.",
+NpcTalk_27F3DD9FBB0645BAA41B4A8C02F08A33_cv_text,"Okay, let's see what's left. We need these supplies.","Dobra, zobaczmy, co zostało. Potrzebujemy tych zapasów.",
+NpcTalk_52486EA3BDF44A00807E63E41BF28882_cv_text,Explosives are set. Eat this!,Ładunki wybuchowe są gotowe. Masz za swoje!,
+NpcTalk_27312317985F48AA9E2491BDB55D6E04_cv_text,"I'm trusting you on this one, {pcname}.","Tym razem zdaję się na ciebie, {pcname}.",Mówi: Caelid (mężczyzna)
+NpcTalk_7EA07293E27749ADBAC32A81280AE82C_cv_text,Stop looking around and come over here.,Przestań się rozglądać i chodź tutaj.,
+NpcTalk_9785B97468824B6D8591244269FB8A55_cv_text,Now!,Teraz!,Mówi: Nania (kobieta)
+NpcTalk_135B4AA63554464798A03A8565DCD566_cv_text,There will be a lot of Balaur in the Brigade Supply Depot. Let's take out those Kobolds first and then search for the supplies.,"W składnicy zaopatrzenia brygady będzie mnóstwo Balaurów. Najpierw wykończmy te Koboldy, a potem poszukajmy zaopatrzenia.",Mówi: Nania (kobieta)
+NpcTalk_824500A9D1EC4E27ACEF463B0B3BA656_cv_text,I've been hit by shrapnel... *chuckle* Taken out by my own bomb...,Odłamek mnie trafił... *chichot* Załatwiła mnie moja własna bomba...,
+NpcTalk_2A591C2B18CA4702BADC147B3F725BA7_cv_text,I hear you're looking for gear?,"Słyszę, że szukasz ekwipunku?",
+NpcTalk_E3C6D1B456D84A36A682EBCE615466D3_cv_text,"Reawaken your true strength as a Daeva, previously forgotten.",Odzyskaj zapomnianą niegdyś prawdziwą siłę Daevy.,
+NpcTalk_CA11D037F3D946EF959227705758C474_cv_text,"First, grab some gear from <QK>Arisel</>. I'll be waiting in front of the Forward Base, so don't dawdle.","Najpierw zdobądź trochę ekwipunku u <QK>Arisel</>. Będę czekać przed bazą wypadową, więc się nie ociągaj.",
+NpcTalk_C9CA44FAE95A4D7EA134BD877BC7DB65_cv_text,"{pcname}... Got it. Since we'll be spending some time together, we should at least exchange names.","{pcname}... Rozumiem. Skoro spędzimy razem trochę czasu, powinniśmy przynajmniej wymienić się imionami.",Mówi: Nania (kobieta)
+NpcTalk_B15E5D0A562A4A11984F12323692E1E3_cv_text,What? You escaped from Ishtar Fortress? How did you know where to find us?,"Co? Udało ci się uciec z twierdzy Ishtar? Skąd wiesz, gdzie nas znaleźć?",
+NpcTalk_306FDC67F14B4CFF9B395310F1C7C640_cv_text,Robin is full of praise for you. I'm glad Hithanya brought you to us.,"Robin nie szczędzi ci pochwał. Cieszę się, że Hithanya przyprowadziła cię do nas.",Mówi: Nania (kobieta)
+NpcTalk_6576E0BA60DB4F9EB666E0F067FADECF_cv_text,Look for a nest over there. I'll stay here and see what I can do for our comrade.,"Poszukaj tam gniazda. Zostanę tutaj i zobaczę, co mogę zrobić dla naszego towarzysza.",Mówi: Nania (kobieta)
+NpcTalk_E7FFE4B03B92465C802F90A8C8E0B01D_cv_text,"As meaningful as that is, it's high time we leave this island. Our goal will soon be within reach.","Choć to ważne, najwyższy czas opuścić tę wyspę. Wkrótce nasz cel będzie w zasięgu ręki.",Mówi: Nania (kobieta)
+NpcTalk_F938565ED98A4B26B89736F64F032E34_cv_text,Oh? You passed the test and ascended? Now you can truly be called a complete Daeva.,O? Udało ci się przejść próbę i wznieść się? Teraz jesteś już Daevą w pełnym tego słowa znaczeniu.,Mówi: Nania (kobieta)
+NpcTalk_48D4685986EA48068ED6E412C9DF8136_cv_text,"It's a simple procedure. If you are a Daeva capable of using Odyle, the <QK>Kibelisk will react</> and bind with you.","To prosta procedura. Jeśli jako Daeva potrafisz posługiwać się energią Odyle, <QK>Kibelisk zareaguje</> i zwiąże się z tobą.",
+NpcTalk_93E515A0ADD5425986D6CAD865C7BA9C_cv_text,This hiding spot of mine just happens to be a supply storage. We should be able to find some in here.,Akurat w mojej kryjówce znajduje się magazyn zaopatrzenia. Powinniśmy znaleźć tu trochę zapasów.,
+NpcTalk_D3A5E54D4A51405A858497337307F9FE_cv_text,Tell him I sent you. He'll explain everything.,"Powiedz mu, że cię przysłałam. Wszystko ci wyjaśni.",Mówi: Nania (kobieta)
+NpcTalk_B144B7D532354E5982076B9EAC3EE3C5_cv_text,"For now, let's just focus on grabbing the Drakana and getting out. Worrying only wastes time.",Na razie skupmy się na zabraniu Drakany i wydostaniu się stąd. Martwienie się tylko marnuje czas.,Mówi: Nania (kobieta)
+NpcTalk_CD327CB9E1C6433CBBAD08F471583236_cv_text,"...Captain, aren't we asking too much from someone who's not even a member of our legion?","...Kapitanie, czy nie wymagamy zbyt wiele od kogoś, kto nawet nie należy do naszego legionu?",Mówi: Hithanya (kobieta)
+NpcTalk_69AD1BE3F87B44DBAE6FCC59DF1B91D7_cv_text,We're in big trouble...,Jesteśmy w poważnych tarapatach...,
+NpcTalk_EE4C885AECEA421894CBAC9271586F3F_cv_text,Here! Over here!,Tutaj! Tędy!,
+NpcTalk_872698366E8546AFB6280417EA7B801A_cv_text,"The whole area was filled with a mysterious Odyle aura, with a single Elim still standing tall protecting it.","Cały ten obszar wypełniała tajemnicza aura Odyle, a ochronę nad nim sprawował jeden Elim, który wciąż stał wyprostowany.",
+NpcTalk_7C29D163A76445EA84143A61135A0BAE_cv_text,You have become a complete Daeva. I can feel it.,Jesteś już Daevą w pełnym tego słowa znaczeniu. Czuję to.,
+NpcTalk_6CF8060DC02443649DCA8CAFA4D1EF5B_cv_text,The advance team should be inside the supply depot. Let's join them.,Grupa zwiadowcza powinna być w magazynie zaopatrzeniowym. Dołączmy do nich.,Mówi: Nania (kobieta)
+NpcTalk_3FE10A0E837A44828C4CB5CE56C1437C_cv_text,"Unfortunately, we don't really have the capacity to help you right now. We're in the middle of an operation.","Niestety, nie możemy ci teraz pomóc. Jesteśmy w trakcie operacji.",Mówi: Nania (kobieta)
+NpcTalk_85C44F14688046B4B0BDD06057A0C991_cv_text,"Even then, isn't that too much for a single person?","Nawet biorąc to pod uwagę, to nie za dużo jak na jedną osobę?",Mówi: Hithanya (kobieta)
+NpcTalk_45F206AFE17443AF8DB104FE2DECE975_cv_text,"...Got it, let's be quick.","...Rozumiem, pospieszmy się.",
+NpcTalk_70C35C2D7E4E4076A35CFBA983C33945_cv_text,"Thank you, I'll leave it to you.","Dziękuję, zdaję się na ciebie.",
+NpcTalk_2E065853B52A4F358E04ACC2FCF11E68_cv_text,Kerubar swarmed around the supplies... *cough*,Kerubary obsiadły zapasy... *kaszel*,
+NpcTalk_2D4BEB85B18841EA84BA7ABA8F08BECE_cv_text,Identify yourself!,Przedstaw się!,
+NpcTalk_CBD01A1469AA4A71AB0B0183BE1B4ADD_cv_text,"You can find one in that chest over there. Change your clothes while you're at it, too.",Znajdziesz go w tamtej skrzyni. Przy okazji się przebierz.,
+NpcTalk_37CA33123CD5494A878E13F61D313635_cv_text,There's an alarm device. I'll set up one of the Drakana bombs here!,Jest tu urządzenie alarmowe. Podłożę tutaj jedną z bomb Drakany!,
+NpcTalk_67311DEC40BF44F498A6505E08D6F197_cv_text,"Quick, there's no time to waste.","Szybko, nie ma czasu do stracenia.",Mówi: Nania (kobieta)
 NpcTalk_A08B797FC39C45049F68275E21163486_cv_text,"Hmm, your injury is quite severe. What happened?","Hmm, twoje obrażenia są dość poważne. Co się stało?",
 NpcTalk_F1EB1C1F18CE4A5B991F197E872B5ECF_cv_text,We'd better hurry. Let's meet at the Forward Base right away.,Lepiej się pospieszmy. Spotkajmy się od razu w Bazie Wypadowej.,Mówi: Caelid (mężczyzna)
 NpcTalk_37BD8C4BC2794909912FCB5FDA487975_cv_text,"All right, you can count on me. Come on, {pcname}.","Dobrze, możesz na mnie liczyć. Chodź, {pcname}.",Mówi: Nania (kobieta)
@@ -1926,42 +1968,3 @@ NpcTalk_CDBCFCC7AAC948C28997FA4B94FE7BF1_cv_text,We must eliminate nearby threat
 NpcTalk_549EFFCC878244E8B7579DC9D75970BA_cv_text,Holyaul said the only option is to steal the key from Aulamus.,"Holyaul powiedział, że jedynym wyjściem jest ukraść klucz Aulamusowi.",
 NpcTalk_FB9E1EBCC4BE46D59C127CC12EE5C5C3_cv_text,It must be Reda! Butterflies are Kaisinel's symbol.,To musi być Reda! Motyle są symbolem Kaisinela.,
 NpcTalk_B508E42839BD43F9B990EF1506BA5600_cv_text,We cannot give her any more time... We must get our hands on the Core with all haste.,Nie możemy dać jej więcej czasu... Musimy jak najszybciej zdobyć rdzeń.,
-NpcTalk_3537DFC6440A4243887D4F847BE0D668_cv_text,It's safe to say you're more than ready to take on the Abyss. It just so happens an <QK>Abyss Portal</> has opened in the Garden of the Illusion God.,"Można śmiało powiedzieć, że masz już wszystko, by stawić czoła Otchłani. Akurat w Ogrodzie Boga Iluzji otworzył się <QK>Portal Otchłani</>.",
-NpcTalk_5E73862B59FF47B6BC4B7021A5DDCD4B_cv_text,Gather the materials from <QK>Kobolds</> around the outskirts of the fortress. They're easier to deal with than the Krall.,Zbierz materiały od <QK>Koboldów</> w okolicach obrzeży twierdzy. Łatwiej sobie z nimi poradzić niż z Krallami.,Mówi: Cecilia (kobieta)
-NpcTalk_D1FE9CA4877D4891A7B8914A5B6D9505_cv_text,"It won't be easy, but at least we now know for certain that the Cores holding the Empyrean Lords' power can truly be found!","To nie będzie łatwe, ale przynajmniej mamy teraz pewność, że można odnaleźć rdzenie, w których zamknięta jest moc władców Empyreum!",
-NpcTalk_3FA47CB91794450E8F06ABC5F72FF623_cv_text,Allowing a hypocrite driven by avarice to lay his hands on the Core? Ha! Don't make me laugh!,"Pozwolić, by obłudnik kierowany chciwością położył łapy na rdzeniu? Ha! Nie rozśmieszaj mnie!",Mówi: Reda (kobieta)
-NpcTalk_74AEB9CAA4EA4F318A556480CC73A3F3_cv_text,"Close the gates behind you, krak!","Zamknij za sobą bramy, krak!",
-NpcTalk_4D44F7685D764BB2B3F7F198B8817950_cv_text,Laciphiel! I am Notos Legionnaire Kepillia!,"Laciphiel! Jestem Kepillia, legionistka Notos!",
-NpcTalk_3B0BF809601B44B688933F1D2BF3712E_cv_text,"Unfortunately, even I know nothing about this key. And even if I did, I would be forbidden to tell.","Niestety, nawet ja nic nie wiem o tym kluczu. A nawet gdybym wiedział, nie wolno byłoby mi o tym mówić.",
-NpcTalk_8D04D4227429400389BA7BA672C4AB3A_cv_text,Thank you for retrieving the belongings. I'm sorry to keep asking favors with nothing to offer in return.,"Dziękuję za odzyskanie rzeczy. Przepraszam, że wciąż proszę cię o przysługi, nie mając nic w zamian do zaoferowania.",
-NpcTalk_28E10DC0007045F6A7EB29276AA7E897_cv_text,Yes... Zumion Temple was attacked by Meslamtaeda... We were all submerged...,Tak... Świątynia Zumion została zaatakowana przez Meslamtaedę... Wszyscy zostaliśmy zalani...,
-NpcTalk_2F041FAC36784C9BA8B77B24E2AF30D0_cv_text,I'll transform into a Kobold and scout the insides. I'll try to find the location of the Power Tower as soon as possible.,Przemienię się w kobolda i zbadam wnętrze. Postaram się jak najszybciej znaleźć lokalizację Wieży Mocy.,Mówi: Nania (kobieta)
-NpcTalk_5A9DB10B9D8443289E3E855138A712E8_cv_text,But this is an Astin Mercenaries' trading post. For traces of Aullaeu magic to be here...,Ale to placówka handlowa najemników Astin. Ślady magii Aullaeu w takim miejscu...,Mówi: Caelid (mężczyzna)
-NpcTalk_5E4BC4A1B12144889B3F26E140CAEC32_cv_text,I've created a medium that will help apply illusion magic to you all. Only thing that's left is deciding what to do with this magic.,"Stworzyłam medium, które pomoże wam nałożyć magię iluzji. Pozostaje tylko zdecydować, co zrobić z tą magią.",Mówi: Cecilia (kobieta)
-NpcTalk_F254F7F0956A42A49432753DAE5250EE_cv_text,"Enough hole-digging, Dymones. It's your turn to do your part now.","Dość kopania dołów, Dymones. Teraz twoja kolej, żeby zrobić swoje.",Mówi: Caelid (mężczyzna)
-NpcTalk_74997001D642413BA3F4C50FB57A7991_cv_text,It is broken after losing the power of the Illusion.,Jest zniszczony – utracił moc Iluzji.,
-NpcTalk_B742EE02E6614AA1890C642F9DFDDC79_cv_text,I was hit by a spell... *cough* All I ever wanted... was to return dignity to our tribe...,"Trafiło mnie zaklęcie... *kaszel* Wszystko, czego pragnąłem... to przywrócić godność naszemu plemieniu...",
-NpcTalk_C4E02DE3D8FE447894AB0D045AFABD5F_cv_text,"I wonder... If they react to the presence of illusion magic, it shouldn't take long at all.","Kto wie... Jeśli reagują na obecność magii iluzji, nie powinno to długo potrwać.",Mówi: Caelid (mężczyzna)
-NpcTalk_50629D03817F4A639030B3B6B1285F28_cv_text,"And of Reda's making, there is no longer any doubt of that.","A co do tego, że to dzieło Redy, nie ma już żadnych wątpliwości.",
-NpcTalk_5904DE1664CB4EDEA0998CF9B59E4644_cv_text,It has been a long and arduous journey.,To była długa i wyczerpująca podróż.,
-NpcTalk_F17212C81A804FCD89C38F778C89B59E_cv_text,"Who did this, nyerk!?","Kto to zrobił, nyerk!?",
-NpcTalk_2636107E83C14B9795A4C5859C596CBC_cv_text,"I'll return to the captain and Hithanya for now. Luteros, accompany Phernos.","Na razie wrócę do kapitana i Hithanyi. Luterosie, towarzysz Phernosowi.",Mówi: Nania (kobieta)
-NpcTalk_3CA3DB1DD99846F291BB4D61943D5924_cv_text,Successor of AION's will. I shall open the path of the Daevanion to you.,Następco woli AION-u. Otworzę przed tobą ścieżkę Daevanionu.,
-NpcTalk_49D44DEB2DF542298F4BD6E8A2E1F875_cv_text,We'll regroup at the Southern Shugo Station.,Zbierzemy się ponownie na Południowej Stacji Shugo.,Mówi: Caelid (mężczyzna)
-NpcTalk_A53F97A2610049199F111423A95F0D1C_cv_text,Found animal leather. It does not look useful.,Znaleziono skórę zwierzęcą. Nie wygląda na przydatną.,
-NpcTalk_22DA5ED2CCEA460496DA765327CDEBD5_cv_text,"Yes, <QK>Laveis</> disappeared too. That's around the same time the rifts started appearing.","Tak, <QK>Laveis</> też zniknęła. Stało się to mniej więcej wtedy, gdy zaczęły pojawiać się szczeliny.",
-NpcTalk_7DC310DC80E0453DB85E58A9B1A67740_cv_text,"But before that, there's something you should know. While scouting, I discovered signs of Balaur movement.","Ale zanim do tego przejdziemy, musisz wiedzieć o czymś jeszcze. Podczas zwiadu odkryłem ślady ruchów Balaurów.",Mówi: Caelid (mężczyzna)
-NpcTalk_5F72E7F6343A44CC80FF12E7D4A4A6AA_cv_text,"Hurry, it's dangerous!","Pospiesz się, to niebezpieczne!",Mówi: Hithanya (kobieta)
-NpcTalk_26CCC1408959446AA1088CD4A45EBC7D_cv_text,The <QK>Illusion Cavaliers</> should know where Kaisinel's Core is hidden. We need to find them.,"<QK>Rycerze Iluzji</> powinni wiedzieć, gdzie ukryto rdzeń Kaisinela. Musimy ich znaleźć.",
-NpcTalk_9858C1117A4248B981870CC858297D93_cv_text,There's only one task left before heading to the altar.,Przed wyruszeniem do ołtarza zostało nam już tylko jedno zadanie.,
-NpcTalk_9ED567B7D0EA474492C5DFED715C1390_cv_text,"Have you reached the Command Post? I'll begin the distraction, then.",Czy udało się dotrzeć do posterunku dowodzenia? W takim razie zacznę odwracać ich uwagę.,Mówi: Caelid (mężczyzna)
-NpcTalk_9DDFB890C6784FF4A0C513E6F24BC038_cv_text,"You can't say something like that so casually, Hithanya. <QK>Verteron Fortress</> is in ruins. It's a <QK>Balaur den</> now.","Nie możesz tak o tym mówić, Hithanyo. <QK>Twierdza Verteron</> leży w ruinach. Teraz to <QK>siedlisko Balaurów</>.",
-NpcTalk_1A5B1281096147819391B7D0ADFC117C_cv_text,"Captain, I have something to say.","Kapitanie, mam coś do powiedzenia.",Mówi: Nania (kobieta)
-NpcTalk_7BE7916624A445BFB55887F293085BF6_cv_text,"That seems to be the entrance, according to the statues.",Według posągów to właśnie jest wejście.,
-NpcTalk_82F317ECCD53454584E5C3D189241A92_cv_text,"Fine, fine! I'll go! But you're coming with me! We need to move carefully.","Dobra, dobra! Już idę! Ale ty idziesz ze mną! Musimy zachować ostrożność.",
-NpcTalk_3F6A62D067E043CC9B13F33B9E524B23_cv_text,Are you okay? Did you find Odyle?,Wszystko w porządku? Udało ci się znaleźć Odyle?,Mówi: Nania (kobieta)
-NpcTalk_FA0E8A45060C4AC59A6D8E9B38470949_cv_text,We don't have to fight them all! Just focus on Aulamus!,Nie musimy walczyć ze wszystkimi! Skup się tylko na Aulamusie!,
-NpcTalk_FC11EACE51A1401DB795069AB99EEA71_cv_text,"Ah! {pcname}, I was worried after hearing from the Captain, so I ran ahead. You're going to help us gather Odyle, right?","Ach! {pcname}, zaniepokoiłam się, gdy usłyszałam od kapitana, co się stało, więc pobiegłam przodem. Pomożesz nam zebrać Odyle, prawda?",Mówi: Nania (kobieta)
-NpcTalk_0110D53CB94143EBBAF83B8B67FDB915_cv_text,Bring the mission report as well.,Przynieś też raport z misji.,Mówi: Nania (kobieta)
-NpcTalk_9B9C6A5AD11142B6852A602705D2DF55_cv_text,"They are running low on supplies, but if you provide them with what they need, they may be willing to reciprocate.","Kończą im się zapasy, ale jeśli dostarczysz im to, czego potrzebują, mogą zechcieć się odwdzięczyć.",
-NpcTalk_55C5FF74615B45D29DEDCD7ECCEA37AA_cv_text,It shouldn't cause major issues.... I hope.,Nie powinno to spowodować poważnych problemów... Mam nadzieję.,Mówi: Caelid (mężczyzna)

@@ -1,4 +1,45 @@
 ﻿klucz,angielski,polski,uwagi
+NpcTalk_027136B09BFC4BF886109F9FB9472EFE_cv_text,"Got it. Minos, get the wounded back to base. We'll go after the Fossa.","Rozumiem. Minosie, zabierz rannych do bazy. Zajmiemy się Fossa.",Mówi: Hithanya (kobieta)
+NpcTalk_405D86C1F9BB437FBE4A4A4C099FD616_cv_text,Don't throw your life away for nothing. Caelid doesn't care about any of us.,Nie rzucaj życia na marne. Caelidowi nie zależy na żadnym z nas.,
+NpcTalk_08DFAAFA39634B1287AEBC9BEC4148A1_cv_text,"Thank you, nyerk!","Dziękuję, nyerk!",
+NpcTalk_33580285E0534A03BE3BC90FA28F3D1A_cv_text,There is nothing to open the door with. Search more elsewhere.,"Nie ma niczego, czym można by otworzyć drzwi. Poszukaj gdzie indziej.",
+NpcTalk_09FAE3FA26F14E7B98E7B92BE7D42AB1_cv_text,The altar for the trial is <QK>inside Sacrifice's Rest</>. I'll go ahead. Come when you're ready.,"Ołtarz próby znajduje się <QK>wewnątrz Miejsca spoczynku ofiary</>. Pójdę przodem. Dołącz, gdy będzie ci pasować.",
+NpcTalk_0C39E4DC3DC64A67BFC07417425432FF_cv_text,What is it?,O co chodzi?,
+NpcTalk_00D4861B6F584C0181886B9870440281_cv_text,"Whoa whoa whoa, calm down. Don't kill me! I-I'm a Daeva, same as you!","Hej, hej, spokojnie! Nie zabijaj mnie! J-jestem Daevą, tak jak ty!",
+NpcTalk_89575BC8472D4077AB6625211508B9E9_cv_text,Tell Captain Caelid if you like. I don't care. I'd rather take the punishment than go berserk when I see those Illusion Cavaliers again.,"Możesz powiedzieć kapitanowi Caelidowi, jeśli chcesz. Nic mnie to nie obchodzi. Wolę przyjąć karę, niż znów wpaść w szał na widok tych Rycerzy Iluzji.",
+NpcTalk_F4F1E6F613E74257A72E8C55BF83E115_cv_text,"D-Daeva... That human was no legionnaire... The real legionnaire came later to pick up the prisoner, nyerk...","D-Daevo... Tamten człowiek nie był legionistą... Prawdziwy legionista przyszedł później odebrać więźnia, nyerk...",
+NpcTalk_3A85815A6C804B4DB756C390B91CEEC5_cv_text,"What's with that suspicious look, nyerk? Aha! Yes, you must be curious what a legendary Shugo-of-all-trades is doing out here!","Co to za podejrzliwe spojrzenie, nyerk? Aha! Tak, pewnie zastanawiasz się, co tu robi legendarny Shugo od wszystkiego!",
+NpcTalk_1159E447D9904C81BD210A6A98339E8C_cv_text,"None other than Dari, the legendary Shugo-of-all-trades!","Nikt inny jak Dari, legendarny Shugo od wszystkiego!",
+NpcTalk_A545A1C1E96D400581091586926FABCF_cv_text,There was nothing wrong with the procedures. We made no mistakes. That... was the <QK>result of successful</> dark magic.,Z procedurami wszystko było w porządku. Nie popełniliśmy żadnych błędów. To... był <QK>rezultat udanej</> czarnej magii.,
+NpcTalk_72D2BC0DCB4240F39E7BC946213CE18D_cv_text,That isn't why I said it.,Nie dlatego to powiedziałem.,Mówi: Caelid (mężczyzna)
+NpcTalk_4E8DB16517C24FF480D50BAC887B80B2_cv_text,"Everyone, we're leaving! Follow me!","Wszyscy, ruszamy! Za mną!",
+NpcTalk_27E7F39BC2D7463FB66DA5C6C78806F8_cv_text,{pcname}! Just who I was looking for. Great timing!,{pcname}! Właśnie ciebie szukałam. Świetnie się składa!,Mówi: Nania (kobieta)
+NpcTalk_12136AAA99E847B8A545C49F5FB9F539_cv_text,What do you mean? Are you letting him off again?,Co masz na myśli? Znowu mu odpuszczasz?,Mówi: Nania (kobieta)
+NpcTalk_AC4D9044D58D4AEAB2E8B13119F1AF0F_cv_text,"Then we'll look for a way to disable the Egia. Once we do, we'll destroy them quickly and get out.","W takim razie poszukamy sposobu na unieszkodliwienie Egii. Gdy nam się uda, szybko je zniszczymy i się stąd wydostaniemy.",Mówi: Nania (kobieta)
+NpcTalk_AB809B1FA0594F4FA0EDA911ED1FB341_cv_text,And I have to say I agree. I'll get the wounded safely back to the outpost.,"Muszę przyznać, że się zgadzam. Bezpiecznie odprowadzę rannych do placówki.",
+NpcTalk_3C51804EA4FB4E8A8E6B799FDCEE71EF_cv_text,"Still, it doesn't mean I'll forgive you.","Co nie znaczy, że ci wybaczę.",
+NpcTalk_41AF8E6E12CC4E068837D52215061DEA_cv_text,"Wait... are you with the Dawn Legion, by any chance? I've heard a lot about you. Mind giving me a hand?",Zaczekaj... czy przypadkiem należysz do Legionu Świtu? Dużo o tobie słyszałam. Pomożesz mi?,
+NpcTalk_0FD20D5DC6BF4596B3CBCE0D70CF48F2_cv_text,"No, no, no... This is bad...","Nie, nie, nie... To źle...",
+NpcTalk_25261CD615414F29B78F2406E5951007_cv_text,Hand over everything before we force you to.,"Oddajcie wszystko, zanim was do tego zmusimy.",
+NpcTalk_830B8272B2AA42E5B237C441D5706380_cv_text,"When we Daeva die, we return to Odyle. But creatures that don't become Odyle sometimes leave behind crystals like this instead.","Kiedy my, Daevy, umieramy, wracamy do Odyle. Ale stworzenia, które nie stają się Odyle, czasem zamiast tego zostawiają po sobie takie kryształy.",Mówi: Hithanya (kobieta)
+NpcTalk_7438BC8E96D545DC89A5DB516499725E_cv_text,Over here!,Tędy!,
+NpcTalk_D445AEE7B47F4DAE9592999B08E025DA_cv_text,"But this is still way better than those Wind Breeze Merchants with no safety assurances, nyerk!","Ale i tak jest o niebo lepiej niż u tych Kupców Wietrznej Bryzy, którzy nie dają żadnych gwarancji bezpieczeństwa, nyerk!",
+NpcTalk_97FF4F93276441498184ABBF4AF1AF19_cv_text,"Their historical value, their strength and duty... Vanished...","Ich wartość historyczna, siła i poczucie obowiązku... Przepadły...",
+NpcTalk_E90510D3A65C4AB0A30C71A678803AFA_cv_text,"""Birdbrain"" will mean the Aullaeu, nyerk. ""Beneath the wing joint""? That's not so easy...","„Ptasim móżdżkiem” będzie Aullaeu, nyerk. A „pod stawem skrzydła”? To już nie takie łatwe...",
+NpcTalk_D258BE8FD6B34FF2B3E4E6BFE6F60A46_cv_text,"*sigh* Fine, enough talk.","*wzdycha* Dobra, dosyć gadania.",
+NpcTalk_D992C80192324898B3B2E3A9161142BB_cv_text,"*pant* You remember that cave nearby we recently stole— I mean, found, nyerk?","*dyszy* Pamiętasz tę pobliską jaskinię, którą ostatnio ukradliśmy— to znaczy, znaleźliśmy, nyerk?",
+NpcTalk_213D1FA41F084831966FC61570FCBF4D_cv_text,"We're right by the road, so it charged in out of nowhere. Since Kaidros was so fond of it, we tried to capture it alive... which only made things worse.","Jesteśmy tuż przy drodze, więc nagle na nas zaszarżował. Kaidros tak go lubił, że próbowaliśmy schwytać go żywcem... co tylko pogorszyło sprawę.",
+NpcTalk_1511EA01786A4CCF828DD0B72DA125B6_cv_text,"Nothing happened in this cave today, understand?","Dziś w tej jaskini nic się nie wydarzyło, rozumiesz?",
+NpcTalk_1DB8156F88684D0E8A72DEA7A7B6A161_cv_text,What's going on? I'll come over there... Urk!,Co się dzieje? Zaraz tam przyjdę... Uch!,Mówi: Caelid (mężczyzna)
+NpcTalk_E6AD9178F8734CD3B7C9B825DA596E3E_cv_text,I can't even ask why he took on such a reckless mission.,"Nie mogę nawet zapytać, dlaczego podjął się tak lekkomyślnej misji.",Mówi: Hithanya (kobieta)
+NpcTalk_42DACC890BAA4A35A7FA5D4FE9F39245_cv_text,"They really do look ancient. Just as Priest Estian said, they are guarding against any intruders.","Naprawdę wyglądają na pradawnych. Tak jak mówił kapłan Estian, pilnują, by żaden intruz się nie przedostał.",
+NpcTalk_F548E7BA77684717AACEF583E2027BE4_cv_text,"Hepallin told me the details. You're turning into a Kobold again, huh?","Hepallin opowiedział mi, jak było. Znowu zmieniasz się w Kobolda, co?",Mówi: Cecilia (kobieta)
+NpcTalk_AA60B54CD2884BD6808FC18905A030A3_cv_text,"Finally, some real stew.",Nareszcie prawdziwy gulasz.,
+NpcTalk_50B455812D7A4ADBA6AC93183878329D_cv_text,Recovered the stolen supplies. Return them to Kai.,Odzyskano skradzione zapasy. Zwróć je Kaiowi.,
+NpcTalk_C2D82061A8C64F6A9CCCD75A3A364345_cv_text,"Ahem... Is... Is that so...? Well, there was a lot going on...","Echem... Czy... Czyżby...? Cóż, sporo się działo...",
+NpcTalk_8AB899D258D14BE4A8005D94C6EC11A7_cv_text,So why did I call you for help? Oh! Right! I think I've created something! A substance that can replace Odyle!,"Więc po co prosiłam cię o pomoc? Ach! Racja! Chyba coś stworzyłam! Substancję, która może zastąpić Odyle!",
+NpcTalk_949D8D236E6F4B338D1470C7D62136DD_cv_text,"Oh, {pcname}. Nothing serious, just losing my mind over supply logistics.","Och, {pcname}. Nic poważnego, po prostu tracę głowę przez logistykę zaopatrzenia.",
+NpcTalk_35D9A1E7F58C4606856CEA7D803EEC66_cv_text,None of us will receive salvation!,Nikt z nas nie dostąpi zbawienia!,
 NpcTalk_FF2DD9FB239D488292B6AD18270B2071_cv_text,I'll meet you at Dundu's Rest!,Spotkamy się w Odpoczynku Dundu!,Mówi: Nania (kobieta)
 NpcTalk_5778270C765E443A97FF3470DCC8C462_cv_text,"The situation's terrible, as expected. *cough* We need to hurry up and get an antidote...","Sytuacja jest fatalna, jak można się było spodziewać. *kaszlnięcie* Musimy się pospieszyć i zdobyć antidotum...",
 NpcTalk_3C9555E698434E9B875DF045046A22FD_cv_text,"So, everyone's here. You remember the plan, right? The two of us will enter from the front, and Dymones will enter from the rear.","No dobrze, wszyscy już są. Pamiętacie plan, prawda? We dwoje wejdziemy od frontu, a Dymones wejdzie od tyłu.",Mówi: Caelid (mężczyzna)
@@ -2486,66 +2527,3 @@ NpcTalk_7F8DE04D73A14BDBB90C9691D02C4E08_cv_text,"Ugh. Since it's come to this, 
 NpcTalk_340A5D9C72654A4BBB89AA7B138E4BA4_cv_text,"Over here. The steps are broken, so we'll need to jump down.","Tędy. Schody są zniszczone, więc musimy zeskoczyć.",Mówi: Nemon (kobieta)
 NpcTalk_DF55B7BA1812497284DDBDFE46570CA0_cv_text,The villagers have gone insane!,Wieśniacy oszaleli!,
 NpcTalk_6D07C1DF4F7D43BAA87FC4CCA042B53E_cv_text,I am... I... Aaaarrghh!,Ja... Ja... Aaaarrghh!,
-NpcTalk_742686EFABDA41E29053C3E41EBC9B5C_cv_text,These garbage Daeva...,Te parszywe Daevy...,
-NpcTalk_F495647A2A314FDE99E6B413492550BC_cv_text,...Zumion... I have succumbed to pain once again.,...Zumion... znów poddałem się bólowi.,
-NpcTalk_83AF2DEEAF3C4FB59B1D064B4261BB87_chat_title,"Ugh, I'm bored...","Ugh, ale nuda...",
-NpcTalk_572286EF364C4CCA8A8AFCE53443F161_cv_text,Dread the wrath of the Balaur...,Drżyjcie przed gniewem Balaurów...,
-NpcTalk_C1BE3C22C4E041369B02552741C359AD_cv_text,"... Yes, you're right. It's too soon to say. There could be survivors, like Reuben we met in Altgard.","... Tak, masz rację. Za wcześnie, by to stwierdzić. Mogli przeżyć jacyś ocalali, jak Reuben, którego spotkaliśmy w Altgard.",Mówi: Nemon (kobieta)
-NpcTalk_1B6DDFB4546B4FEBB061B727CF365278_cv_text,Mumu! Who is the Skurv losing focus?,Mumu! Który Skurv traci koncentrację?,
-NpcTalk_0484F1D1CE8A4AC8A24A566236E81931_cv_text,"Chloris delivers the final blow to the staggering boss.
-Chloris confirms that the Lepharist won't be returning and then speaks to the PC.
-As Chloris tries to shake hands with the PC, a resonance occurs (Asahr's voice is heard like noise).
-Returning to reality, the scene ends with Moru and Chloris minions seemingly getting water.","Chloris zadaje ostatni cios chwiejącemu się bossowi.
-Chloris potwierdza, że Lepharysta już nie wróci, po czym zwraca się do postaci gracza.
-Gdy Chloris próbuje uścisnąć dłoń postaci gracza, dochodzi do rezonansu (głos Asahra słychać jak szum).
-Po powrocie do rzeczywistości scena kończy się, gdy sługusy Moru i Chloris zdają się nabierać wody.",
-NpcTalk_AD80736190834344BE14D746D720C42D_cv_text,"So, will you assist me in defeating Vamana?",A więc pomożesz mi pokonać Vamanę?,
-NpcTalk_8238CF1178B04FBEB9A47DE9C97ED4E7_cv_text,Be careful! They seem strong!,Uważaj! Wyglądają na silnych!,Mówi: Ulgorn (mężczyzna)
-NpcTalk_F52D3A5D56854DCEABD93CD7E47C34E3_cv_text,Those who seek treasure... shall die...!,"Ci, którzy szukają skarbów... zginą...!",
-NpcTalk_1A9EE6775A554938B3DD64DF80B3EE5A_cv_text,You cannot save Atreia. Surrender to me.,Nie zdołasz ocalić Atreję. Poddaj mi się.,
-NpcTalk_465D16D89D2B42519F6C3D4F934654B4_cv_text,How did you get in here?,Jak udało ci się tu dostać?,
-NpcTalk_C5D4B08F04364E9B908E21A27D864F30_cv_text,It's all over... You're too late!,Wszystko skończone... Jest już za późno!,
-NpcTalk_818214679473424A9226FE3AC26A94D0_cv_text,I won't forgive any who interfere!,"Nie wybaczę nikomu, kto mi przeszkodzi!",
-NpcTalk_5D3F024FFF0E43D5A57D45F341009E48_cv_text,Now I will return to my rightful seat in the order. *chuckle* All thanks to Zikel's grace.,Teraz powrócę na należne mi miejsce w Zakonie. *chichot* Wszystko dzięki łasce Zikela.,
-NpcTalk_54537FF7DFFD4AE48E2EF6CABEC6FF32_cv_text,"Everything here is for Atheron, who transcends all!","Wszystko tutaj służy Atheronowi, który góruje nad wszystkimi!",
-NpcTalk_76EEECB37E444B459BE7D2C48754A06A_cv_text,"Kuruk! No! Must protect, Dratona...!",Kuruk! Nie! Muszę chronić Dratonę...!,
-NpcTalk_8A8F1BA1466C4684997E2D4E39AB1C55_cv_text,When will Lord Zikel answer our call...?,Kiedy Lord Zikel odpowie na nasze wezwanie...?,
-NpcTalk_1B0B25FD77564B1D987A3DC11A13C3EC_cv_text,"Based on what the records say, they haven't secured the Artifact yet.","Z zapisów wynika, że wciąż nie zdobyli Artefaktu.",Mówi: Chloris (kobieta)
-NpcTalk_9B2657AEDBF443F0AD5C79FF7402FA5E_cv_text,The nightmare is far stronger than you think.,"Koszmar jest o wiele potężniejszy, niż myślisz.",
-NpcTalk_F3900F15BDC345C5A3D6EFAE5FA32F51_cv_text,Where are you going?,Dokąd idziesz?,Mówi: Pelleir (kobieta)
-NpcTalk_AD54CC178152474B92A28DF7CB76FF38_cv_text,Not bored...,Nie nudzę się...,
-NpcTalk_6C3670FBB03B4AE49A8520DD3D6B6DF3_cv_text,We must find the Warding Feather.,Musimy znaleźć Pióro Ochrony.,
-NpcTalk_2F4E3FB68EB14F2BB1A55C3F2466E867_cv_text,Resonate with the Fragment of Sacrifice.,Wejdź w rezonans z Fragmentem Poświęcenia.,
-NpcTalk_B8014D298D224F88A1810545DC1A4B51_cv_text,What's this? Pests!,Co to? Szkodniki!,
-NpcTalk_430ED53C5A7A43DD8156F8D43B7023BC_cv_text,What a delightful greeting.,Cóż za urocze powitanie.,Mówi: Nemon (kobieta)
-NpcTalk_19049D5818DC49809245253C97185E8F_cv_text,Hurry up and get rid of them!,Pospieszcie się i pozbądźcie się ich!,
-NpcTalk_F1569515410C4A57A9E10B412BAA4AA8_chat_title,You'll never open this door without me!,Beze mnie nigdy nie otworzysz tych drzwi!,
-NpcTalk_0E470E0CD31D47CC8F0030E1BDBCDC38_cv_text,I'm going to be rich!,Będę bogaty!,
-NpcTalk_FB40D234E345403B938E609D0796189E_cv_text,Open the door and face her Abyss.,Otwórz drzwi i staw jej Czeluści czoła.,
-NpcTalk_105CEE3FB44C452A9295A862F53512BD_cv_text,"I'll kill you right here, right now!",Zabiję cię tu i teraz!,Mówi: Nemon (kobieta)
-NpcTalk_8AB902E28EFD49D98071BB97A591F105_cv_text,Keep a close eye on the Shugo! Ridiculous!,Miej Shugo na oku! Co za bzdura!,
-NpcTalk_FD237809C57540D8AFAF6CBD6546FE1B_cv_text,Who's that...?,Kto to...?,
-NpcTalk_10A0504CE41F4539BC510EBEE2E01F44_cv_text,The device needs to be on its way...,Urządzenie musi być już w drodze...,
-NpcTalk_176CEBFCE40D48449520FD414F352476_cv_text,How dare you defile the sacred name of Lord Zikel!,Jak śmiesz kalać święte imię Lorda Zikela!,
-NpcTalk_0B7FF5EFBF364A1F8C2DB512A9E1EE9B_cv_text,Let's go inside.,Wejdźmy do środka.,Mówi: Nemon (kobieta)
-NpcTalk_6DC19F8545A94FBEA17FF8CD236994E6_cv_text,What's all this noise?,Co to za hałasy?,
-NpcTalk_F98CFFEE03DD4E9296EE03818416073C_cv_text,"Again and again, they repeat the battle from the day the Bulwark was raised...","Wciąż na nowo odtwarzają bitwę z dnia, w którym wzniesiono Bastion...",
-NpcTalk_3E9890C0FB3843D1A7A3ED2BDBA7C278_cv_text,Did you look inside the book? I couldn't even read it.,Udało ci się zajrzeć do księgi? Mnie nie udało się jej nawet przeczytać.,
-NpcTalk_A9F8A56C02DF429C892348CFB1B47B2D_cv_text,"Let's go inside, {pcname}!","Wejdźmy do środka, {pcname}!",
-NpcTalk_486972914C9F4825B91BE95F9F6B08FB_cv_text,"I must protect Musein's precious books, Keru.","Muszę chronić cenne księgi Museina, Keru.",
-NpcTalk_9A696841799E411BBAE4F8305B4738B0_cv_text,Why am I still suffering...?,Dlaczego wciąż cierpię...?,
-NpcTalk_A397E8CC60F844B290FC3814D3236848_cv_text,What are you doing? Tie them up properly!,Co ty wyprawiasz? Zwiąż ich porządnie!,
-NpcTalk_2C0B4696AD094460A895A64F8742BCB6_cv_text,There are too many eggs...,Jest za dużo jaj...,
-NpcTalk_EEF1DD4410C64570B8AACD10940E98BB_cv_text,So scary!,Ale straszne!,
-NpcTalk_FF13103884EB454082738705869CDD53_cv_text,You dare defy... the Dragon Lord!,Śmiesz się sprzeciwiać... Smoczemu Władcy!,
-NpcTalk_5E3B8989BADF4EB8A856436B75E762BC_cv_text,Grab them!,Łapać ich!,
-NpcTalk_BC215C5A22C74F6F89F5ACA1316F324B_cv_text,Then give up now! There's a bunch of crazy water spirits inside guarding the place!,"To poddaj się już teraz! W środku jest cała masa szalonych wodnych duchów, które pilnują tego miejsca!",
-NpcTalk_EE8C76A4949348548FAD09C520F4047C_cv_text,"They are empty shells, souls stolen. Death will be a mercy.","To puste skorupy, skradziono im dusze. Śmierć będzie dla nich wybawieniem.",Mówi: Nemon (kobieta)
-NpcTalk_9B80DCEEDAF34C219B6FA63D0BE2C1C1_cv_text,"Hey, relax. I always keep my word.","Hej, spokojnie. Zawsze dotrzymuję słowa.",
-NpcTalk_F08F78139BE44D7CB4D72D8DED8B2277_cv_text,Be careful. We don't know what's inside.,"Uważaj. Nie wiemy, co jest w środku.",Mówi: Chloris (kobieta)
-NpcTalk_D39B0CD2AA954B2CA7C665AED3265022_cv_text,"When you open your eyes, fulfill your duties alongside your companions.","Gdy otworzysz oczy, wypełniaj swoje obowiązki u boku towarzyszy.",
-NpcTalk_1496FF75B6CF43008F727B150AC6C01C_cv_text,Atreia can no longer bind the spirits!,Atreia nie może już więzić duchów!,
-NpcTalk_0008CA055A0543CB96449549CDCE9671_cv_text,Let's hurry.,Pospieszmy się.,Mówi: Ulgorn (mężczyzna)
-NpcTalk_370B9172D31841258CEA4DC88CF943F9_cv_text,Who let you in here?,Kto cię tu wpuścił?,
-NpcTalk_8D8336DEB0D14DF29A81BA778551B9DC_cv_text,What should I have for dinner tonight...?,Co dziś zjeść na kolację...?,
-NpcTalk_546C4FEB428C4DDB9AAE012219CFE314_cv_text,Obtained <QK>Damage Tolerance increase</> effect.,Otrzymano efekt <QK>zwiększenia odporności na obrażenia</>.,

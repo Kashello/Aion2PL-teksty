@@ -1,4 +1,47 @@
 ﻿klucz,angielski,polski,uwagi
+NpcTalk_A3387721A1384BDF8F7F0178E053C017_cv_text,"Are you aware that Yustiel vanished and the Life Daeva dispersed, nyerk? Hmm? You look disappointed. Hear me out first.","Wiesz, że Yustiel zniknęła, a Daevy Życia się rozproszyły, nyerk? Hmm? Widzę rozczarowanie na twojej twarzy. Najpierw mnie wysłuchaj.",
+NpcTalk_50BBE91C975647E0A248CB3F234E5EC4_cv_text,A cutscene to play here.,W tym miejscu powinna zostać odtworzona scenka przerywnikowa.,Mówi: Chloris (kobieta)
+NpcTalk_EBFA6B4ABA774E69B118964D1F26A890_cv_text,She said she owed us one and that we should come to Eiron Hill later.,"Powiedziała, że jest nam winna przysługę i że powinniśmy później przyjść na Wzgórze Eiron.",Mówi: Nania (kobieta)
+NpcTalk_8A09F37B9115415A9518740C22E5D9F0_cv_text,This is of no concern to me. I will head back first. Do what you wish.,"To nie moja sprawa. Wracam. Róbcie, co chcecie.",
+NpcTalk_0B13DE524D5E4E83B60F2B59E3CD2471_cv_text,"Whew, we can finally take a breather, nyerk. Hmm? You're asking about the map?","Uff, wreszcie możemy odetchnąć, nyerk. Hmm? Pytasz o mapę?",
+NpcTalk_1BB6776728D445D68FF55181BD4CAA79_cv_text,"Everyone's worried, so I should get up already. But before that... there's something I want to say.","Wszyscy się martwią, więc powinnam już wstać. Ale zanim to zrobię... chcę coś powiedzieć.",Mówi: Chloris (kobieta)
+NpcTalk_448D75E11B5649339E6579FE14A0B2C9_cv_text,Let's check it now.,Sprawdźmy ją teraz.,Mówi: Nania (kobieta)
+NpcTalk_B4D56F57C3294351BB4A142987B5D962_cv_text,Empyrean Lord Yustiel was taken by the Balaur and then vanished. We tried to rescue her but failed.,"Władczyni Empyreum Yustiel została pojmana przez Balaurów, a potem zniknęła. Próbowaliśmy ją uratować, ale nam się nie udało.",
+NpcTalk_7FA3F1FA33EC4C0CA8E7C7D4535806A6_cv_text,Then let's just smash through! It's not like there'd be any use knocking politely.,To po prostu przebijmy się siłą! Grzeczne pukanie i tak nic by nie dało.,
+NpcTalk_267DD43070C14977AF07698D1F298DA7_cv_text,"Eek! I'll leave the rest to you, nyerk!","Eek! Resztę zostawiam tobie, nyerk!",
+NpcTalk_2C36C59B976F4E269A5322898E749F53_cv_text,This way. Let's go!,Tędy. Ruszajmy!,Mówi: Chloris (kobieta)
+NpcTalk_6351F2A1BD7B48BCAF923A07C57F2E54_cv_text,...So we can just pass through the drainage channel?,...Czyli możemy po prostu przejść kanałem odpływowym?,
+NpcTalk_886B16113D63451093FA30516A2E3854_cv_text,"We're just preparing for the worst! It's mutually beneficial, nyerk! Mutually!","Po prostu przygotowujemy się na najgorsze! To korzystne dla obu stron, nyerk! Dla obu!",
+NpcTalk_77C4A0A1B7564E1C94A709DF683A0BE9_cv_text,I can't risk losing my companions by exposing their identities. Just making an introduction is a huge risk.,Nie mogę ryzykować utraty towarzyszy przez ujawnienie ich tożsamości. Nawet samo przedstawienie ich komuś wiąże się z ogromnym ryzykiem.,Mówi: Chloris (kobieta)
+NpcTalk_296347A600A840C1B632638FD08087AD_cv_text,...Inherit...,...Dziedzictwo...,
+NpcTalk_81EAADC34C2143B3B930C1FB06036B13_cv_text,"What just happened, nyerk?!","Co tu się właśnie stało, nyerk?!",
+NpcTalk_72844C0546054BE7BD3CF4D3569D57FE_cv_text,"I-I don't want to die, nyerk!","J-ja nie chcę umierać, nyerk!",
+NpcTalk_F474FE6FF8F440B7BE669733581B7D70_cv_text,Hmm... Then our odds are slim. They captured Nania and me even if it was when we let our guard down.,"Hmm... W takim razie nasze szanse są niewielkie. Pojmali Nanię i mnie, choć stało się to, gdy straciliśmy czujność.",Mówi: Caelid (mężczyzna)
+NpcTalk_04E798E86EAE40B999A8A78FC3ECE2D3_cv_text,We need information about the Life Daeva.,Potrzebujemy informacji o Daevach Życia.,
+NpcTalk_D951687A5FD4437BA9E88E567B0F1C14_cv_text,Leave that to me! I was starting to feel claustrophobic after being cooped up underground for so long.,Zostaw to mnie! Po tak długim czasie pod ziemią zaczynało mi brakować przestrzeni.,
+NpcTalk_BD8EDB4819E14FA4898F3C25BB5CE723_cv_text,"Whatever the details, you're stronger now, right? Good! You'll be a big help when we try to get past the Bulwark.","Niezależnie od szczegółów, teraz masz więcej siły, prawda? Świetnie! Bardzo nam pomożesz, gdy spróbujemy przedostać się za Bastion.",
+NpcTalk_7E11FB5E346140CE86AD73EC760322BE_cv_text,Yes. One thing's certain. That voice will lead us to the Artifact!,Tak. Jedno jest pewne. Ten głos zaprowadzi nas do Artefaktu!,Mówi: Chloris (kobieta)
+NpcTalk_8F17D210BB4B4C6B885D63328151F1D0_cv_text,"*sigh* I need to get back to Hakran soon, but... no progress is no good.","*wzdycha* Niedługo muszę wracać do Hakrana, ale... brak postępów to nic dobrego.",
+NpcTalk_9C258918458A4D40A8C4E4C915545809_cv_text,There is no point in dragging this out. Where are the Life Daeva?,Nie ma sensu tego przeciągać. Gdzie są Daevy Życia?,
+NpcTalk_854C184942DB43ADA33EACBDEA50F2E9_cv_text,Careful now. Let's proceed slowly.,Ostrożnie. Idźmy powoli.,Mówi: Nania (kobieta)
+NpcTalk_D2F6FB5E21074C67AB0CA202AE76A7AD_cv_text,Looks like some nasty guys are nearby. Let's stay sharp and check the area.,"Wygląda na to, że w pobliżu kręcą się jakieś podejrzane typy. Zachowajmy czujność i sprawdźmy okolicę.",Mówi: Nania (kobieta)
+NpcTalk_9910B7B6187F49AC9591A1413DF2F146_cv_text,"...If that's your wish, I'll go on ahead. Just promise me you'll still be here to see me keep my word.","...Jeśli takie jest twoje życzenie, pójdę przodem. Obiecaj tylko, że nadal tu będziesz, kiedy wrócę po to, by dotrzymać słowa.",Mówi: Chloris (kobieta)
+NpcTalk_7A1A925CFBDC4CB08753AF82635DA018_cv_text,Wait... Something's not right.,Czekaj... Coś jest nie tak.,
+NpcTalk_3CF9E0C10FD04CED8327977CBA591351_cv_text,I'll make you my experiment!,Zrobię z ciebie obiekt eksperymentu!,
+NpcTalk_B6FD0C7446884DF8A8E0C90EE0D34F20_cv_text,Toya...? Was there a Shugo by that name among those we rescued?,Toya...? Czy wśród uratowanych był Shugo o takim imieniu?,Mówi: Nania (kobieta)
+NpcTalk_84B848FE5D5B47EA848D7B35472D7D72_cv_text,"Whew! Th-thank you, nyerk.","Uff! D-dziękuję, nyerk.",
+NpcTalk_2ECEE4BA301F4889B307E2D9DE2CB0F9_cv_text,*sigh* I hope he was just mistaken. Let's go.,"*wzdycha* Mam nadzieję, że się pomylił. Chodźmy.",
+NpcTalk_C414C628A6AC4836BA400A50EDDF34AD_cv_text,Try activating it again!,Spróbuj ponownie go aktywować!,
+NpcTalk_BD80974DD49F447687CDEC543562E51D_cv_text,Then get up. It is your job to stand up and guide us down the road ahead.,Więc wstań. Twoim zadaniem jest podnieść się i poprowadzić nas dalszą drogą.,
+NpcTalk_FCC3AD98FDB047C0BFAF91AFBA84F6C1_cv_text,Seems to be a report on an experiment to create an artificial god.,Wygląda na raport z eksperymentu mającego stworzyć sztucznego boga.,
+NpcTalk_32CDE864F7EB44B697A092298EB6A6FC_cv_text,Do you think that voice is relevant to the Artifact?,"Myślisz, że ten głos ma związek z Artefaktem?",
+NpcTalk_71AAFEBD94C340A1947BF111D5D94A84_cv_text,I'm Chloris. I operate in Eltnen as part of an anti-Lepharist faction.,Jestem Chloris. Działam w Eltnen w ramach frakcji przeciwnej Lepharystom.,Mówi: Chloris (kobieta)
+NpcTalk_FDACA7B3D3D2427EABBB04F4C9E47195_cv_text,"*sigh* {pcname}, maybe that's why the Artifact chose you.","*wzdycha* {pcname}, może właśnie dlatego Artefakt cię wybrał.",Mówi: Chloris (kobieta)
+NpcTalk_966F33E53539446B872BB32F62A5F4EE_cv_text,"We're digging toward the drainage channel. Once it's done, we'll go through the drainage to get to the research center.","Drążymy tunel w stronę kanału odpływowego. Gdy będzie gotowy, przejdziemy kanałem do centrum badawczego.",Mówi: Chloris (kobieta)
+NpcTalk_D8F81EEA163942FBBF580705003C43E2_cv_text,You mean the same hill those suspicious figures occupy? This Chloris doesn't sound that trustworthy.,"Masz na myśli to samo wzgórze, które zajmują te podejrzane postacie? Ta Chloris nie brzmi zbyt wiarygodnie.",
+NpcTalk_73954B8F0C274A7BA5F7A6790F147055_cv_text,Let's get out of here fast before the Lepharists start chasing us.,"Wynośmy się stąd szybko, zanim Lepharyści zaczną nas ścigać.",
+NpcTalk_D61A997FB2924B5FBD532DF7F435F4A7_cv_text,"What are you doing, {pcname}?!","Co robisz, {pcname}?!",Mówi: Nania (kobieta)
+NpcTalk_C57F6C08ABA640F6B3D0F872D2A80634_cv_text,I'll dispose of you first. Then I'll take my time to examine it thoroughly.,Najpierw się was pozbędę. Potem spokojnie ją sobie obejrzę.,
 NpcTalk_5EF741EED9B040279B1A4205E30BB61A_cv_text,Do you think we can trust Chloris?,"Myślisz, że możemy zaufać Chloris?",Mówi: Caelid (mężczyzna)
 NpcTalk_C0897D598C604391AF43DD21497E0956_cv_text,The Artifact is probably at the place with the most Lepharists. We just need to slip into the gap they leave.,"Artefakt pewnie znajduje się tam, gdzie jest najwięcej Lepharystów. Musimy tylko wślizgnąć się w lukę, którą zostawią.",Mówi: Chloris (kobieta)
 NpcTalk_F70CD5D3EE7B4A8A880FD5FDEF2F2CEA_cv_text,"You defeated that terrifying brute... You're incredible, nyerk!","Udało ci się pokonać tego przerażającego draba... Niesamowite, nyerk!",
@@ -2023,45 +2066,3 @@ NpcTalk_F258C2FF379642A9A3F595F26D54E27D_cv_text,"Welcome back, {pcname}! I see 
 NpcTalk_D2D58E2542714549A7B86552A022FF37_cv_text,"Go ask Nania for permission to stay. If she doesn't allow it, we'll kick you out.","Idź poprosić Nanię o pozwolenie na pobyt. Jeśli się nie zgodzi, wyrzucimy cię.",
 NpcTalk_7B9E46A396944B6CB205FE1E51E3BE1E_cv_text,Nothing of any use. Let's look elsewhere.,Nic przydatnego. Poszukajmy gdzie indziej.,Mówi: Nania (kobieta)
 NpcTalk_EE8E365A1DF844AD8C3A435CC5DE0922_cv_text,"On the other hand, if you've had your bio-energy extracted by the Balaur and become a <QK>Sura</>, the soldiers will deal with you.","Z drugiej strony, jeśli Balaurzy wydobyli już z ciebie bioenergię i doszło do przemiany w <QK>Surę</>, żołnierze się tobą zajmą.",
-NpcTalk_F48A970A29464AED9562383FB370DE96_cv_text,A proving ground for your ascension.,Pole próby twojego Wzniesienia.,
-NpcTalk_E258170771904572A047A8D4D9BEA802_cv_text,"You'll find communication towers at <QK>Migzatu Brigade Base</>. Luteros and I have the coordinates, we just need you to destroy them.",Wieże komunikacyjne znajdziesz w <QK>bazie Brygady Migzatu</>. Luteros i ja mamy współrzędne. Musisz je tylko zniszczyć.,Mówi: Caelid (mężczyzna)
-NpcTalk_F2AB2B5A20FC4642BAB4765A8882CCC9_cv_text,"Damn it, there are patrols around every corner! Let's take em' out.","Cholera, na każdym kroku są patrole! Wykończmy ich.",Mówi: Nania (kobieta)
-NpcTalk_1262231B33674ECABD05F1634D3CFEA0_cv_text,"Phew, most of this can be salvaged. Supply will still be tight but it'll keep us going a while longer.","Uff, większość z tego da się uratować. Zapasów nadal będzie mało, ale wystarczą nam na trochę dłużej.",
-NpcTalk_BDB52573028D46DEA183594F2DFF04D7_cv_text,I am AION's ego and your guide. I will lead you on the path of Ascension.,Jestem ego AION-u i twoim przewodnikiem. Poprowadzę cię ścieżką Wzniesienia.,
-NpcTalk_8C1AC84F67F741FC9045C503D667F7A8_cv_text,"How are you feeling? You look healthy enough on the outside, at least.",Jak się czujesz? Przynajmniej z wyglądu nic ci nie jest.,Mówi: Nania (kobieta)
-NpcTalk_BF8FA80E2F5B4402B92362048CE42DDA_cv_text,There's a Windstream nearby that connects straight to the Forward Base.,"W pobliżu znajduje się strumień wiatru, który prowadzi prosto do Bazy Wypadowej.",
-NpcTalk_27F3DD9FBB0645BAA41B4A8C02F08A33_cv_text,"Okay, let's see what's left. We need these supplies.","Dobra, zobaczmy, co zostało. Potrzebujemy tych zapasów.",
-NpcTalk_52486EA3BDF44A00807E63E41BF28882_cv_text,Explosives are set. Eat this!,Ładunki wybuchowe są gotowe. Masz za swoje!,
-NpcTalk_27312317985F48AA9E2491BDB55D6E04_cv_text,"I'm trusting you on this one, {pcname}.","Tym razem zdaję się na ciebie, {pcname}.",Mówi: Caelid (mężczyzna)
-NpcTalk_7EA07293E27749ADBAC32A81280AE82C_cv_text,Stop looking around and come over here.,Przestań się rozglądać i chodź tutaj.,
-NpcTalk_9785B97468824B6D8591244269FB8A55_cv_text,Now!,Teraz!,Mówi: Nania (kobieta)
-NpcTalk_135B4AA63554464798A03A8565DCD566_cv_text,There will be a lot of Balaur in the Brigade Supply Depot. Let's take out those Kobolds first and then search for the supplies.,"W składnicy zaopatrzenia brygady będzie mnóstwo Balaurów. Najpierw wykończmy te Koboldy, a potem poszukajmy zaopatrzenia.",Mówi: Nania (kobieta)
-NpcTalk_824500A9D1EC4E27ACEF463B0B3BA656_cv_text,I've been hit by shrapnel... *chuckle* Taken out by my own bomb...,Odłamek mnie trafił... *chichot* Załatwiła mnie moja własna bomba...,
-NpcTalk_2A591C2B18CA4702BADC147B3F725BA7_cv_text,I hear you're looking for gear?,"Słyszę, że szukasz ekwipunku?",
-NpcTalk_E3C6D1B456D84A36A682EBCE615466D3_cv_text,"Reawaken your true strength as a Daeva, previously forgotten.",Odzyskaj zapomnianą niegdyś prawdziwą siłę Daevy.,
-NpcTalk_CA11D037F3D946EF959227705758C474_cv_text,"First, grab some gear from <QK>Arisel</>. I'll be waiting in front of the Forward Base, so don't dawdle.","Najpierw zdobądź trochę ekwipunku u <QK>Arisel</>. Będę czekać przed bazą wypadową, więc się nie ociągaj.",
-NpcTalk_C9CA44FAE95A4D7EA134BD877BC7DB65_cv_text,"{pcname}... Got it. Since we'll be spending some time together, we should at least exchange names.","{pcname}... Rozumiem. Skoro spędzimy razem trochę czasu, powinniśmy przynajmniej wymienić się imionami.",Mówi: Nania (kobieta)
-NpcTalk_B15E5D0A562A4A11984F12323692E1E3_cv_text,What? You escaped from Ishtar Fortress? How did you know where to find us?,"Co? Udało ci się uciec z twierdzy Ishtar? Skąd wiesz, gdzie nas znaleźć?",
-NpcTalk_306FDC67F14B4CFF9B395310F1C7C640_cv_text,Robin is full of praise for you. I'm glad Hithanya brought you to us.,"Robin nie szczędzi ci pochwał. Cieszę się, że Hithanya przyprowadziła cię do nas.",Mówi: Nania (kobieta)
-NpcTalk_6576E0BA60DB4F9EB666E0F067FADECF_cv_text,Look for a nest over there. I'll stay here and see what I can do for our comrade.,"Poszukaj tam gniazda. Zostanę tutaj i zobaczę, co mogę zrobić dla naszego towarzysza.",Mówi: Nania (kobieta)
-NpcTalk_E7FFE4B03B92465C802F90A8C8E0B01D_cv_text,"As meaningful as that is, it's high time we leave this island. Our goal will soon be within reach.","Choć to ważne, najwyższy czas opuścić tę wyspę. Wkrótce nasz cel będzie w zasięgu ręki.",Mówi: Nania (kobieta)
-NpcTalk_F938565ED98A4B26B89736F64F032E34_cv_text,Oh? You passed the test and ascended? Now you can truly be called a complete Daeva.,O? Udało ci się przejść próbę i wznieść się? Teraz jesteś już Daevą w pełnym tego słowa znaczeniu.,Mówi: Nania (kobieta)
-NpcTalk_48D4685986EA48068ED6E412C9DF8136_cv_text,"It's a simple procedure. If you are a Daeva capable of using Odyle, the <QK>Kibelisk will react</> and bind with you.","To prosta procedura. Jeśli jako Daeva potrafisz posługiwać się energią Odyle, <QK>Kibelisk zareaguje</> i zwiąże się z tobą.",
-NpcTalk_93E515A0ADD5425986D6CAD865C7BA9C_cv_text,This hiding spot of mine just happens to be a supply storage. We should be able to find some in here.,Akurat w mojej kryjówce znajduje się magazyn zaopatrzenia. Powinniśmy znaleźć tu trochę zapasów.,
-NpcTalk_D3A5E54D4A51405A858497337307F9FE_cv_text,Tell him I sent you. He'll explain everything.,"Powiedz mu, że cię przysłałam. Wszystko ci wyjaśni.",Mówi: Nania (kobieta)
-NpcTalk_B144B7D532354E5982076B9EAC3EE3C5_cv_text,"For now, let's just focus on grabbing the Drakana and getting out. Worrying only wastes time.",Na razie skupmy się na zabraniu Drakany i wydostaniu się stąd. Martwienie się tylko marnuje czas.,Mówi: Nania (kobieta)
-NpcTalk_CD327CB9E1C6433CBBAD08F471583236_cv_text,"...Captain, aren't we asking too much from someone who's not even a member of our legion?","...Kapitanie, czy nie wymagamy zbyt wiele od kogoś, kto nawet nie należy do naszego legionu?",Mówi: Hithanya (kobieta)
-NpcTalk_69AD1BE3F87B44DBAE6FCC59DF1B91D7_cv_text,We're in big trouble...,Jesteśmy w poważnych tarapatach...,
-NpcTalk_EE4C885AECEA421894CBAC9271586F3F_cv_text,Here! Over here!,Tutaj! Tędy!,
-NpcTalk_872698366E8546AFB6280417EA7B801A_cv_text,"The whole area was filled with a mysterious Odyle aura, with a single Elim still standing tall protecting it.","Cały ten obszar wypełniała tajemnicza aura Odyle, a ochronę nad nim sprawował jeden Elim, który wciąż stał wyprostowany.",
-NpcTalk_7C29D163A76445EA84143A61135A0BAE_cv_text,You have become a complete Daeva. I can feel it.,Jesteś już Daevą w pełnym tego słowa znaczeniu. Czuję to.,
-NpcTalk_6CF8060DC02443649DCA8CAFA4D1EF5B_cv_text,The advance team should be inside the supply depot. Let's join them.,Grupa zwiadowcza powinna być w magazynie zaopatrzeniowym. Dołączmy do nich.,Mówi: Nania (kobieta)
-NpcTalk_3FE10A0E837A44828C4CB5CE56C1437C_cv_text,"Unfortunately, we don't really have the capacity to help you right now. We're in the middle of an operation.","Niestety, nie możemy ci teraz pomóc. Jesteśmy w trakcie operacji.",Mówi: Nania (kobieta)
-NpcTalk_85C44F14688046B4B0BDD06057A0C991_cv_text,"Even then, isn't that too much for a single person?","Nawet biorąc to pod uwagę, to nie za dużo jak na jedną osobę?",Mówi: Hithanya (kobieta)
-NpcTalk_45F206AFE17443AF8DB104FE2DECE975_cv_text,"...Got it, let's be quick.","...Rozumiem, pospieszmy się.",
-NpcTalk_70C35C2D7E4E4076A35CFBA983C33945_cv_text,"Thank you, I'll leave it to you.","Dziękuję, zdaję się na ciebie.",
-NpcTalk_2E065853B52A4F358E04ACC2FCF11E68_cv_text,Kerubar swarmed around the supplies... *cough*,Kerubary obsiadły zapasy... *kaszel*,
-NpcTalk_2D4BEB85B18841EA84BA7ABA8F08BECE_cv_text,Identify yourself!,Przedstaw się!,
-NpcTalk_CBD01A1469AA4A71AB0B0183BE1B4ADD_cv_text,"You can find one in that chest over there. Change your clothes while you're at it, too.",Znajdziesz go w tamtej skrzyni. Przy okazji się przebierz.,
-NpcTalk_37CA33123CD5494A878E13F61D313635_cv_text,There's an alarm device. I'll set up one of the Drakana bombs here!,Jest tu urządzenie alarmowe. Podłożę tutaj jedną z bomb Drakany!,
-NpcTalk_67311DEC40BF44F498A6505E08D6F197_cv_text,"Quick, there's no time to waste.","Szybko, nie ma czasu do stracenia.",Mówi: Nania (kobieta)
