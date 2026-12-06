@@ -3,13 +3,15 @@ name: Sprawdź teksty
 # Pilnuje, żeby w pull requestach nie zmieniano kolumn „klucz" i „angielski" —
 # tłumacze wypełniają tylko kolumnę „polski".
 
+# Uruchamia się dla KAŻDEGO pull requestu. Gdy PR nie zmienia plików CSV,
+# skrypt po prostu kończy się sukcesem — dzięki temu test może być wymagany
+# bez blokowania PR-ów nietłumaczeniowych (np. poprawek README).
 on:
   pull_request:
-    paths:
-      - 'tlumaczenie/**.csv'
 
 jobs:
   sprawdz:
+    name: sprawdz
     runs-on: ubuntu-latest
     steps:
       - name: Pobierz kod
