@@ -1,4 +1,152 @@
 ﻿klucz,angielski,polski,uwagi
+NpcTalk_A08B797FC39C45049F68275E21163486_cv_text,"Hmm, your injury is quite severe. What happened?","Hmm, twoje obrażenia są dość poważne. Co się stało?",
+NpcTalk_F1EB1C1F18CE4A5B991F197E872B5ECF_cv_text,We'd better hurry. Let's meet at the Forward Base right away.,Lepiej się pospieszmy. Spotkajmy się od razu w Bazie Wypadowej.,Mówi: Caelid (mężczyzna)
+NpcTalk_37BD8C4BC2794909912FCB5FDA487975_cv_text,"All right, you can count on me. Come on, {pcname}.","Dobrze, możesz na mnie liczyć. Chodź, {pcname}.",Mówi: Nania (kobieta)
+NpcTalk_905658724E15495193751DDF1340FD0E_cv_text,Then you simply glide down towards it. Allowing yourself to wildly fall back downward will only get you hurt.,"Potem po prostu poszybuj w jego stronę. Jeśli pozwolisz sobie na niekontrolowany spadek, tylko zrobisz sobie krzywdę.",Mówi: Nania (kobieta)
+NpcTalk_365683FC17764B9395091D95DD6F4437_cv_text,Urgh... I can't move.,Ugh... Nie mogę się ruszyć.,
+NpcTalk_C6CC02FF727B4564AEA52B246EFB59D4_cv_text,Our comrade is under attack!,Nasz towarzysz jest atakowany!,
+NpcTalk_6BDDA224FD2F4958AB679DDF1DEDB99B_cv_text,It'll be helpful in delaying the Balaur.,Pomoże nam to opóźnić Balaurów.,
+NpcTalk_B03FCE34CFA64621A8C440AC05265C70_cv_text,Eaetos will provide ranged support. We should be ready to leave the moment you arrive.,"Eaetos zapewni wsparcie z dystansu. Powinniśmy być gotowi do drogi, gdy tylko przybędziesz.",Mówi: Caelid (mężczyzna)
+NpcTalk_1935141F1A544A988EE9E97F200A3C04_cv_text,This isn't the time to be picky. We barely have enough hands to get the airship in the air.,"To nie czas na wybrzydzanie. Ledwie mamy dość rąk, by poderwać sterowiec w powietrze.",Mówi: Caelid (mężczyzna)
+NpcTalk_A09C1F315D7642F2A342326817A5CCF7_cv_text,This will be plenty. We'll be able to leave Poeta after a couple more things have been dealt with.,"To wystarczy. Gdy załatwimy jeszcze kilka spraw, będziemy mogli opuścić Poetę.",Mówi: Caelid (mężczyzna)
+NpcTalk_60C01A25140148CBB3CDB9A3F66F92FB_cv_text,Bind with the <QK>Kibelisk</> behind me.,Nawiąż więź z <QK>Kibeliskiem</> stojącym za mną.,
+NpcTalk_060091AC183F472699A2DFC9543BAEF0_cv_text,We got separated and lost contact. They might have been caught.,Rozdzieliliśmy się i straciliśmy kontakt. Mogli zostać schwytani.,
+NpcTalk_5F036CA5E95842208C1C15419CB3EFA2_cv_text,Nania! We've found Phernos!,Nania! Znaleźliśmy Phernosa!,Mówi: Caelid (mężczyzna)
+NpcTalk_EB02EF5727694696AD52C7F393EC26EB_cv_text,I believe you still have a role to play in Poeta. It would be wise to enhance your weapon so you may fulfill it.,"Sądzę, że wciąż masz do odegrania ważną rolę w Poecie. Warto ulepszyć broń, żeby móc się z niej wywiązać.",Mówi: Caelid (mężczyzna)
+NpcTalk_1CD8BF78E86A464A8C3316BFA59464F7_cv_text,Doesn't seem too promising... But we may as well check.,Nie wygląda to zbyt obiecująco... Ale możemy to sprawdzić.,
+NpcTalk_84BC92B8D07B4B8BA9386F77DE3CA27A_cv_text,Sounds like Arisel did a good job preparing the supplies for you.,"Wygląda na to, że Arisel dobrze przygotowała dla ciebie zapasy.",
+NpcTalk_0FF2CB1E811949008497AA124BE68540_cv_text,There's more over here. I used some to craft a few makeshift bombs.,"Tam jest ich więcej. Użyłem części, żeby zrobić kilka prowizorycznych bomb.",
+NpcTalk_87A36E80AA06485FA2B24BD8080C3BC5_cv_text,I wish you luck if you're planning to go there. I'll tell <QK>Arno</> you'll be coming. He's patrolling nearby.,"Życzę ci szczęścia, jeśli planujesz tam iść. Powiem <QK>Arno</>, że przyjdziesz. Patroluje okolicę.",
+NpcTalk_3310B902C0E94C35B6F61575927E33BE_cv_text,I'll prepare the next bomb.,Przygotuję następną bombę.,
+NpcTalk_B8A1ADE90558423582756C71B2D079FF_cv_text,Did the advance team infiltrate deeper than this?,Czy grupa zwiadowcza przedostała się dalej?,Mówi: Nania (kobieta)
+NpcTalk_9D57F766B8914BD698C3F41D133254C2_cv_text,I sense a presence over there. Let's go have a look.,Czuję czyjąś obecność tam. Chodźmy to sprawdzić.,Mówi: Nania (kobieta)
+NpcTalk_2DD8B81D9D324097AC20F966043F52C1_cv_text,You're capable of using Odyle. Good. We won't need to worry about you turning into a Sura.,"Potrafisz posługiwać się energią Odyle. Dobrze. Nie musimy się martwić, że zmienisz się w Surę.",
+NpcTalk_D1FEA53886374AC18888FC826558B5F6_cv_text,Congratulations. It was my honor to contribute to your ascension...,Gratulacje. To był dla mnie zaszczyt przyczynić się do twojego Wzniesienia...,
+NpcTalk_F9715D08A92C49F58354E1B1E3E82B68_cv_text,"What's that? You've already used one of these? Perfect! I'll meet you on the Sky Island, then.",Co takiego? Udało ci się już skorzystać z takiego prądu? Świetnie! W takim razie spotkamy się na Podniebnej Wyspie.,Mówi: Nania (kobieta)
+NpcTalk_13C0E81CD73F4CDB860A89B34A71C4BB_cv_text,"See you at the base, {pcname}.","Do zobaczenia w bazie, {pcname}.",Mówi: Nania (kobieta)
+NpcTalk_92008788F3AA4D03AF4F00A9AAEEEACE_cv_text,"As I'm sure you've heard, we're in the middle of a dangerous operation. Everyone is busy carrying out their own duties.","Jak zapewne już wiesz, jesteśmy w trakcie niebezpiecznej operacji. Każdy jest zajęty wykonywaniem swoich obowiązków.",
+NpcTalk_C6498957242F434ABA9CE80F8EDC1847_cv_text,Are you okay? Where are the others?,Nic ci nie jest? Gdzie są pozostali?,Mówi: Nania (kobieta)
+NpcTalk_38087702CE9C4C6FAC424FC64F1C33C5_cv_text,I don't require any thanks. And it seems you've already done more than enough to repay the favor.,"Nie musisz mi dziękować. Wygląda też na to, że udało ci się już odwdzięczyć za przysługę z nawiązką.",Mówi: Hithanya (kobieta)
+NpcTalk_EDDD9B01034A4BD2930CFD0AF3C4F8CA_cv_text,"Sounds good. Luteros, Hithanya, you'll scout the Balaur base with me and get to work on the diversion.","Brzmi dobrze. Luterosie, Hithanyo, razem ze mną rozpoznacie bazę Balaurów i zajmiecie się przygotowaniem odwrócenia uwagi.",Mówi: Caelid (mężczyzna)
+NpcTalk_009A4D93B4FE4A6F8E31AE1993F8066B_cv_text,There's a survivor!,Ktoś tu ocalał!,
+NpcTalk_8B931B0B441A4E54901DD4D61BC4D220_cv_text,Nothing here either.,Tutaj też nic.,Mówi: Nania (kobieta)
+NpcTalk_2F4251D6D1F14689992C3D1870FB7301_cv_text,But... your weapon has grown quite dull.,Ale... twoja broń mocno się stępiła.,Mówi: Caelid (mężczyzna)
+NpcTalk_83E9D77287DA492BA3661AF9D2DF5A12_cv_text,"Quick, share it with him.","Szybko, podziel się z nim.",Mówi: Nania (kobieta)
+NpcTalk_F68B0DE61E184B4CB00A06D142CDE07C_cv_text,"You're dead, scum!","Zdychaj, szumowino!",
+NpcTalk_221129CD4F3A4B408CCE80EB93E06671_cv_text,We won't stand a chance fighting them face-to-face on their home ground. I'll use petrification traps on the Balaur when we enter.,"Nie mamy szans w walce z nimi twarzą w twarz na ich terenie. Kiedy wejdziemy, użyję pułapek petryfikujących na Balaurach.",Mówi: Nania (kobieta)
+NpcTalk_0ADCB21DB7E1466F8B1FACD553821EAF_cv_text,Intruders! Get them out of here!,Intruzi! Wynoście ich stąd!,
+NpcTalk_2E327177F319492E9BAB025C67F4137A_cv_text,Nothing but Kobold food.,"Nic, tylko żarcie dla Koboldów.",
+NpcTalk_D6975464266C446C8FFEAD91183C5D65_cv_text,I expect you know our situation? We're evacuating Poeta and going back to <QK>Verteron</>. I'd be happy for you to tag along.,Chyba znasz naszą sytuację? Ewakuujemy Poetę i wracamy do <QK>Verteron</>. Twoje dołączenie do nas bardzo mnie ucieszy.,Mówi: Caelid (mężczyzna)
+NpcTalk_628A8293CB4F47FEA413D12AEECD3725_cv_text,Good. Maintain your weapon just like that from now on.,Dobrze. Od teraz dbaj o swoją broń właśnie w ten sposób.,Mówi: Caelid (mężczyzna)
+NpcTalk_0E5B0FAA0740493BA8B7546219E4035D_cv_text,Zenith sent you...? Why couldn't she come talk to me herself?,Zenith cię przysłała...? Czemu sama nie mogła ze mną porozmawiać?,
+NpcTalk_682FC88FCE80446192936CFA3BB516F7_cv_text,But they might have been caught by the Balaur. We have to confirm whether they're still alive.,"Ale mogli wpaść w ręce Balaurów. Musimy sprawdzić, czy jeszcze żyją.",
+NpcTalk_E0D65781B0834539BB97D26E8C7A79E7_cv_text,Okay. Let's search this area. Follow me.,Dobrze. Poszukajmy w tej okolicy. Za mną.,Mówi: Nania (kobieta)
+NpcTalk_C474D83CBF28478EAAD3020F7C7CBF19_cv_text,There you are. Robin was just telling me about how helpful you were.,"O, jesteś. Robin właśnie opowiadał mi o tym, jak bardzo udało ci się pomóc.",Mówi: Nania (kobieta)
+NpcTalk_A55CA5EA05A34DA8881CF4B3A184FD11_cv_text,"Can I go with someone else, Nania? There's no telling when this one might mutate into a Sura.","Mogę pójść z kimś innym, Naniu? Nie wiadomo, kiedy ta osoba może zmienić się w Surę.",
+NpcTalk_DBACC2BC7ED7413EA3C924B955B88F9F_cv_text,"Yes, everyone's running around like headless chickens at the moment. Come to think of it, <QK>Robin</> is heading out soon.","Tak, wszyscy teraz biegają jak bez głowy. Skoro o tym mowa, <QK>Robin</> niedługo wyrusza.",
+NpcTalk_645DDCD6E253406CB7D8EF2813E0B68F_cv_text,*cough* Nania...? Is that you?,*kaszle* Nania...? To ty?,
+NpcTalk_4EDADC4DC92A41D3B3EBB6FD8EB4364D_cv_text,We need to hurry and leave Poeta.,Musimy się pospieszyć i opuścić Poetę.,Mówi: Nania (kobieta)
+NpcTalk_D3520FA842B14889849145CD11FCDBF3_cv_text,Look! Balaur scouts!,Patrzcie! Zwiadowcy Balaurów!,Mówi: Nania (kobieta)
+NpcTalk_A8FEC1E564164FAD9A9E96677138604C_cv_text,Captain! Are you safe?,Kapitanie! Nic ci nie jest?,Mówi: Nania (kobieta)
+NpcTalk_C6543BBFB46746E9B6748022E6B11777_cv_text,"Petrification doesn't last for long, so make sure you strike the moment I use the traps. Stay focused.","Skamienienie nie trwa długo, więc uderz, gdy tylko użyję pułapek. Skup się.",Mówi: Nania (kobieta)
+NpcTalk_C5A16317AF17428BB6D6E32416F89BAA_cv_text,"We were discovered by the Balaur... I managed to hide from them and the Fenixes, but the others...","Balaurzy nas odkryli... Udało mi się przed nimi ukryć, a także przed fenixami, ale pozostali...",
+NpcTalk_6F48D3571B594694821EE2067613F63C_cv_text,"Huh, you didn't take that long after all.","Hm, jednak nie zajęło ci to aż tak dużo czasu.",
+NpcTalk_2B6A3673F25449BE86B7D4D9CB4D83EF_cv_text,Launching an airship and traveling to Verteron requires significant amounts of fuel. The Drakana stored near here should suffice.,Uruchomienie sterowca i podróż do Verteronu wymagają znacznych ilości paliwa. Drakana przechowywana w pobliżu powinna wystarczyć.,Mówi: Caelid (mężczyzna)
+NpcTalk_25991998B7414902BC5CBA8A81001725_cv_text,"Sorry, I got carried away there. Anyway, drink this Odyle potion if you feel sick.","Wybacz, trochę mnie poniosło. W każdym razie wypij tę miksturę Odyle, jeśli poczujesz się źle.",
+NpcTalk_48DD0C2D9F244A14B54C56A2E6E95AF3_cv_text,"All right, Robin. You should hurry up and get going with {pcname}. Good luck.","Dobrze, Robin. Pospiesz się i ruszaj z {pcname}. Powodzenia.",Mówi: Nania (kobieta)
+NpcTalk_384C11CB9DBE476EB8115C30B9BC571B_cv_text,"Hmm, let me see you. Okay, seems you have everything.","Hmm, pokaż się. Dobrze, wygląda na to, że masz wszystko.",
+NpcTalk_BA94AA16359F415F84E6D896B08826FC_cv_text,Nania...,Nania...,
+NpcTalk_2259D1CE82A649FFA73AE2B54B02B600_cv_text,Ack... Robin?,Aach... Robin?,
+NpcTalk_4F70F375A278420EAE5679FA6E10CC8E_cv_text,Are you okay?,Wszystko w porządku?,Mówi: Nania (kobieta)
+NpcTalk_F33D144D1CB24DBEAAC20A7835E01664_cv_text,Let's check if that Selvis is in working order before you go.,"Sprawdźmy, czy ten Selvis działa, zanim wyruszysz.",
+NpcTalk_A4BAC593DE1B4B049DFA9142A04D8CE6_cv_text,Let's deal with those Kerubar!,Rozprawmy się z tymi Kerubarami!,
+NpcTalk_80BA1228E0E1407FA4A66FA2068FC4DC_cv_text,"First, we need to move Phernos, our legionnaires, and our supplies to the airship. But takeoff won't be easy.","Najpierw musimy przetransportować Phernosa, naszych legionistów i zapasy na sterowiec. Ale start nie będzie łatwy.",Mówi: Caelid (mężczyzna)
+NpcTalk_1AB674E178BF498F8EF9561374ABA6D4_cv_text,Get yourself checked over by <QK>Eaetos</>. We'll let you stay if there's no issue.,"Niech zbada cię <QK>Eaetos</>. Pozwolimy ci zostać, jeśli wszystko będzie w porządku.",Mówi: Nania (kobieta)
+NpcTalk_C5CB7530803746B28866934CD73DF5ED_cv_text,Help! Quick!,Pomocy! Szybko!,Mówi: Nania (kobieta)
+NpcTalk_5BAF6D02D35C488B9E36ACE9087ADB71_cv_text,Over here! Quick!,Tędy! Szybko!,Mówi: Nania (kobieta)
+NpcTalk_F82F539D6D7F4764A8FFA4F138575213_cv_text,Nania tells me you've been helping out a lot since arriving.,"Nania mówi, że od przybycia bardzo nam pomagasz.",Mówi: Caelid (mężczyzna)
+NpcTalk_CE35681BF9B847FE8B49DAB687227CF6_cv_text,"Rest assured, we've confirmed that won't happen. By the way, what should we call you?","Nie martw się, potwierdziliśmy, że do tego nie dojdzie. A tak przy okazji, jak masz na imię?",Mówi: Nania (kobieta)
+NpcTalk_AA1584B522AE497CADF648FD55BD6781_cv_text,Let's look over there.,Spójrzmy tam.,Mówi: Nania (kobieta)
+NpcTalk_59E54FD294B74053BC8EA37009774A72_cv_text,You could very well be the last Daeva to ascend in Poeta...,Być może po tobie żadna Daeva nie dostąpi już Wzniesienia w Poecie...,
+NpcTalk_CA2623AC6FE4497D85F2DF296F172C43_cv_text,The first thing you should pack is a <QK>Selvis</>. They're invaluable for allowing <QK>remote communication</>.,"Pierwszą rzeczą do spakowania jest <QK>Selvis</>. Ten przedmiot jest nieoceniony, bo umożliwia <QK>zdalną komunikację</>.",
+NpcTalk_5B05B091979F43119A042D1DB78C4249_cv_text,"Sorry, I'll leave it to you.","Wybacz, zostawię to tobie.",
+NpcTalk_8F065CC54B7546C081290DA911F9D15B_cv_text,"More people means more risk. It won't be easy to avoid Balaur detection. What do we do now, Captain?","Więcej ludzi oznacza większe ryzyko. Nie będzie łatwo uniknąć wykrycia przez Balaurów. Co teraz zrobimy, kapitanie?",
+NpcTalk_E7992C31FFC547B1AFD333CB855C7B09_cv_text,"The path there will be crawling with Dratona, too. I'd recommend taking out as many as you can on the way. Take care.",Droga do celu również będzie pełna Draton. Radzę po drodze wyeliminować jak najwięcej z nich. Uważaj na siebie.,
+NpcTalk_79413703633748149F29F57C50DE1A0D_cv_text,"Be quiet, Kobolds are resting over there.","Cicho, tam odpoczywają Koboldy.",Mówi: Nania (kobieta)
+NpcTalk_613BDE829F254842BBF9C93C9F4723C8_cv_text,Will you attain enlightenment of Odyle and become one who carries out AION's will?,Czy zgłębisz naturę energii Odyle i zaczniesz wypełniać wolę AION-u?,
+NpcTalk_93DCEA849DF74725AA64D38567AFBA12_cv_text,Wh-Who's there?,K-Kto tam?,
+NpcTalk_B9E7C9E6D27B487F98AE7A5548BCA9AB_cv_text,"I'd say our friend {pcname} has earned it. Besides, we need all the help we can get.",Moim zdaniem {pcname} już na to zasługuje. Poza tym potrzebujemy każdej możliwej pomocy.,Mówi: Nania (kobieta)
+NpcTalk_89325D7D2AD24AD689665A3B361D15ED_cv_text,This is the <QK>Dawn Legion Forward Base</>.,To jest <QK>Baza Wypadowa Legionu Świtu</>.,
+NpcTalk_D2DEB7B2C1194497A8902748CFA93126_cv_text,Are you okay? Did you get hurt?,Wszystko w porządku? Nic ci się nie stało?,
+NpcTalk_76DB73769DD446019DEC8064DD031788_cv_text,Is it safe to be this far inside?,"Czy to bezpieczne, żeby zapuszczać się tak daleko?",Mówi: Nania (kobieta)
+NpcTalk_179AC3369EA041D6933C076B1EE56BF1_cv_text,"Is that you, {pcname}? I just heard from Ryan.","To ty, {pcname}? Właśnie dostałem wiadomość od Ryana.",
+NpcTalk_969A0ECAD6294C199D0359DD9447E804_cv_text,"We have so little time already, yet he keeps dawdling. Can you go tell him to hurry up and get going?","I tak mamy już tak mało czasu, a on wciąż się ociąga. Możesz mu powiedzieć, żeby się pospieszył i ruszył w drogę?",
+NpcTalk_388D0A484C3E4CFD9114C0E7385F44D9_cv_text,You can return to the Forward Base by riding the Windstream ahead.,"Możesz wrócić do Bazy Wypadowej, korzystając ze strumienia wiatru przed tobą.",Mówi: Nania (kobieta)
+NpcTalk_C198EE1B5FD24D6481E5422AD6E0E9FA_cv_text,A Daeva ascending in Poeta... you must be the first in centuries.,Daeva po Wzniesieniu w Poecie... musisz być pierwszą taką osobą od stuleci.,Mówi: Nania (kobieta)
+NpcTalk_18ED4DBCC2FF41A18D4DA528C93EED36_cv_text,Let's start the search over there. Be careful of the nearby Balaur and Kerubar.,Zacznijmy poszukiwania tam. Uważaj na pobliskich Balaurów i Kerubarów.,
+NpcTalk_3939F44C6382441798C7DD2CA85A16A5_cv_text,Have you got everything you need? Let's meet at the <QK>Updraft</> in front of the Sky Island.,"Masz już wszystko, czego potrzebujesz? Spotkajmy się przy <QK>prądzie wstępującym</> przed Podniebną Wyspą.",Mówi: Nania (kobieta)
+NpcTalk_C28E65EAFB84482CBE7B3468980EEF87_cv_text,"Captain Caelid and Hithanya have just arrived, too. Some introductions are in order.","Kapitan Caelid i Hithanya też właśnie przybyli. Czas, żebyście się poznali.",Mówi: Nania (kobieta)
+NpcTalk_07E3559139244F90A4636E164F3D00A0_cv_text,But be quick about it. Kobolds make a lot of noise.,Ale pospiesz się. Koboldy robią mnóstwo hałasu.,Mówi: Nania (kobieta)
+NpcTalk_4D955CD337154AF5B1EB930E3C2A7968_cv_text,This is nostalgic... Poeta used to be bustling with visiting Daeva seeking me out for their ascension...,"To budzi wspomnienia... Poeta niegdyś tętniła życiem, a odwiedzające ją Daevy przybywały do mnie, by dostąpić Wzniesienia...",
+NpcTalk_6BBE9A56C62C4E37BF02E90ADF439BCE_cv_text,I hope there's something useable here...,"Mam nadzieję, że znajdzie się tu coś przydatnego...",
+NpcTalk_15105F78254C4429BF469A6D18486917_cv_text,"Captain Caelid, this is the survivor. Do you recognize Hithanya? That's the Daeva who rescued you.","Kapitanie Caelid, to osoba, która ocalała. Rozpoznajesz Hithanyę? To Daeva, która cię uratowała.",Mówi: Nania (kobieta)
+NpcTalk_FAB8EFEF2B1F43E4B70CE239D806287E_cv_text,I'll help install the explosives. You take care of them.,Pomogę założyć ładunki wybuchowe. Ty się nimi zajmij.,Mówi: Nania (kobieta)
+NpcTalk_65BE8B26F02E440D8B0BEB42992076ED_cv_text,I thought you were a lost cause... Glad to be proven wrong.,"Myślałam, że nic już z ciebie nie będzie... Miło się pomylić.",Mówi: Hithanya (kobieta)
+NpcTalk_E391A2A4A5204E8891095869BACEBB7C_cv_text,That's it! We can use Fenix eggs for first aid! The healing potency of your average Fenix is far greater than most potions!,Właśnie! Jaja fenixów mogą posłużyć do udzielania pierwszej pomocy! Lecznicza moc przeciętnego fenixa jest znacznie większa niż większości mikstur!,Mówi: Nania (kobieta)
+NpcTalk_3C127A8CF5174EB1899A9D19DA7E3F3A_cv_text,Robin's waiting right in front of the Forward Base. Try calling him via Selvis.,Robin czeka tuż przed Bazą Wypadową. Spróbuj się z nim skontaktować przez Selvis.,
+NpcTalk_C38082E6594C4760BA4C5983E1E2DEDB_cv_text,You found small amounts of <QK>Drakana</> inside the supply chest.,W skrzyni z zaopatrzeniem znaleziono niewielkie ilości <QK>Drakana</>.,
+NpcTalk_BB5687D8D8474C69A3600AF75D706447_cv_text,Weh!? Who are you?,Weh!? Kim jesteś?,
+NpcTalk_CC0438CC54A043F3BF3D2C4C8D945BB4_cv_text,I really couldn't have done it without you. I'll go take care of the rest now.,Naprawdę nie dałbym rady bez ciebie. Pójdę się teraz zająć resztą.,
+NpcTalk_6CFE64E8DAF3473DA857359054AC7AFD_cv_text,This will be a tough fight!,To będzie ciężka walka!,
+NpcTalk_7538A7AAAEC642CEB8051007AC6DEFD4_cv_text,I'll reward you for your help with some useful information. Poeta used to be a place Daeva visited to complete their Ascension.,"W nagrodę za pomoc podzielę się z tobą przydatnymi informacjami. Poeta była niegdyś miejscem, które Daevy odwiedzały, by dokonać Wzniesienia.",Mówi: Nania (kobieta)
+NpcTalk_B6027F8BABFD4475B37BCDD7FA5DE93F_cv_text,You came to rescue us...,"Przybyliście, żeby nas uratować...",
+NpcTalk_A9456327B66146468A3630AB3D68BF69_cv_text,"We can talk in detail later, for now we need to hurry and leave. The Balaur could return at any time.",Porozmawiamy o tym dokładniej później. Na razie musimy się pospieszyć i stąd wydostać. Balaurzy mogą wrócić w każdej chwili.,Mówi: Nania (kobieta)
+NpcTalk_BB4B04F4656442FB95D6DD0610B265E9_cv_text,Who are you!?,Kim jesteś?!,
+NpcTalk_E2260ADE60C24B17BCB73A7BE1D184BF_cv_text,"If that's true, the lake's <QK>Ascension Water</> will help you greatly. I'll introduce you to Ryan, the soldier who noticed the Elim there.","Jeśli to prawda, <QK>Woda Wzniesienia</> z jeziora bardzo ci pomoże. Przedstawię ci Ryana, żołnierza, który zauważył tam Elima.",Mówi: Nania (kobieta)
+NpcTalk_E5B4E7263F344E25A2018F3E354C9D77_cv_text,"The lake is real, I saw it with my own two eyes. Exactly how the books portrayed it.","To jezioro istnieje, widziałem je na własne oczy. Wygląda dokładnie tak, jak opisano je w książkach.",
+NpcTalk_3EE75849CF4D4728B9AEAC5161DF7453_cv_text,Damn it... He can't run with that injury.,Cholera... Z taką raną nie da rady uciec.,Mówi: Nania (kobieta)
+NpcTalk_DBB5712B489C4447A7A4E3E562770995_cv_text,This one will explode soon!,Ten zaraz wybuchnie!,
+NpcTalk_A80D3593F652416489634F133ED2001D_cv_text,We need to evacuate immediately. Let's wrap up here and board the airship.,Musimy natychmiast się ewakuować. Skończmy tutaj i wejdźmy na pokład sterowca.,Mówi: Caelid (mężczyzna)
+NpcTalk_D1A388F7A045456298263BA708D601F1_cv_text,"If that lake is real, it might mean there is some hope on this island. I hope you find what you seek there.","Jeśli to jezioro istnieje, może jest jeszcze nadzieja dla tej wyspy. Mam nadzieję, że znajdziesz tam to, czego szukasz.",
+NpcTalk_D0686693A02E43E8BDD9F134B4B0E5C2_cv_text,Speak of the devils... They must be keeping an eye out for surviving Daeva.,A niech to diabli... Muszą wypatrywać ocalałych Daev.,Mówi: Nania (kobieta)
+NpcTalk_9514F50152C1458CB0B61A5C832C067B_cv_text,"Hmm... quite unique, you are. A Daeva, but without any Daeva powers...","Hmm... jest w tobie coś niezwykłego. Daeva, ale bez żadnych mocy Daevy...",
+NpcTalk_6C406AD4618F4803BFB5D875C5A5C445_cv_text,Hopefully we can find at least one survivor... Let's search more.,"Miejmy nadzieję, że uda nam się znaleźć choć jednego ocalałego... Poszukajmy dalej.",Mówi: Nania (kobieta)
+NpcTalk_37FAB2B578A14C7E9DA14EE857E154C1_cv_text,"Welcome back, {pcname}. How did things go at Clione Lake? Did you meet the Elim there?","Witaj z powrotem, {pcname}. Jak poszło nad jeziorem Clione? Czy udało ci się tam spotkać Elimów?",Mówi: Nania (kobieta)
+NpcTalk_BA6796C1DE8B42D9AF3ACBB73A80C4D7_cv_text,"Be careful, Fenixes can be vicious.","Uważaj, fenixy potrafią być okrutne.",Mówi: Nania (kobieta)
+NpcTalk_36E793E38FD7411FAAA16C719016ADFC_cv_text,"Tsk, everything's in pieces.","Tsk, wszystko jest w kawałkach.",
+NpcTalk_A015979B60884D1AABD5F1B5F271840E_cv_text,"There you are, {pcname}. This vortex behind me is the Updraft.","A więc jesteś, {pcname}. Ten wir za mną to prąd wstępujący.",Mówi: Nania (kobieta)
+NpcTalk_40382CB992BC4A7CA16686E615AFB78F_cv_text,"I would have had a hard time on my own. Thanks for the help, {pcname}.","Sam miałbym z tym problem. Dzięki za pomoc, {pcname}.",
+NpcTalk_7FC3FD3EFC2644DAB56134B31AC16E25_cv_text,<QK>Odyle</> is a Daeva's source of strength. It will help you recover quickly.,<QK>Odyle</> to źródło siły Daev. Pomoże ci szybko odzyskać siły.,
+NpcTalk_ABC91C54764D4B639EBA092D90CCB268_cv_text,I don't think there's anything left here. Let's go somewhere else.,"Nie sądzę, żeby coś tu jeszcze zostało. Chodźmy gdzie indziej.",
+NpcTalk_FD4D8295650145B89D0E926DB894DA94_cv_text,Don't worry. We'll find them and take them back with us. You return to the base first and get treated.,Spokojnie. Znajdziemy ich i zabierzemy ze sobą. Ty wróć najpierw do bazy i poddaj się leczeniu.,Mówi: Nania (kobieta)
+NpcTalk_0553517D221D4C96851D20A3CE9EA02F_cv_text,Of course we did. You're safe now. What happened?,"Oczywiście, że tak. Teraz nic ci nie grozi. Co się stało?",Mówi: Nania (kobieta)
+NpcTalk_E216672F817343B5B379B602455C1627_cv_text,All the way to our home base?,Aż do naszej głównej bazy?,
+NpcTalk_75A3F17C471142E5AD5508E8B45F86B1_cv_text,"We dismissed it as a legend, until our scouts found a mysterious lake.","Uznaliśmy to za legendę, dopóki nasi zwiadowcy nie znaleźli tajemniczego jeziora.",Mówi: Nania (kobieta)
+NpcTalk_4619E98DF8BB48EAB70EC5A522A8F767_cv_text,"How long has it been, since a Daeva last sought me out...","Ile to już czasu minęło, odkąd ostatni raz odwiedziła mnie Daeva...",
+NpcTalk_5AA09D914C374A5099F2EB51AEDDD1B1_cv_text,"Hmm...{pcname}, do you think you can handle it?","Hmm...{pcname}, myślisz, że dasz sobie z tym radę?",Mówi: Caelid (mężczyzna)
+NpcTalk_3E6B0B6A672D4A9288FE89A4C3670DCF_cv_text,All right! Here comes the next one!,Dobra! Nadchodzi następny!,
+NpcTalk_2BDEA8DC0CFD425198E0BF6C8B0A2F8D_cv_text,"If the traps work, they'll all be petrified. Then we just clean them up and rush in.","Jeśli pułapki zadziałają, wszyscy skamienieją. Potem tylko się z nimi rozprawimy i ruszymy do ataku.",Mówi: Nania (kobieta)
+NpcTalk_8436F73536704B0A9E476E3089B4F193_cv_text,They're coming!,Nadchodzą!,Mówi: Nania (kobieta)
+NpcTalk_157A9B145DE04164A0C88160B6A32B75_cv_text,"Well, {pcname}. Let's work together again sometime.","No cóż, {pcname}. Do zobaczenia przy kolejnej wspólnej pracy.",
+NpcTalk_D7E98393FF89440492CAFC56DFE9F817_cv_text,"It wasn't a pleasant end, either.",To też nie był przyjemny koniec.,Mówi: Nania (kobieta)
+NpcTalk_D008FDDA9C1645B29212368CC2519CE9_cv_text,Go back to the Forward Base and get treated quickly. We'll find the rest.,Wracaj do Bazy Wypadowej i jak najszybciej daj się opatrzyć. My znajdziemy resztę.,
+NpcTalk_9DE395BF29AF4AA28FC5369C3605CAC0_cv_text,"Oh, and Nania, take some petrification traps with you. You never know when you might need them.","A, Nania, weź ze sobą kilka pułapek petryfikujących. Nigdy nie wiadomo, kiedy mogą się przydać.",Mówi: Caelid (mężczyzna)
+NpcTalk_ADAEE8DB3A4D47578626FDD8A4B705D4_cv_text,"Oh, it's your first time riding a Windstream? Just spread your wings and glide. Don't be nervous, just let it carry you.","Och, pierwszy raz lecisz Strumieniem wiatru? Rozłóż skrzydła i szybuj. Nie denerwuj się, po prostu pozwól, by cię poniósł.",Mówi: Nania (kobieta)
+NpcTalk_0809E91B397C43408F01506DC454CE2E_cv_text,Huh? What's happening!?,Co? Co się dzieje!?,
+NpcTalk_AB80B3C659D14BA387C9C6AFDFCA0CB5_cv_text,This way!,Tędy!,
+NpcTalk_9AD3078CA6474DA08D2F3442853298C5_cv_text,"But seeing as you have no memories, and had your Odyle extracted, you must have <QK>lost your Daeva powers</>. Do you remember how to fly?","Ale skoro niczego nie pamiętasz, a Odyle zostało z ciebie wydobyte, musiało dojść do <QK>utraty mocy Daevy</>. Pamiętasz, jak się lata?",Mówi: Nania (kobieta)
+NpcTalk_7959C44ACDA7461F8F50D94262C95B8F_cv_text,Exterminate these vermin!,Wytępcie to plugastwo!,
+NpcTalk_0711D178C4B6438684A7CA61AFB7488C_cv_text,"Now, let's rummage through these chests.",A teraz przeszukajmy te skrzynie.,Mówi: Nania (kobieta)
+NpcTalk_DA0EA1D549244EE78D38FA90258CB4E5_cv_text,The Balaur have recently shifted their priorities towards hunting Daeva. They extract our bio-energy and convert it into an alternate form of energy called <QK>Surana</>.,Balaurzy ostatnio skupili się na polowaniu na Daevy. Wydobywają z nas bioenergię i przetwarzają ją w inną formę energii zwaną <QK>Surana</>.,
+NpcTalk_67D463088921463AA1AD93755D7662C2_cv_text,"Not to mention, there's no guarantee you're not a <QK>Sura</>. We'll have to kill you if you are.","Nie mamy też pewności, czy nie jesteś <QK>Surą</>. Jeśli tak jest, będziemy musieli cię zabić.",Mówi: Nania (kobieta)
+NpcTalk_1C32ED7B2E5A4D01AF48253AD1B64065_cv_text,...Dead.,...Nie żyje.,Mówi: Nania (kobieta)
+NpcTalk_B5C3CA1246684B2687ECA4928A099933_cv_text,"Riding the Updraft will allow you to shoot up into the sky. Don't be too surprised, and focus on deciding your destination.",Prąd wstępujący pozwoli ci wystrzelić w niebo. Nie zdziw się zbytnio i skup się na wybraniu celu podróży.,Mówi: Nania (kobieta)
+NpcTalk_115EB7264E04481A98B3F085109FB73E_cv_text,We can't just let any outsider in since we're in the middle of an operation. But if Hithanya sent you here...,"Nie możemy wpuszczać byle przybyszów, skoro jesteśmy w trakcie operacji. Ale skoro przysłała cię Hithanya...",
+NpcTalk_9539A00164824EC98976631C7F4E477F_cv_text,We need to see if we can find anyone else.,"Musimy sprawdzić, czy uda nam się znaleźć kogoś jeszcze.",Mówi: Nania (kobieta)
+NpcTalk_57D00988D31A47FAAA35DA4131D56A78_cv_text,Getting the Drakana won't be so easy after all. We need to infiltrate the supply depot itself.,Zdobycie Drakany nie będzie jednak takie proste. Musimy przedostać się do samego składu zaopatrzenia.,Mówi: Nania (kobieta)
+NpcTalk_80D919C155CE463EBE5203FDE23F7381_cv_text,"Now, you shall take your first step to becoming an <QK>Arch Daeva</>.",A teraz postawisz pierwszy krok na drodze do zostania <QK>arcydaevą</>.,
+NpcTalk_3C2D20250BA748CE8CB1CB00D5D1C2DC_cv_text,Let's move outside. Now!,Chodźmy na zewnątrz. Już!,
+NpcTalk_6B765D6C1ED64D18AC00FE31CE126655_cv_text,There are a number of Balaur <QK>Watchstones</>. You'll have to destroy them on the way.,Jest kilka <QK>Kamieni Strażniczych</> Balaurów. Musisz je zniszczyć po drodze.,
 NpcTalk_E8AEE5C1B88F4E7CA3343DA8FB3DB295_cv_text,"Okay, let's hurry and <QK>retrieve the supplies</> scattered around here. We lost them when we got ambushed coming to Poeta.","Dobrze, pospieszmy się i <QK>odzyskajmy zapasy</> rozrzucone po okolicy. Straciliśmy je, gdy wpadliśmy w zasadzkę w drodze do Poety.",
 NpcTalk_488894BA83B5456EB0846655115BDCE3_cv_text,Fragment of AION... This is the <QK>Ascension Subspace</>.,Fragment AION-u... To <QK>Podprzestrzeń Wzniesienia</>.,
 NpcTalk_E5E887452B92409A86F37B47E5B9A876_cv_text,There's a survivor here!,Jest tu ocalały!,Mówi: Nania (kobieta)
@@ -1817,145 +1965,3 @@ NpcTalk_FC11EACE51A1401DB795069AB99EEA71_cv_text,"Ah! {pcname}, I was worried af
 NpcTalk_0110D53CB94143EBBAF83B8B67FDB915_cv_text,Bring the mission report as well.,Przynieś też raport z misji.,Mówi: Nania (kobieta)
 NpcTalk_9B9C6A5AD11142B6852A602705D2DF55_cv_text,"They are running low on supplies, but if you provide them with what they need, they may be willing to reciprocate.","Kończą im się zapasy, ale jeśli dostarczysz im to, czego potrzebują, mogą zechcieć się odwdzięczyć.",
 NpcTalk_55C5FF74615B45D29DEDCD7ECCEA37AA_cv_text,It shouldn't cause major issues.... I hope.,Nie powinno to spowodować poważnych problemów... Mam nadzieję.,Mówi: Caelid (mężczyzna)
-NpcTalk_103DD48FBC044C5D98249A3B1EB1042D_cv_text,We need Phernos to wake up soon...,Phernos musi się wkrótce obudzić...,
-NpcTalk_02D87C93E05245EBBBD31F1D0246D12A_cv_text,Some of the Illusion Cavaliers are still around. Why not reach out to them?,Niektórzy Rycerze Iluzji wciąż tu są. Może się z nimi skontaktujesz?,Mówi: Nania (kobieta)
-NpcTalk_A44276A9965F4A8B9E5C56AA41920FA6_cv_text,"We leave as soon as we find the Illusion Bracelet. If you're ready, let's go in.","Wychodzimy, gdy tylko znajdziemy Bransoletę Iluzji. Jeśli wszystko gotowe, wchodźmy.",Mówi: Caelid (mężczyzna)
-NpcTalk_D877C20BFD1545B68C638A070E8D24D8_cv_text,Focus on destroying the alarm devices!,Skupcie się na zniszczeniu urządzeń alarmowych!,Mówi: Caelid (mężczyzna)
-NpcTalk_3AC23342D5344304BB372179B8693090_cv_text,They need to know the situation...,Muszą poznać sytuację...,
-NpcTalk_87F9644834294F11A77334B9AD33CB58_cv_text,"That is right. Pilgrims, I entrust the holy relic to you.","Zgadza się. Pielgrzymi, powierzam wam świętą relikwię.",
-NpcTalk_02A6FFC69F6D4D4EA52AAAA81A4BA090_cv_text,The energy of the Empyrean Lords still reside within those traces. Offer that energy to the <QK>Verteron Monolith</> and call forth its strength.,Energia władców Empyreum wciąż tkwi w tych śladach. Ofiarujcie tę energię <QK>Monolitowi Verteronu</> i przywołajcie jego moc.,
-NpcTalk_7952F0CE3075449981BCFF7A0BC4250F_cv_text,"Haah, fine. If it's an order. But there's no guarantee we'll even find any Spirit Fruit.","Ech, no dobrze. Skoro to rozkaz. Ale nie ma gwarancji, że w ogóle znajdziemy jakieś Owoce Ducha.",Mówi: Hithanya (kobieta)
-NpcTalk_72CA88910A324EB1B86440B4BA129303_cv_text,There's nothing more we can do out here. We have to enter the rift and rescue Laveis ourselves.,Nie możemy już nic więcej zrobić na zewnątrz. Musimy sami wejść w szczelinę i uratować Laveis.,
-NpcTalk_6E4D39C31851408583BDBF65AE3D1B40_cv_text,You heard the Captain. We must succeed in this mission. There's no room for failure.,Kapitan powiedział jasno. Musimy wykonać tę misję. Nie ma miejsca na porażkę.,Mówi: Nania (kobieta)
-NpcTalk_4C6BFDB0602F4ADDBBEAA70A11F60916_cv_text,"We must close the remaining Rift Fissures. Only then will the Spirit Tree find its light, and the spirits their peace.","Musimy zamknąć pozostałe Szczeliny Rozdarcia. Dopiero wtedy Drzewo Duchów odzyska światło, a duchy zaznają spokoju.",
-NpcTalk_4050BE5FA776426997EA7529DDF7A0F7_cv_text,"We found a massive structure while scouting below the temple. It did not look like a door, not with all the rubble around it.","Podczas zwiadu pod świątynią znaleźliśmy ogromną konstrukcję. Nie wyglądała na drzwi, zwłaszcza że wokół leżało mnóstwo gruzu.",
-NpcTalk_522A3C1DC83C489889A1FCE3B3CBE2B2_cv_text,Every last person who followed you never came back. Now get out of my sight.,"Ani jedna osoba, która za tobą poszła, nie wróciła. A teraz zejdź mi z oczu.",
-NpcTalk_A84009B6707D415688055FB320C4F353_cv_text,You're too brave for your own good! Allow me to teach you fear!,"Twoja odwaga graniczy z brawurą! Pozwól, że nauczę cię strachu!",
-NpcTalk_A5C5260A5D8944AD92FBB7AE655A2352_cv_text,Didn't catch Reda. So Kobold got punished.,Nie udało się złapać Redy. Za karę oberwał Kobold.,
-NpcTalk_C6C4A7F2A3A040D8A21065C582FAA8E4_cv_text,"Ah yes, this must be it. There is no doubt. It emits a powerful healing aura.","Ach, tak, to musi być to. Nie ma wątpliwości. Emanuje potężną aurą leczniczą.",
-NpcTalk_890C89969A84405797F3E3EFC34B3729_cv_text,*sigh* Thank you. We wouldn't have managed this without you.,*wzdycha* Dziękuję. Nie dalibyśmy sobie rady bez ciebie.,
-NpcTalk_C32B989AA7CF41CE89267A9403CD95FD_cv_text,"We cannot afford any slip-ups. If this operation goes wrong, the Balaur will reduce Verteron to ash.","Nie możemy sobie pozwolić na żadne potknięcia. Jeśli ta operacja się nie powiedzie, Balaurzy obrócą Verteron w popiół.",
-NpcTalk_A548613A4A7B44B1A2A851093FE88E9A_cv_text,"This Shugo is rambling from shock, so I'll summarize.","Ten Shugo bredzi ze szoku, więc podsumuję.",Mówi: Caelid (mężczyzna)
-NpcTalk_BA149BDC9C7243D7AD1E9C734DFBFC91_cv_text,We will investigate Tolbas Forest and the surrounding area.,Zbadamy Las Tolbas i okoliczne tereny.,Mówi: Caelid (mężczyzna)
-NpcTalk_E723AF34215643AF8386351CCAC6E15A_cv_text,Don't look at me like that—it makes sense!,Nie patrz tak na mnie — to ma sens!,
-NpcTalk_6031ACDC46D24D8A96327C17B13CFB0F_cv_text,Commander Dymones! I've prepared Zumion's holy relic!,Dowódco Dymones! Przygotowałem świętą relikwię Zumion!,
-NpcTalk_3A4A8E474EDA4ECD901ACEF47720DB3D_cv_text,"Learning of the Warding Feather through examining the monoliths is very impressive, too.","Imponujące jest też to, że z monolitów udało się dowiedzieć o Piórze Ochrony.",
-NpcTalk_7558103181624EDCBED6C330557C81BC_cv_text,Almost no Odyle was collected? We can't wake Phernos at this rate...,Zebraliśmy tak mało Odyle? W takim tempie nie obudzimy Phernosa...,Mówi: Nania (kobieta)
-NpcTalk_87A4B667939D429BBD617C8A5012D394_cv_text,"{pcname}, try placing your hand on it.","{pcname}, spróbuj położyć na niej dłoń.",
-NpcTalk_4789CBB395D34AF4A803156458787F31_cv_text,It seems even a momentary blip in Power Tower operation will cause major chaos.,"Wygląda na to, że nawet chwilowa przerwa w działaniu Wieży Mocy wywoła wielki chaos.",Mówi: Caelid (mężczyzna)
-NpcTalk_F1155DFB34854156B166C176040EE164_cv_text,You're too stiff. You'll get us caught in no time.,Za bardzo się spinasz. Zaraz nas przez ciebie złapią.,
-NpcTalk_8369463D32B0456DA894E136E56964DB_cv_text,"Well, about that...","Cóż, jeśli o to chodzi...",
-NpcTalk_2ADB8873F05640E6AD6A03867A9506D4_cv_text,"Noted. All right, let's get going!","Przyjęłam do wiadomości. Dobra, ruszajmy!",Mówi: Nania (kobieta)
-NpcTalk_85993CF0F81B4BAD8905DC65B921AA7F_cv_text,Let's get back to Bao and Luteros for now.,Na razie wróćmy do Bao i Luterosa.,Mówi: Caelid (mężczyzna)
-NpcTalk_E852B27361554361A03EAB4451039349_cv_text,"There's an Illusion Cavalier member named <QK>Rohin</> nearby. He seems to be struggling with something, so he might share some information if you help him out.","W pobliżu jest członek Rycerzy Iluzji o imieniu <QK>Rohin</>. Wygląda na to, że ma z czymś problem, więc może podzieli się informacjami, jeśli mu pomożesz.",
-NpcTalk_801EE8E3F9F04BB09E285A78D424F712_cv_text,I'm inclined to agree. But having Phernos with us changes everything.,Też tak uważam. Ale obecność Phernosa całkowicie zmienia sytuację.,Mówi: Caelid (mężczyzna)
-NpcTalk_822EDD127E8447749B1867E31F15DE19_cv_text,"Listen here, Rohin. We provided you all the Odyle we had. If you still couldn't repair the Barrier Tower, you only have yourselves to blame.","Posłuchaj, Rohin. Przekazaliśmy ci całe Odyle, jakie mieliśmy. Jeśli mimo to nie udało ci się naprawić Wieży Bariery, możecie winić tylko siebie.",Mówi: Hithanya (kobieta)
-NpcTalk_8622F714CCDF4FCBA514BCFA6EEED02A_cv_text,The fastest way is to collect fragments by defeating monsters.,"Najszybciej zdobędziesz fragmenty, pokonując potwory.",Mówi: Hithanya (kobieta)
-NpcTalk_9B9486AC46984395A7D6D4CADB87C614_cv_text,Ha... Give these Shugo an inch and they'll take a mile. Typical...,"Ech... Daj tym Shugo palec, a wezmą całą rękę. Typowe...",
-NpcTalk_07ACEC7EE17941428A3969882B4F2040_cv_text,"Let us depart for Zumion Village at once, then.",W takim razie ruszajmy niezwłocznie do wioski Zumion.,
-NpcTalk_13C2653C2366496DA94F10D63CDF6EE1_cv_text,Do you know the exact location of the Power Tower?,Czy znasz dokładne położenie Wieży Mocy?,Mówi: Caelid (mężczyzna)
-NpcTalk_3FD1F7A874A64E908B96B2BC5CCFBF1C_cv_text,...What's that?,...Co to?,
-NpcTalk_E1793F5EA6C14B0DB159C4E30E99FA3D_cv_text,"The Kralls are simple-minded, so Phernos and I will draw their attention. That will make it easier for you to enter the Command Post.","Krallowie są mało rozgarnięci, więc Phernos i ja odwrócimy ich uwagę. Dzięki temu łatwiej będzie ci dostać się do posterunku dowodzenia.",Mówi: Caelid (mężczyzna)
-NpcTalk_D514161763B74EFC853809F2CDD4555E_cv_text,Bao! Take cover!,Bao! Kryj się!,
-NpcTalk_A2414642842E4ED0BAAABF6249B44A5D_cv_text,"Astin... Yes, I've heard of them. Their leader is famed for his brutality.","Astin... Tak, słyszałem o nich. Ich przywódca słynie z brutalności.",Mówi: Caelid (mężczyzna)
-NpcTalk_E96A23AF9BA14AE582E40F85E758BEA9_cv_text,"Hmph, no point wasting nice on someone who might not last. Just take the gear and go.","Ech, nie ma sensu być miłym dla kogoś, kto może długo nie pożyć. Po prostu weź sprzęt i idź.",
-NpcTalk_98B2598F7A474D0C8940A2A796F8407F_cv_text,Your help would be greatly appreciated. We'd never have stopped the rifts in the marsh or restored the Barrier Tower.,Bylibyśmy niezmiernie wdzięczni za twoją pomoc. Bez ciebie nigdy nie powstrzymalibyśmy szczelin na bagnach ani nie odbudowali Wieży Bariery.,
-NpcTalk_31F7DD0235154F498E344B26BEC57C9A_cv_text,Aullaeu corrupted by dark magic have been showing up since the high priestess arrived. I believe she was testing Scarlotus on them.,"Od czasu przybycia arcykapłanki pojawiają się Aullaeu skażeni mroczną magią. Sądzę, że testowała na nich zaklęcie Scarlotus.",Mówi: Kochi (mężczyzna)
-NpcTalk_41D3B0E22FE5424FB70E8FA29F84BAE7_cv_text,Nania's right. There's no need to rely on that senile old fool. We're not irrevocably tied to him...,Nania ma rację. Nie ma potrzeby polegać na tym zgrzybiałym starcu. Nie jesteśmy z nim związani na zawsze...,Mówi: Hithanya (kobieta)
-NpcTalk_3F77558F5C714D1583C0E6A2045E569D_cv_text,"I'll go back to Bao and Phernos. {pcname}, you go to the Mercenaries base with Luteros.","Wrócę do Bao i Phernosa. {pcname}, ty idź z Luterosem do bazy najemników.",Mówi: Caelid (mężczyzna)
-NpcTalk_427D7E0E0DD04BAB896CB57719757C80_cv_text,Nyerk?! A Daeva! Please let me out! I must rescue Kochi!,"Nyerk?! Daevo! Proszę, wypuść mnie! Muszę uratować Kochiego!",
-NpcTalk_4C2E46E5A04F49C399BECD51A0816F86_cv_text,"The Illusion Cavaliers? You can't be serious, Captain! All those fanatics care about is restoring the Barrier Tower!","Rycerze Iluzji? Chyba nie mówisz poważnie, kapitanie! Tym fanatykom zależy tylko na odbudowie Wieży Bariery!",Mówi: Hithanya (kobieta)
-NpcTalk_4772DA14AA654D208FDC723A2F1AC93C_cv_text,Then the secret gate will open. However... they told us not to touch the holy relic called the Warding Feather.,Wtedy otworzy się sekretna brama. Jednak... kazali nam nie dotykać świętej relikwii zwanej Piórem Ochrony.,
-NpcTalk_1F5F769862784C37BA7953FF9274EE53_cv_text,"Once this task is finished, I'll return without any argument.","Gdy tylko wykonam to zadanie, wrócę bez sprzeciwów.",
-NpcTalk_3C8AB36EDB254CAC9C998CC929507AD1_cv_text,Any success?,Udało się coś osiągnąć?,
-NpcTalk_C7D540BDE3D344A0A06FC888E51D6C03_cv_text,"Come now, Aus. I thought you and I got along quite well.","No dalej, Aus. Myślałem, że dobrze się dogadywaliśmy.",Mówi: Caelid (mężczyzna)
-NpcTalk_D2CEA190B3A44459975D04375DADD841_cv_text,Did you close the rift? Thank you.,Czy udało się zamknąć szczelinę? Dziękuję.,
-NpcTalk_50CABE5CC24548CABDB4A0FBDD829D8B_cv_text,But I would wager there is a high chance it is sealed within <QK>Zumion Temple</>.,"Ale założyłbym się, że najpewniej zapieczętowano je w <QK>Świątyni Zumion</>.",
-NpcTalk_87D8F530F0324D63A37899517EB3A011_cv_text,"Ah! Supply chest, nyerk!","Ach! Skrzynia z zapasami, nyerk!",
-NpcTalk_CAD28CF7B35F43E28E18ADCA190CAD42_cv_text,"I don't like it underwater. It's cold, and lonely...",Nie lubię przebywać pod wodą. Jest zimno i samotnie...,
-NpcTalk_AF05714BD3BA461E9CA0CF1F5038EAB6_cv_text,Please hurry!,"Proszę, pospiesz się!",
-NpcTalk_EC030D82D77243EF8F65CDA21D3F066B_cv_text,"These items look familiar... Our companions will continue their pilgrimage with us, through that which they left behind.","Te przedmioty wyglądają znajomo... Nasi towarzysze będą kontynuować z nami pielgrzymkę dzięki temu, co po sobie zostawili.",
-NpcTalk_7DE7CA8D78A4428C8D2C6E63D772A3F6_cv_text,There's really no reason for them to turn us down.,"Naprawdę nie mają powodu, żeby nam odmówić.",Mówi: Caelid (mężczyzna)
-NpcTalk_CEFF35559E474F90832467FE347D6AD1_cv_text,"Why you cold-hearted—! The high priestess asked us to gather materials required for Scarlotus, nyerk.","Ty bezduszny...! Arcykapłanka poprosiła nas o zebranie materiałów potrzebnych do rzucenia zaklęcia Scarlotus, nyerk.",
-NpcTalk_EF7EE7790A0C4D258BD02DFEDB309638_cv_text,"If you're going to the Command Post, make sure to read the <QK>Shift Instructions</> in that tent over there first, krak.","Jeśli wybierasz się na posterunek dowodzenia, najpierw przeczytaj <QK>Instrukcje zmiany</> w tamtym namiocie, krak.",
-NpcTalk_6EA3E4A8B85C48988A4BEDC367E616F7_cv_text,"What do you think, {pcname}...?","Co o tym sądzisz, {pcname}...?",
-NpcTalk_FA8B504938834156BC1CFCF40801BD4B_cv_text,This is a lot to take in... Can you explain the situation to me first?,To wszystko jest przytłaczające... Czy możesz najpierw wyjaśnić mi sytuację?,
-NpcTalk_D08803DCB6834F9499DBC8D0D7261642_cv_text,Surely you cannot be serious. This is suicide!,Chyba nie mówisz poważnie. To samobójstwo!,
-NpcTalk_B38C726179AE444997BBAC1E28448781_cv_text,"Any Daeva relics are likely to be found in the Disposal Plant inside, correct?","Relikwie Daev pewnie znajdziemy w środku, w zakładzie utylizacji, prawda?",
-NpcTalk_DC0658F77D4B47D6BF26C49D3A0A36B7_cv_text,Do you have a better suggestion?,Masz lepszą propozycję?,
-NpcTalk_E760B28F0AB24E8EA03033FAEC524E27_cv_text,That's why we say our goodbyes and cremate them. Those of us left behind need comfort too.,"Właśnie dlatego żegnamy się z nimi i poddajemy ich kremacji. Ci, którzy zostali, też potrzebują pocieszenia.",
-NpcTalk_546B12DEBF0D4E10B4AD916836ECA530_cv_text,Intruder! Protect the Command Post!,Intruz! Brońcie posterunku dowodzenia!,
-NpcTalk_9306A7FD85494A3382789C8DE30A2881_cv_text,"The sooner Kochi is back, the better... Oh? The Daeva have returned.","Im szybciej Kochi wróci, tym lepiej... Och? Daevy wróciły.",
-NpcTalk_EEA2CC9DC9814C3188420F002A8D50E2_cv_text,That is fine. We already have the key.,W porządku. Mamy już klucz.,
-NpcTalk_E0CEF226FEE946DDADCE63E2371E73A6_cv_text,"Well, if it's possible... All right, we need time to come up with a plan on how to attack the Drana Plantation anyway.","Cóż, jeśli to możliwe... Dobrze, i tak potrzebujemy czasu, żeby opracować plan ataku na plantację Drany.",Mówi: Caelid (mężczyzna)
-NpcTalk_9685DC7F49764A53AC6D8DEB52905D81_cv_text,We will dissolve the barrier.,Rozpuścimy barierę.,
-NpcTalk_9CD5BB3593734C29BC2D31A93ED76D97_cv_text,"Those poor things. They're truly primal spirits, summoned by the Illusion God himself many eons ago.","Biedactwa. To prawdziwie pierwotne duchy, przywołane przez samego Boga Iluzji przed wieloma eonami.",
-NpcTalk_9A310EFAB1D54408B9034FAE9E19A836_cv_text,"Dymones, you do realize I am included in this ""cohort"" you so look down upon?","Dymones, zdajesz sobie sprawę, że ja też należę do tej „grupy”, na którą tak patrzysz z góry?",
-NpcTalk_77DC4ECFE05444C7B7764373DC65E5CA_cv_text,It's in the <QK>collapsed ruins</> northeast of the Krall Command Post.,Znajdują się w <QK>zawalonych ruinach</> na północny wschód od Posterunku Dowodzenia Krallów.,Mówi: Caelid (mężczyzna)
-NpcTalk_D23E10F3512647A8B51BFBFBFAC8C79D_cv_text,Reda! Raising the Bulwark to protect the world of the Daeva was the only choice the Empyrean Lords had.,"Redo! Wzniesienie Bastionu, by chronić świat Daev, było jedynym wyjściem, jakie mieli władcy Empyreum.",
-NpcTalk_976325DA2A52466BAE317FC67B3EF351_cv_text,"Now, enough delays. We have to move onto the next stage of the operation.",Koniec z dalszymi opóźnieniami. Musimy przejść do kolejnego etapu operacji.,
-NpcTalk_0D9BDAE7A57F49E7BA6BA93AC681AC77_cv_text,"The <QK>Sura</> you encountered in the Coastal Cave was our comrade, and an honorable warrior. On behalf of the Dawn Legion, I thank you for bringing him peace.","<QK>Sura</>, którego spotkano w Nadmorskiej Jaskini, był naszym towarzyszem i honorowym wojownikiem. W imieniu Legionu Świtu dziękuję za zapewnienie mu spokoju.",Mówi: Caelid (mężczyzna)
-NpcTalk_8FCC3926312A4E74BB5926E43BA31690_cv_text,Hithanya will be fine. You know she isn't easily discouraged. It's not like we'll never see each other again.,"Hithanyi nic nie będzie. Wiesz, że łatwo się nie zniechęca. Przecież nie jest tak, że już nigdy się nie zobaczymy.",
-NpcTalk_1FC893239BDC40A188E5F8C9E772B0F8_cv_text,"With Kochi missing, we're back to square one on tracking down the high priestess's whereabouts.","Skoro Kochi zaginął, znów musimy zaczynać od zera poszukiwania miejsca pobytu arcykapłanki.",Mówi: Caelid (mężczyzna)
-NpcTalk_66BE169E14014D398E031B0FFA9EFDB3_cv_text,I heard what happened while I was away. And I've done some thinking...,"Słyszałam, co się wydarzyło podczas mojej nieobecności. I trochę o tym pomyślałam...",Mówi: Hithanya (kobieta)
-NpcTalk_ED86926FC0D547008688FBBE46B2E314_cv_text,"The barrier is not down yet, but... I have a plan. I will take a moment to gather my thoughts.","Bariera jeszcze nie opadła, ale... mam plan. Pozwól mi zebrać myśli.",
-NpcTalk_B67695928BE74D259DA4BAB02B510D6C_cv_text,"I didn't witness the incident myself, but there's no doubt it's those cowardly Aullaeu!","Nie widziałem tego incydentu na własne oczy, ale nie ma wątpliwości, że to ci tchórzliwi Aullaeu!",
-NpcTalk_A3FAF40375074D2D9095A9B5A2EE22E2_cv_text,Luteros is right. Isn't that how our own Legion started? We'll just have to take it one step at a time.,Luteros ma rację. Czy właśnie tak nie powstał nasz Legion? Będziemy musieli iść krok po kroku.,Mówi: Caelid (mężczyzna)
-NpcTalk_3015BB495D2E42F2BB1AD6E2E61758F7_cv_text,Can you hear me?,Słyszysz mnie?,Mówi: Caelid (mężczyzna)
-NpcTalk_BC9EC76F0A9E4966B4C24817677ADF2D_cv_text,"Not to mention, if a brazier gets destroyed or the light goes out, we'll be trapped in the middle of the contaminated area.","A do tego, jeśli kadzielnica zostanie zniszczona albo zgaśnie jej ogień, utkniemy w samym środku skażonego obszaru.",
-NpcTalk_CE20C454A77E4C2B94B67E7239A65750_cv_text,Keep talking and you'll get a taste of these fists. Try running your mouth again when your lips are swollen shut!,"Gadaj dalej, a posmakujesz moich pięści. Spróbuj jeszcze raz się odezwać, kiedy spuchną ci usta!",
-NpcTalk_E4014DCF066941159CB31B6F47E5575E_cv_text,Perion's necklace...?,Naszyjnik Periona...?,Mówi: Hithanya (kobieta)
-NpcTalk_80F85B17EB3146D496B06CBF442107B4_cv_text,What are you doing?,Co robisz?,
-NpcTalk_9F5BA3669463448497D17C16606CD323_cv_text,Go see him now. He's been itching to talk to you.,"Idź do niego, już. Nie może się doczekać, żeby z tobą porozmawiać.",Mówi: Hithanya (kobieta)
-NpcTalk_B067475301504F7688F4606927AD7035_cv_text,This is not the place to discuss such a matter. We will talk more after we return.,"To nie jest miejsce na omawianie takich spraw. Porozmawiamy więcej, gdy wrócimy.",
-NpcTalk_E55A5E4D3E13493F9844CD1778519C06_cv_text,"Hmm, it seems he is telling the truth. Everyone focus on gathering the Illusion Tree's Essence.","Hmm, wygląda na to, że mówi prawdę. Wszyscy skupcie się na zbieraniu Esencji Drzewa Iluzji.",
-NpcTalk_7BBC2B6C68C2481DACA83F128115D113_cv_text,"Okay, {pcname}, go look for them. Nania, contact the headquarters using the Selvis and update them on the current situation.","Dobrze, {pcname}, idź ich poszukać. Nania, skontaktuj się z kwaterą główną przez Selvis i przekaż im informacje o obecnej sytuacji.",Mówi: Caelid (mężczyzna)
-NpcTalk_30E7CDBC6F6B4233A10B57D789DC1656_cv_text,It appears that these are the Aullaeu responsible.,"Wygląda na to, że to właśnie ci Aullaeu są za to odpowiedzialni.",
-NpcTalk_0E6AE32FCF04423CBBAD035B37103825_cv_text,"Be careful, the place is still dangerous.","Uważaj, to miejsce nadal jest niebezpieczne.",
-NpcTalk_46620CA3062445A69DA6BD027CFA0B56_cv_text,Now for the information I promised.,A teraz obiecane informacje.,
-NpcTalk_E27DB00D9EBC43EBA6472F148282DF43_cv_text,"Long ago, this place came under attack from the second Dragon Lord, Meslamtaeda. Zumion and her priests did what they could to fight back...","Dawno temu to miejsce zostało zaatakowane przez drugiego Smoczego Władcę, Meslamtaedę. Zumion i jej kapłani robili, co mogli, by stawić opór...",
-NpcTalk_835220E98E1E4628894F5F918265F38E_cv_text,"There, good as new. Thanks to my outstanding talents! Now don't break it again!","No, jak nowy. Dzięki moim niezwykłym zdolnościom! A teraz już go więcej nie zepsuj!",
-NpcTalk_521776AF61554419B1E016CC5D5CFBF1_cv_text,We are planning to cause chaos at the Drana Plantation by destroying the Power Tower.,"Planujemy siać zamęt na Plantacji Drany, niszcząc Wieżę Mocy.",Mówi: Caelid (mężczyzna)
-NpcTalk_65B7E1A946DD41FB8485B1EB4DEEB371_cv_text,"The birdbrain guard next to you has the key. Steal the key or try using your words, nyerk!","Ten ptasi móżdżek, strażnik stojący obok ciebie, ma klucz. Ukradnij go albo spróbuj załatwić sprawę słowami, nyerk!",
-NpcTalk_C7F3D85F1A5F4BFCA927AA70EE303B78_cv_text,"There's a Krao Cave around here! I know he would appreciate some <QK>Krao Ore</>, nyerk!","Gdzieś tu jest Jaskinia Krao! Wiem, że ucieszyłby się z <QK>Rudy Krao</>, nyerk!",
-NpcTalk_D8F75C65EF71446AACBC8CF406FA0E26_cv_text,"Obtain purification powder from the Guardite, and then burn it along with the vine bundle roots in the brazier.","Zdobądź proszek oczyszczający od Guardite, a następnie spal go w kadzielnicy razem z korzeniami wiązek pnączy.",
-NpcTalk_9FCA0ADF3D7C48BCB2A976E113F377DE_cv_text,"You're Daeva! I'm Sthen, of the Notos Legion. Which force are you a part of?",Jesteście Daevami! Jestem Sthen z Legionu Notos. Do jakiej formacji należycie?,
-NpcTalk_88815A1235C743AC9F139AC9CCB3CCBF_cv_text,"If he finds out we were captured, he'll beat us to death! Please let us go...!","Jeśli dowie się, że nas pojmano, zatłucze nas na śmierć! Proszę, wypuśćcie nas...!",
-NpcTalk_950F1BAD2BA94EF8AD32CE67F389B35C_cv_text,"If the injectors are damaged, they will send troops to investigate. It'll create confusion without arousing too much suspicion.","Jeśli wstrzykiwacze zostaną uszkodzone, Balaurzy wyślą oddziały, żeby to zbadać. To wywoła zamieszanie, nie wzbudzając zbyt dużych podejrzeń.",
-NpcTalk_2166522B92E14ECC9DB51F859CC48243_cv_text,Another rift here!,Kolejna szczelina!,
-NpcTalk_1E280425D574469A9CBBDAB350EC536C_cv_text,"Just like old times, eh, Nania? How does it feel to be scouting together again?","Jak za dawnych czasów, co, Nania? Jak to jest znów razem iść na zwiad?",
-NpcTalk_2EC578AD24094662A132D952E9074636_cv_text,Good. Now for your mount.,Dobrze. Teraz pora na twojego wierzchowca.,Mówi: Nania (kobieta)
-NpcTalk_CA7A1DE9EECB41D4B168E3D885E5B6F3_cv_text,This Shugo is still alive.,Ten Shugo wciąż żyje.,Mówi: Caelid (mężczyzna)
-NpcTalk_A627D9798A5B4F21A03FBE2BD28B068E_cv_text,"I agree with Laveis. We don't know what else could happen. Until the Spirit Tree regains its light, we need to eliminate anything that could threaten it.","Zgadzam się z Laveis. Nie wiemy, co jeszcze może się wydarzyć. Dopóki Drzewo Duchów nie odzyska blasku, musimy wyeliminować wszystko, co może mu zagrażać.",
-NpcTalk_BDFE839B8B9F42B8AD603BC1F1116711_cv_text,Found an item similar to the weapon found in Kochi's quarters.,Znaleziono przedmiot podobny do broni znalezionej w kwaterze Kochiego.,
-NpcTalk_0193D5FDF2DE42CB8E87BCAD35E426E3_cv_text,Hmm... This part sounds important.,Hmm... Ta część brzmi ważnie.,
-NpcTalk_D5A3CAE3D61E489A8121ACBE424B1FB4_cv_text,But yet there's more. A ritual is required to refine and process it.,Ale to nie wszystko. Do jego uszlachetnienia i przetworzenia potrzebny jest rytuał.,
-NpcTalk_88E6740B37E7495EA258085B52E20299_cv_text,Shit...,Cholera...,
-NpcTalk_C1D6C95988FA48C0A368CD4450E45F15_cv_text,"Oh, you're the one that Captain Caelid was talking about? You don't look like much.","Och, to ty jesteś tą osobą, o której mówił kapitan Caelid? Nie wyglądasz na kogoś szczególnego.",
-NpcTalk_2AC9EF0A779E4065858DFA44C13E5C1D_cv_text,"Hmm... No, this is different from the one at his quarters, nyerk.","Hmm... Nie, to coś innego niż to w jego kwaterze, nyerk.",
-NpcTalk_B91A066D281A47BEA82BB3AE0D23A030_cv_text,The air is thick with spirit energy.,Powietrze jest nasycone energią duchową.,Mówi: Hithanya (kobieta)
-NpcTalk_1032CCF2A9F6482DA7F41FA1DB16F317_cv_text,Nobody knows the Spirit Tree better than them. We'll have to give them whatever they ask.,"Nikt nie zna Drzewa Duchów lepiej niż oni. Będziemy musieli dać im wszystko, o co poproszą.",Mówi: Caelid (mężczyzna)
-NpcTalk_1275E94402FC44F8A528460A1E46E208_cv_text,The spirit protecting the tree disappeared?,Duch chroniący drzewo zniknął?,Mówi: Hithanya (kobieta)
-NpcTalk_F93B95869F1C4298B978300990814564_cv_text,I should hope so. Everyone reconvene here as soon as you are done.,"Mam taką nadzieję. Wszyscy zbierzcie się tutaj, gdy tylko skończycie.",
-NpcTalk_0C0F65240FE643D1B8D8984CF6CB80FE_cv_text,Caelid has a point. We don't want to provoke the Balaur again.,Caelid ma rację. Nie chcemy znowu sprowokować Balaurów.,
-NpcTalk_BF0D4C5C5117403FBA8CF46FFE6E63C7_cv_text,Correct. What's the situation in this area?,Zgadza się. Jaka jest sytuacja w tej okolicy?,Mówi: Caelid (mężczyzna)
-NpcTalk_CCD15FBD2EA24642B2FB26D478EFA357_cv_text,"Yes, Nania? What is it?","Tak, Nanio? O co chodzi?",Mówi: Caelid (mężczyzna)
-NpcTalk_B989845920B9481C9C9683E1E3CD1CC9_cv_text,We need to see how many eggs there are. Check that side.,"Musimy sprawdzić, ile jest jaj. Zajrzyj tam.",
-NpcTalk_4BA1C12F22A74A0E9B05561272890F31_cv_text,But that is the entire reason we are trying to get inside.,Ale właśnie dlatego próbujemy się tam dostać.,
-NpcTalk_969B38B325C34F89A05D4EDBD4B97ABF_cv_text,"He's nearby. I'll tell you exactly where he is. Please, just don't tell him we told you!","Jest niedaleko. Powiem ci dokładnie, gdzie go znaleźć. Tylko proszę, nie mów mu, że ci powiedzieliśmy!",
-NpcTalk_B19C361210084092977B1293D482BFFB_cv_text,"I've heard that you helped protect Pilgrim's Rest, and took care of the barrier as well. Thank you.","Dotarły do mnie wieści, że udało ci się ochronić Odpoczynek Pielgrzyma i zająć się barierą. Dziękuję.",
-NpcTalk_8AB46413C958451EBE3B88CB9651C42E_cv_text,Beside Zumion...,Przy Zumion...,
-NpcTalk_269FD300AF274A53BDC93590BA3929AA_cv_text,"It seems to be Astin's secret trade document, containing logs of recent transactions with an unknown trader.","Wygląda na tajny dokument handlowy Astina, zawierający rejestr ostatnich transakcji z nieznanym kupcem.",
-NpcTalk_F31AB9A5A2F841EB8DD08020B1F9F9D8_cv_text,"Ah! I didn't mean it that way, Akarios!","Ach! Nie to miałem na myśli, Akariosie!",
-NpcTalk_9429A5382B2040468949067F7B271AA2_cv_text,"Oh no, nyerk!","O nie, nyerk!",
-NpcTalk_121EAFFED8464FF690119B9529AB7B32_cv_text,Outrageous! Begone!,Skandal! Precz!,
-NpcTalk_21702B459490465CAA7219D6ECA5E714_cv_text,Good. Now we can go to the Shrine.,Dobrze. Teraz możemy iść do Świątyni.,Mówi: Caelid (mężczyzna)
-NpcTalk_D5B809A27CC24A0CACAAC152148F9A1D_cv_text,"You're not injured, {pcname}? Did you find anything in the Command Post?","Nie masz żadnych ran, {pcname}? Udało ci się coś znaleźć na posterunku dowodzenia?",Mówi: Caelid (mężczyzna)
-NpcTalk_85C4BEB062C5465AB47A5CC404A8F78E_cv_text,Let's contact Luteros and Nania in advance and ask them to look for any related clues.,"Skontaktujmy się zawczasu z Luteros i Nanią i poprośmy ich, by poszukali wszelkich powiązanych wskazówek.",Mówi: Caelid (mężczyzna)
-NpcTalk_62CB484E04CF480C832D7E5A6A89669D_cv_text,"I leave it to you, Phernos.","Zostawiam to tobie, Phernosie.",Mówi: Caelid (mężczyzna)
-NpcTalk_BBA1B92BE47D4296BCECB5AC4A32CB58_cv_text,Let us know if there's something we can do while the poison spreads.,"Dajcie nam znać, jeśli możemy coś zrobić, gdy trucizna będzie się rozprzestrzeniać.",Mówi: Caelid (mężczyzna)
-NpcTalk_783CD649674F4EA083B75434F136F9D8_cv_text,"There's no choice, nyerk. We'll have to ford the river, even if our fur gets wet.","Nie ma wyboru, nyerk. Musimy przeprawić się przez rzekę, nawet jeśli zmoknie nam futro.",
-NpcTalk_A31BEC86238A46AEA9DC70F3316F69AC_cv_text,The flame of illusion in the Oath Brazier spreads its light across the garden.,Płomień iluzji w Kadzielnicy Przysięgi rozświetla ogród.,
-NpcTalk_5A544C6F307E424B801EFAF6B5CE8573_cv_text,That one on the far right is <QK>Fossa</>! A common choice. I recommend it for a smooth ride.,"Ten po prawej, na samym końcu, to <QK>Fossa</>! Częsty wybór. Polecam go na komfortową przejażdżkę.",
-NpcTalk_49713FA45AAF44E2AF136F9774B35F38_cv_text,Then what about the key?,A co z kluczem?,Mówi: Caelid (mężczyzna)
-NpcTalk_F65A1E04576743D4BEF9ABE3361FC610_cv_text,"Thank you. We'll handle the rest, so their deaths won't be in vain.","Dziękuję. Zajmiemy się resztą, żeby ich śmierć nie poszła na marne.",

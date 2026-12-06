@@ -1,4 +1,29 @@
 ﻿klucz,angielski,polski,uwagi
+NpcTalk_C6796A2518DA404E8100C4EC975AA7D6_cv_text,You there! Daeva! Help meeeee!,Ty tam! Daevo! Pomóóóóż mi!,
+NpcTalk_2E2FC7A799084F42A16372F42ACBA9FB_cv_text,You evil Lepharists! What are you scheming?,Wy podli Lepharyści! Co knujecie?,Mówi: Chloris (kobieta)
+NpcTalk_40C993AB69864F898B40926CBEB01623_cv_text,Absorbing the other Fragments and becoming whole. This is the path before you.,Pochłonięcie pozostałych Fragmentów i stanie się całością. Taka droga przed tobą.,
+NpcTalk_CF4C99AAFCFF4FDAB35DA567C17DE8F6_cv_text,Those meddlesome villagers...!,Ci wścibscy wieśniacy...!,
+NpcTalk_8693641C0F0C414B9BEFCAD16D48CBD4_cv_text,Stupid bastard!,Ty głupi draniu!,
+NpcTalk_AEE220D3A5844F3084ACF0F95F624E77_cv_text,Are you a Balaur? Or a Daeva? It matters not. I will kill all in my way!,"Jesteś Balaurem? A może Daevą? To bez znaczenia. Zabiję każdego, kto stanie mi na drodze!",
+NpcTalk_3B164AACE62A40D980618CDD0F09313E_cv_text,How dare you defile the resting place of the gods!,Jak śmiesz bezcześcić miejsce spoczynku bogów!,
+NpcTalk_797FEDA591A148D899572B59F634FBA9_cv_text,"Oh, Zumion...","Och, Zumion...",
+NpcTalk_CBC140A038AE4A6D82B2D8CB9D4E1D92_cv_text,Anyone who comes after my belongings will die!,"Każdy, kto tknie moje rzeczy, zginie!",
+NpcTalk_FF4B3CD2000C4C1D93F7EA0F389EE7C1_cv_text,You'll never take them!,Nigdy ich nie dostaniesz!,
+NpcTalk_BB07482F9DC6441E90FF9935CB341CD5_cv_text,"Die, traitor!","Giń, zdrajco!",
+NpcTalk_17161871AF4443AA8AA4D46A2F36A19E_cv_text,I hope the experiment proceeds smoothly...,"Mam nadzieję, że eksperyment przebiegnie bez zakłóceń...",
+NpcTalk_9D19691418EC46E29BAB71E126E2539C_cv_text,I'd advise surrendering quietly.,Radziłbym poddać się bez szemrania.,
+NpcTalk_EE879DA4A1B84F4BA253A11D108CBE7C_cv_text,A Varg? The Balaur have mutated their dogs into monsters.,Varg? Balaurzy zmutowali swoje psy w potwory.,Mówi: Nemon (kobieta)
+NpcTalk_5C3F1330CB64458ABABD59C09FFC6F51_cv_text,"Now, how to sell these stolen goods...",No i jak sprzedać te skradzione towary...,
+NpcTalk_41FD5F0901334B8781B2B278AAB8EB97_cv_text,"The fake high priest Sigebert strides forward triumphantly, holding the artifact in his hand. Sigebert places the artifact upon the altar before the throne. Consumed by madness, he unleashes the power bestowed upon him by Fafnir.","Fałszywy arcykapłan Sigebert kroczy triumfalnie naprzód, trzymając artefakt w dłoni. Sigebert umieszcza artefakt na ołtarzu przed tronem. Ogarnięty szaleństwem, uwalnia moc, którą obdarzył go Fafnir.",
+NpcTalk_EF680749159444C2AD5F6E958C3311D1_cv_text,I must serve Kraka well!,Muszę dobrze służyć Krace!,
+NpcTalk_B5088C1C58BE42939A6C6F9A409F6430_cv_text,Time to release the Gravarax!,Czas uwolnić Gravarax!,
+NpcTalk_DB507127A6F54A0F89FC8B8B4E1B65E5_cv_text,How boring.,Ale nuda.,
+NpcTalk_0AC09C8913504B64A16F944B0856855C_cv_text,Intruders!,Intruzi!,
+NpcTalk_EB4B6C0A73704CE5AEFB850A53F2C9D6_cv_text,"Where is the High Priest's Fafnite? Earlier, that man...!",Gdzie jest Fafnit arcykapłana? Wcześniej ten człowiek...!,Mówi: Nemon (kobieta)
+NpcTalk_42B8E4D00ECE4F419A4882A7EEEFC0D3_cv_text,Ahh! Karas!,Ach! Karas!,
+NpcTalk_5209A0C5560D40D7B3E108DF0D631E91_cv_text,The airship is on standby at Lacrima Cliff.,Sterowiec czeka w gotowości przy Klifie Lacrima.,
+NpcTalk_8ED42372F97544B8BF6F227A13D56424_cv_text,Marchutan's body scatters like red iron dust mixed with sand. Marchutan's voice echoes faintly. Nemon takes the Artifact of Eternity and contains Marchutan's essence within it.,"Ciało Marchutana rozsypuje się niczym czerwony pył żelazny zmieszany z piaskiem. Głos Marchutana cichnie, niosąc się echem. Nemon bierze Artefakt Wieczności i zamyka w nim esencję Marchutana.",
+NpcTalk_07106038AD7B46F989AA29249BEE0CE5_cv_text,Check this too.,Sprawdź też to.,Mówi: Nemon (kobieta)
 NpcTalk_827BB51ABAC440AC94F1C5DBF26175B2_cv_text,"Marchutan's shell kneels on the ground.
 Cracks appear, and light shines from its eyes.
 Its cracked face gazes blankly before examining its own body.","Powłoka Marchutana klęka na ziemi.
@@ -2112,21 +2137,3 @@ Odzyskaj fafnit arcykapłana z Magazynu Fafnitu w twierdzy.",Mówi: Nemon (kobie
 NpcTalk_83A34D4FCA604939BA15FAE2233B8A0F_cv_text,"Oh, that's such a relief! Now the forest will be able to heal even faster.","Och, co za ulga! Teraz las będzie mógł odzyskać siły jeszcze szybciej.",Mówi: Ecco (kobieta)
 NpcTalk_63D8AEAFB16441D4A8B626E251680FB5_cv_text,"Well, aren't you a nimble worker. It's all in good condition. Better than expected, even.","No proszę, ależ zręcznie pracujesz. Wszystko jest w dobrym stanie. Nawet lepszym, niż się spodziewałam.",Mówi: Keller (kobieta)
 NpcTalk_A905EE75098B49D6B420E9DCAB6BA86D_cv_text,To borrow a word from Hadala... This farce ends here.,Cytując Hadalę... Ta farsa kończy się tutaj.,Mówi: Nemon (kobieta)
-NpcTalk_970DD2F3A3BB4D0097C2A8453DA0C7E6_cv_text,"If we're going to work together, I need to know I can trust you. Oh? Nemon saved you in Ishalgen?","Jeśli mamy współpracować, muszę wiedzieć, że mogę ci zaufać. Och? Nemon uratowała cię w Ishalgen?",Mówi: Ulgorn (mężczyzna)
-NpcTalk_F9ADA14901094EB997F565CAC31F5667_cv_text,"I was so focused on avoiding the poison, I didn't consider I'd encounter mutants as well.","Tak bardzo skupiałem się na unikaniu trucizny, że nie brałem pod uwagę, iż natknę się również na mutanty.",
-NpcTalk_BBADEF9D199B40CDB86D54D7DB0B1018_cv_text,"Take care, Urd. We'll be back as soon as we can, keep an eye on the high priest until then.","Uważaj na siebie, Urd. Wrócimy, gdy tylko będziemy mogli. Do tego czasu miej oko na arcykapłana.",Mówi: Nemon (kobieta)
-NpcTalk_EC38BAC3E764408FAD38DD9C1DC412B9_cv_text,How did it go?,Jak poszło?,
-NpcTalk_A920E4E1A9DA48A4803EB99BBCE6238F_cv_text,"I have a bad feeling about this. If they went deeper into the cemetery, where could they have gone?","Mam złe przeczucia. Jeśli zeszli głębiej na cmentarz, dokąd mogli pójść?",Mówi: Ulgorn (mężczyzna)
-NpcTalk_C99F732F2EB94EC4BF470015AF3372F8_cv_text,"Skarm! Wake up! It's me, Menrik!","Skarm! Obudź się! To ja, Menrik!",
-NpcTalk_5EC5677AF42C4E81992F4704CC2000A3_cv_text,There are items that appear to be stolen Nornir belongings.,"Są tu przedmioty, które wyglądają na skradzione rzeczy Nornirów.",
-NpcTalk_065D7A75E71F4F2A86523C2D52F0D592_cv_text,"When you <QK>resonate with a monolith</> like this, you will gain some of the strength and abilities of the Empyrean Lords.","Kiedy <QK>nawiążesz rezonans z monolitem</> takim jak ten, zyskasz część siły i zdolności władców Empyreum.",
-NpcTalk_E26F22C516494F2A8AD106BAC83855B1_cv_text,"Our retreat is more than secured, so hurry over.","Nasze miejsce odwrotu jest doskonale zabezpieczone, więc pospiesz się.",Mówi: Nemon (kobieta)
-NpcTalk_30CE03214F9D4FE1A5F3EA0EE554FBB7_cv_text,Amunta himself...? Does that mean he's safe?!,"Sam Amunta...? Czy to znaczy, że jest bezpieczny?!",
-NpcTalk_74EE4B7D2D8844E69D3ED086A1A58FFB_cv_text,This must be the key.,To musi być klucz.,
-NpcTalk_F799444FCE444547A7EA2CB101C3696F_cv_text,I'm with Urd on this.,Zgadzam się w tej sprawie z Urd.,Mówi: Hadala (kobieta)
-NpcTalk_DE6C1E4E70AD4C23AFB71C323779D5CA_cv_text,"Anyway, it was a disaster.","Tak czy inaczej, to była katastrofa.",
-NpcTalk_C538D843416343CFBA279C0598D947BA_cv_text,"There are Balaur Skirmishers near the lake, too. It would be best to deal with them first.",Nad jeziorem są też wojownicy Balaurów. Najlepiej najpierw się z nimi rozprawić.,
-NpcTalk_955D0F81F3824DE7ACB3ECE431B28D6C_cv_text,"Be careful not to stay in it for too long. I'm not as tough as you, so I'll stay clear.","Uważaj, żeby nie zostać w tym zbyt długo. Nie jestem tak twardy jak ty, więc będę trzymać się z dala.",
-NpcTalk_58C0334D739E44E782007B670BF2524C_cv_text,Kru... I suppose you have a point. The only Mau nearby who deal with Fafnite are the <QK>Black Claw Tribe</>.,"Kru... Chyba masz rację. Jedyni Mau w okolicy, którzy zajmują się fafnitem, to <QK>plemię Czarnego Pazura</>.",
-NpcTalk_46E400DC9966472BA47D9B11303B67C8_cv_text,"Oh, and there was an underground fortress they used to gather in! But don't ask me where it is. Rumor has it they gave their lives to erect a barrier, so people prefer to steer clear.","A, i była tam podziemna twierdza, w której zwykli się gromadzić! Ale nie pytaj mnie, gdzie się znajduje. Podobno oddali życie, by wznieść barierę, więc ludzie wolą trzymać się od niej z daleka.",
-NpcTalk_08B6A80666BF4E57B18FF896CB017B8D_cv_text,Of course. That place used to be our sanctum. But now my comrades are no more than corpses floating atop the lake...,Oczywiście. To miejsce było kiedyś naszą świątynią. Ale teraz moi towarzysze są tylko zwłokami unoszącymi się na powierzchni jeziora...,

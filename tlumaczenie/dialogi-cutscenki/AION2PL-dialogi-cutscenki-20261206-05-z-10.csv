@@ -1,4 +1,21 @@
 ﻿klucz,angielski,polski,uwagi
+NpcTalk_FF2DD9FB239D488292B6AD18270B2071_cv_text,I'll meet you at Dundu's Rest!,Spotkamy się w Odpoczynku Dundu!,Mówi: Nania (kobieta)
+NpcTalk_5778270C765E443A97FF3470DCC8C462_cv_text,"The situation's terrible, as expected. *cough* We need to hurry up and get an antidote...","Sytuacja jest fatalna, jak można się było spodziewać. *kaszlnięcie* Musimy się pospieszyć i zdobyć antidotum...",
+NpcTalk_3C9555E698434E9B875DF045046A22FD_cv_text,"So, everyone's here. You remember the plan, right? The two of us will enter from the front, and Dymones will enter from the rear.","No dobrze, wszyscy już są. Pamiętacie plan, prawda? We dwoje wejdziemy od frontu, a Dymones wejdzie od tyłu.",Mówi: Caelid (mężczyzna)
+NpcTalk_08103398D6224B32A3EF2091BBA4BFA2_cv_text,May I ask one more favor? There might be records left inside here from before the temple sank.,Czy mogę prosić o jeszcze jedną przysługę? W środku mogą znajdować się zapiski sprzed zatonięcia świątyni.,
+NpcTalk_28716F40040A4448AE2D65AF68BC9458_cv_text,"I knew you could do it, nyerk. Since we have destroyed the Fafnite, the Shugo won't be hearing things anymore.","Wiedziałem, że ci się uda, nyerk. Skoro zniszczyliśmy fafnit, Shugo nie będą już słyszeć tych głosów.",
+NpcTalk_92E1AD37FFF5472682982AE71B978448_cv_text,"Psh, since when do you care?","Ech, od kiedy cię to obchodzi?",
+NpcTalk_82F7001CDF3B4E46AD93E5D24309480A_cv_text,I have a bad feeling we might have fallen into a trap.,Mam złe przeczucia. Chyba wpadliśmy w pułapkę.,
+NpcTalk_E08D6070D44A44599C0FE5A68B932586_cv_text,The Illusion Cavaliers have endured this long without the High Priestess. I have a duty to ensure their pain and effort were not in vain.,"Rycerze Iluzji przetrwali tak długo bez arcykapłanki. Moim obowiązkiem jest dopilnować, by ich cierpienie i wysiłek nie poszły na marne.",
+NpcTalk_C50B8B7CAA3C4FF196E8038BF89FE432_cv_text,Have you ever thought about what Odyle really is? You'll need to understand that if you want to appreciate how big this experiment is.,"Czy zdarzyło ci się zastanawiać, czym naprawdę jest Odyle? Musisz to zrozumieć, by docenić skalę tego eksperymentu.",
+NpcTalk_51DAF6CB5CC24366BCAC751A917D00B5_cv_text,Do you really want to end it there? What happened with the high priestess... Was that just another task to check off the list for you?,Naprawdę chcesz tak to zakończyć? Co się stało z arcykapłanką... Czy to było dla ciebie tylko kolejne zadanie do odhaczenia?,Mówi: Caelid (mężczyzna)
+NpcTalk_73356C4E191C43AC8AA241C8C79B33A1_cv_text,Let's start!,Zaczynajmy!,Mówi: Nania (kobieta)
+NpcTalk_DD47F2BF611442939CC044F45B032B92_cv_text,"Yes. I'm counting on you. Assistant Handler Minos chased it all the way to the <QK>Eastern Cantas Valley</>, so go there first.","Tak. Liczę na ciebie. Pomocnik tresera Minos ścigał ją aż do <QK>Wschodniej Doliny Cantas</>, więc najpierw udaj się tam.",
+NpcTalk_C5A7C9A545D64F3BB444B1D4989A9B61_cv_text,"Ooh, look! We've got ourselves a groupie, kru!","Ooo, patrz! Mamy tu własnego fana, kru!",
+NpcTalk_88D5DD71D77846AF957F6DCEDEC7564C_cv_text,"Oh! A Daeva! You look much more useful than a Shugo! Help me, please! Ah, what am I saying?","O! Daevo! Wygląda na to, że przydasz się znacznie bardziej niż Shugo! Pomóż mi, proszę! Ach, co ja wygaduję?",
+NpcTalk_F006D90DF0794E6488ECB994FF64362C_cv_text,Come to the southeast of Cantas Valley. I'll tell you where to find their storage.,"Przyjdź w południowo-wschodnią część Doliny Cantas. Powiem ci, gdzie znaleźć ich magazyn.",Mówi: Nania (kobieta)
+NpcTalk_347CFDCC63DD4B92BF473C9E441A7E3F_cv_text,...This video... Perion must have prepared it for a proposal. That's just like him...,...Ten film... Perion musiał go przygotować na potrzeby oświadczyn. Całkiem w jego stylu...,Mówi: Hithanya (kobieta)
+NpcTalk_122FA3EC92B44B8793A344AAD5A15731_cv_text,So it ends just like that? Such a priceless opportunity... What a letdown.,I tak po prostu koniec? Taka bezcenna okazja... Co za rozczarowanie.,
 NpcTalk_AD1F527F6A6C41E5B92EF2993F751367_cv_text,Check the fallen Renegade Daeva for a <QK>key</> to the locked door.,Przeszukaj ciało poległej zbuntowanej Daevy i znajdź <QK>klucz</> do zamkniętych drzwi.,
 NpcTalk_E18BF93ECAA34ECEB1A0D39B7018FC88_cv_text,"Hmm. Kinda hard to explain with words... Here, take this book. Give it a read.","Hmm. Trudno to jakoś opisać... Proszę, weź tę książkę. Przeczytaj ją.",
 NpcTalk_2DE8123DCFA14EEC80C12F4F29A011FF_cv_text,"If the remaining soul power concentrates at the severed part, putting them together might become easier.","Jeśli pozostała moc duszy skupi się w odciętej części, być może łatwiej będzie je połączyć.",
@@ -2532,28 +2549,3 @@ NpcTalk_0008CA055A0543CB96449549CDCE9671_cv_text,Let's hurry.,Pospieszmy się.,M
 NpcTalk_370B9172D31841258CEA4DC88CF943F9_cv_text,Who let you in here?,Kto cię tu wpuścił?,
 NpcTalk_8D8336DEB0D14DF29A81BA778551B9DC_cv_text,What should I have for dinner tonight...?,Co dziś zjeść na kolację...?,
 NpcTalk_546C4FEB428C4DDB9AAE012219CFE314_cv_text,Obtained <QK>Damage Tolerance increase</> effect.,Otrzymano efekt <QK>zwiększenia odporności na obrażenia</>.,
-NpcTalk_C6796A2518DA404E8100C4EC975AA7D6_cv_text,You there! Daeva! Help meeeee!,Ty tam! Daevo! Pomóóóóż mi!,
-NpcTalk_2E2FC7A799084F42A16372F42ACBA9FB_cv_text,You evil Lepharists! What are you scheming?,Wy podli Lepharyści! Co knujecie?,Mówi: Chloris (kobieta)
-NpcTalk_40C993AB69864F898B40926CBEB01623_cv_text,Absorbing the other Fragments and becoming whole. This is the path before you.,Pochłonięcie pozostałych Fragmentów i stanie się całością. Taka droga przed tobą.,
-NpcTalk_CF4C99AAFCFF4FDAB35DA567C17DE8F6_cv_text,Those meddlesome villagers...!,Ci wścibscy wieśniacy...!,
-NpcTalk_8693641C0F0C414B9BEFCAD16D48CBD4_cv_text,Stupid bastard!,Ty głupi draniu!,
-NpcTalk_AEE220D3A5844F3084ACF0F95F624E77_cv_text,Are you a Balaur? Or a Daeva? It matters not. I will kill all in my way!,"Jesteś Balaurem? A może Daevą? To bez znaczenia. Zabiję każdego, kto stanie mi na drodze!",
-NpcTalk_3B164AACE62A40D980618CDD0F09313E_cv_text,How dare you defile the resting place of the gods!,Jak śmiesz bezcześcić miejsce spoczynku bogów!,
-NpcTalk_797FEDA591A148D899572B59F634FBA9_cv_text,"Oh, Zumion...","Och, Zumion...",
-NpcTalk_CBC140A038AE4A6D82B2D8CB9D4E1D92_cv_text,Anyone who comes after my belongings will die!,"Każdy, kto tknie moje rzeczy, zginie!",
-NpcTalk_FF4B3CD2000C4C1D93F7EA0F389EE7C1_cv_text,You'll never take them!,Nigdy ich nie dostaniesz!,
-NpcTalk_BB07482F9DC6441E90FF9935CB341CD5_cv_text,"Die, traitor!","Giń, zdrajco!",
-NpcTalk_17161871AF4443AA8AA4D46A2F36A19E_cv_text,I hope the experiment proceeds smoothly...,"Mam nadzieję, że eksperyment przebiegnie bez zakłóceń...",
-NpcTalk_9D19691418EC46E29BAB71E126E2539C_cv_text,I'd advise surrendering quietly.,Radziłbym poddać się bez szemrania.,
-NpcTalk_EE879DA4A1B84F4BA253A11D108CBE7C_cv_text,A Varg? The Balaur have mutated their dogs into monsters.,Varg? Balaurzy zmutowali swoje psy w potwory.,Mówi: Nemon (kobieta)
-NpcTalk_5C3F1330CB64458ABABD59C09FFC6F51_cv_text,"Now, how to sell these stolen goods...",No i jak sprzedać te skradzione towary...,
-NpcTalk_41FD5F0901334B8781B2B278AAB8EB97_cv_text,"The fake high priest Sigebert strides forward triumphantly, holding the artifact in his hand. Sigebert places the artifact upon the altar before the throne. Consumed by madness, he unleashes the power bestowed upon him by Fafnir.","Fałszywy arcykapłan Sigebert kroczy triumfalnie naprzód, trzymając artefakt w dłoni. Sigebert umieszcza artefakt na ołtarzu przed tronem. Ogarnięty szaleństwem, uwalnia moc, którą obdarzył go Fafnir.",
-NpcTalk_EF680749159444C2AD5F6E958C3311D1_cv_text,I must serve Kraka well!,Muszę dobrze służyć Krace!,
-NpcTalk_B5088C1C58BE42939A6C6F9A409F6430_cv_text,Time to release the Gravarax!,Czas uwolnić Gravarax!,
-NpcTalk_DB507127A6F54A0F89FC8B8B4E1B65E5_cv_text,How boring.,Ale nuda.,
-NpcTalk_0AC09C8913504B64A16F944B0856855C_cv_text,Intruders!,Intruzi!,
-NpcTalk_EB4B6C0A73704CE5AEFB850A53F2C9D6_cv_text,"Where is the High Priest's Fafnite? Earlier, that man...!",Gdzie jest Fafnit arcykapłana? Wcześniej ten człowiek...!,Mówi: Nemon (kobieta)
-NpcTalk_42B8E4D00ECE4F419A4882A7EEEFC0D3_cv_text,Ahh! Karas!,Ach! Karas!,
-NpcTalk_5209A0C5560D40D7B3E108DF0D631E91_cv_text,The airship is on standby at Lacrima Cliff.,Sterowiec czeka w gotowości przy Klifie Lacrima.,
-NpcTalk_8ED42372F97544B8BF6F227A13D56424_cv_text,Marchutan's body scatters like red iron dust mixed with sand. Marchutan's voice echoes faintly. Nemon takes the Artifact of Eternity and contains Marchutan's essence within it.,"Ciało Marchutana rozsypuje się niczym czerwony pył żelazny zmieszany z piaskiem. Głos Marchutana cichnie, niosąc się echem. Nemon bierze Artefakt Wieczności i zamyka w nim esencję Marchutana.",
-NpcTalk_07106038AD7B46F989AA29249BEE0CE5_cv_text,Check this too.,Sprawdź też to.,Mówi: Nemon (kobieta)
