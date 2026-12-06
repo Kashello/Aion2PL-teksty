@@ -43,6 +43,12 @@ Nie musisz brać całego pliku naraz — możesz wypełnić choćby kilka wiersz
 | `polski` | tutaj wpisz tłumaczenie |
 | `uwagi` | podpowiedzi (np. kto mówi w dialogu i jakiej jest płci) oraz miejsce na komentarz |
 
+## 🤝 Dołącz
+
+- Pełny przewodnik: **[CONTRIBUTING.md](CONTRIBUTING.md)** (jak zacząć krok po kroku).
+- Chcesz się pochwalić wkładem? Dopisz się do **[TLUMACZE.md](TLUMACZE.md)**.
+- Co kto bierze i zgłaszanie błędów: zakładka **[Issues](../../issues)**.
+
 ## 🔗 Linki
 
 - Repozytorium tekstów: <https://github.com/Kashello/Aion2PL-teksty>
