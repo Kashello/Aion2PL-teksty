@@ -24,6 +24,16 @@ otworzyć i edytować na GitHubie). Weź jedną część, przetłumacz i odeśli
 
 Nie musisz brać całego pliku naraz — możesz wypełnić choćby kilka wierszy.
 
+## ⚖️ Zasady tłumaczenia
+
+- **Bezpłciowo wobec gracza.** W AION gracz może być kobietą albo mężczyzną, więc teksty zwracające
+  się do gracza pisz neutralnie. Unikaj form typu „zrobiłeś/zrobiłaś" — użyj np. „udało ci się",
+  „musisz", „twoim zadaniem jest".
+- **Nazwy umiejętności (skille) zostaw po angielsku.** Podobnie inne nazwy własne, które w grze
+  funkcjonują po angielsku — nie tłumacz ich.
+- **Dialogi i cutscenki.** W kolumnie **uwagi** jest podpowiedź „Mówi: … (kobieta/mężczyzna)" —
+  dobierz rodzaj wypowiedzi (np. „powiedziałem" vs „powiedziałam") do płci mówiącej postaci.
+
 ## 📝 Kolumny
 
 | Kolumna | Opis |
@@ -31,7 +41,7 @@ Nie musisz brać całego pliku naraz — możesz wypełnić choćby kilka wiersz
 | `klucz` | identyfikator tekstu w grze — **nie zmieniaj** |
 | `angielski` | oryginał z gry — **nie zmieniaj** |
 | `polski` | tutaj wpisz tłumaczenie |
-| `uwagi` | miejsce na komentarz (opcjonalnie) |
+| `uwagi` | podpowiedzi (np. kto mówi w dialogu i jakiej jest płci) oraz miejsce na komentarz |
 
 ## 🔗 Linki
 
