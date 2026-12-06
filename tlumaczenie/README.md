@@ -10,3 +10,9 @@ Pliki są podzielone na foldery wg kategorii (np. `questy/`, `interfejs/`, `skil
 4. Na dole wybierz **Propose changes** → otwórz pull request.
 
 Nie trzeba brać całego pliku naraz — można wypełnić część wierszy.
+
+## Zasady tłumaczenia
+
+- **Bezpłciowo wobec gracza.** Gracz może być kobietą lub mężczyzną, więc teksty zwracające się do gracza pisz neutralnie. Unikaj form typu „zrobiłeś/zrobiłaś" — użyj np. „udało ci się", „musisz", „twoim zadaniem jest".
+- **Nazwy umiejętności (skille) zostaw po angielsku.** Tak samo inne nazwy własne, które w grze funkcjonują po angielsku — nie tłumacz ich.
+- **Dialogi:** w kolumnie **uwagi** jest podpowiedź „Mówi: … (kobieta/mężczyzna)". Dobierz formę (rodzaj) wypowiedzi do płci mówiącej postaci.
