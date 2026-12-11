@@ -1512,9 +1512,9 @@ String_STR_ITEM_CONVERSION_RECIPE_D_C_03A_B_DESC_body,"Teaches you how to perfor
 String_STR_ITEM_WING_D_BMSHOP_24A_B_DESC_body,Grants [Fluffy Chick Wings].,Zapewnia [Fluffy Chick Wings].,
 String_STR_ITEM_ELEVATE_EXTRACTFORCE_MASTER_A_C_01_B_DESC_body,"Unlocks the secrets of Essence Extraction upgrade.
 
-Advances the capped Essence Extraction Proficiency Level to Artisan.","Odkrywa tajniki ulepszania ekstrakcji esencji.
+Advances the capped Essence Extraction Proficiency Level to Master.","Odkrywa tajniki ulepszania ekstrakcji esencji.
 
-Podnosi maksymalny poziom biegłości w ekstrakcji esencji do rangi Rzemieślnika.",
+Podnosi maksymalny poziom biegłości w ekstrakcji esencji do poziomu mistrzowskiego.",
 String_STR_ITEM_EVENT_BOX_CHRISTMAS_ENCHANTSTONE_A_01_B_DESC_body,"Grants a Soulstone based on a fixed probability.
 There is a low chance of obtaining a Superior Soulstone.","Daje Kamień Duszy z określonym prawdopodobieństwem.
 Istnieje niewielka szansa na zdobycie Superior Soulstone.",
@@ -2014,9 +2014,9 @@ String_STR_ITEM_BOX_REWARD_ONBOARDING_006A_B_DESC_body,"A chest containing an En
 Contains a +10 Fire Temple weapon and a +10 Nuakum Guard.","Skrzynia zawierająca broń Rozjuszonej Kromede i Strażnika Nuakum.
 Zawiera broń ze Świątyni Ognia +10 oraz Strażnika Nuakum +10.",
 String_STR_ITEM_WING_D_BMSHOP_26A_B_DESC_body,Grants [Sweet Dreamy Cloud Wings].,Przyznaje [Sweet Dreamy Cloud Wings].,
-String_STR_ITEM_BOX_GATHER_SKIN_L_01_B_DESC_body,"The Skin chest that Poko lost.
-Precious treasure that belonged to Poko, who dreamed of becoming a successful peddler like Dundu.","Skrzynia ze skórkami, którą zgubił Poko.
-Cenny skarb należący do Poko, który marzył, by zostać odnoszącym sukcesy handlarzem jak Dundu.",
+String_STR_ITEM_BOX_GATHER_SKIN_L_01_B_DESC_body,"A skin bundle that Poko lost.
+Precious treasure that belonged to Poko, who dreamed of becoming a successful peddler like Dundu.","Zestaw skórek zgubiony przez Poko.
+Cenny skarb należący do Poko, który marzył o tym, by zostać odnoszącym sukcesy handlarzem, takim jak Dundu.",
 String_STR_ITEM_MATERIAL_WING_GATHER_A_L_02A_B_DESC_body,"A feather found while gathering [Logs].
 Use as a Substance Morph material to obtain [Spirit Wings].","Pióro znalezione podczas zbierania [Logs].
 Użyj jako materiału do Przemiany substancji, aby zdobyć [Spirit Wings].",

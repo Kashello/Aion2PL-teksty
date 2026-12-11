@@ -1,4 +1,5 @@
 ﻿klucz,angielski,polski,uwagi
+String_STR_ITEM_MATERIAL_GATHER_FOOD_D_C_01B_F_DESC_body,A cooking ingredient.,Składnik do gotowania.,
 String_STR_ITEM_MATERIAL_CRAFTEQUIP_CHANGE_D_U_03A_B_DESC_body,"A material condensed from the pure power of the Ebony Dragon Lord. It can be used to craft Ebony Dragon Lord Weapons by following a special recipe.
 Obtained by using Substance Morph on Enraged Kromede Weapons, Nuakum Guard, and Artisan's Splendent Weapons.","Materiał skondensowany z czystej mocy Hebanowego Smoczego Władcy. Można go użyć do wytworzenia broni Hebanowego Smoczego Władcy według specjalnej receptury.
 Uzyskiwany za pomocą Przemiana substancji z broni Enraged Kromede, Nuakum Guard i Artisan's Splendent Weapons.",
@@ -814,9 +815,9 @@ Rodzaj i wartość statystyk są ustalane losowo.",
 String_STR_ITEM_TEST_BOX_MAGICSTONE_LIMIT_A_C_01A_B_DESC_body,Randomly obtain 1 Manastone or Soulstone.,Losowo otrzymasz 1 kamień many lub kamień duszy.,
 String_STR_ITEM_ELEVATE_CRAFTTAILOR_MASTER_A_C_01_B_DESC_body,"Unlocks the secrets of Armorsmithing upgrade.
 
-Advances the capped Armorsmithing Proficiency Level to Artisan.","Odkrywa tajniki ulepszania płatnerstwa.
+Advances the capped Armorsmithing Proficiency Level to Master.","Odkrywa tajniki ulepszania płatnerstwa.
 
-Podnosi maksymalny poziom biegłości w płatnerstwie do rangi Rzemieślnika.",
+Podnosi maksymalny poziom biegłości w płatnerstwie do poziomu mistrzowskiego.",
 String_STR_ITEM_BOX_SELLECT_PREBOOK_VEHICLE_A_S_01_B_DESC_body,"A gift for pre-registration customers!
 
 Grants both pets.
@@ -1455,9 +1456,9 @@ String_STR_ITEM_BOX_SHOP_GODSTONE_A_01_B_DESC_body,"A chest containing the stone
 Grants 1 type of Rare-grade Theostone based on a fixed probability.","Skrzynia zawierająca kamień nasycony boską mocą.
 Grants 1 type of Rare-grade Theostone based on a fixed probability.",
 String_STR_ITEM_MATERIAL_GATHER_GEMSTONE_A_R_03_F_DESC_body,A gemstone infused with valuable gems. Used as a material for handicrafting accessories.,Kamień nasycony cennymi klejnotami. Używany jako materiał do wyrobu akcesoriów w rękodziele.,
-String_STR_ITEM_BOX_GATHER_SKIN_D_01_B_DESC_body,"The Skin chest that Poko lost.
-Precious treasure that belonged to Poko, who dreamed of becoming a successful peddler like Dundu.","Skrzynia ze skórkami, którą zgubił Poko.
-Cenny skarb należący do Poko, który marzył, by zostać odnoszącym sukcesy handlarzem jak Dundu.",
+String_STR_ITEM_BOX_GATHER_SKIN_D_01_B_DESC_body,"A skin bundle that Poko lost.
+Precious treasure that belonged to Poko, who dreamed of becoming a successful peddler like Dundu.","Zestaw skórek zgubiony przez Poko.
+Cenny skarb należący do Poko, który marzył o tym, by zostać odnoszącym sukcesy handlarzem, takim jak Dundu.",
 String_STR_ITEM_BOX_ENCHANTSTONE_A_C_03A_B_DESC_body,"Grants a Manastone or Soulstone based on a fixed probability.
 Certain chance to obtain a Superior Manastone or Superior Soulstone.","Przyznaje Manastone lub Soulstone według ustalonego prawdopodobieństwa.
 Określona szansa na zdobycie Superior Manastone lub Superior Soulstone.",
@@ -1894,9 +1895,9 @@ String_STR_ITEM_REGION_RECIPE_D_L_08_B_DESC_body,"Teaches you how to craft [Plac
 String_STR_ITEM_QUESTSCROLL_DUTY_D1_ABYSS_LEGEND_01_02A_B_DESC_body,Use to obtain an Epic Chaotic Lower Reshanta Command.,"Użyj, aby otrzymać epicki Rozkaz Chaotycznej Dolnej Reshanty.",
 String_STR_ITEM_ELEVATE_CRAFTALCHEMY_MASTER_A_C_01_B_DESC_body,"Unlocks the secrets of Alchemy upgrade.
 
-Advances the capped Alchemy Proficiency Level to Artisan.","Odkrywa tajniki ulepszania alchemii.
+Advances the capped Alchemy Proficiency Level to Master.","Odkrywa tajniki ulepszania alchemii.
 
-Podnosi maksymalny poziom biegłości w alchemii do rangi Rzemieślnika.",
+Podnosi maksymalny poziom biegłości w alchemii do poziomu mistrzowskiego.",
 String_STR_ITEM_SKINCOMBINE_PROBUP_A_M_01_B_DESC_body,"Use to increase combination success chance of Skins.
 
 Grade: Mythic","Użyj, aby zwiększyć szansę powodzenia łączenia skórek.
@@ -3371,9 +3372,9 @@ Energię Odyle można wykorzystać do aktywowania Kostki energii Odyle, która p
 String_STR_ITEM_TEST_BOX_EQUIP_TE_A_C_20A_02A_B_DESC_body,[Test][Level 20][Templar] Standard Gear Chest,[Test][Poziom 20][Templar] Standardowa skrzynia ekwipunku,
 String_STR_ITEM_ELEVATE_CRAFTBLACKSMITH_MASTER_A_C_01_B_DESC_body,"Unlocks the secrets of Blacksmithing upgrade.
 
-Advances the capped Blacksmithing Proficiency Level to Artisan.","Odkrywa tajniki ulepszania kowalstwa.
+Advances the capped Blacksmithing Proficiency Level to Master.","Odkrywa tajniki ulepszania kowalstwa.
 
-Podnosi maksymalny poziom biegłości w kowalstwie do rangi Rzemieślnika.",
+Podnosi maksymalny poziom biegłości w kowalstwie do poziomu mistrzowskiego.",
 String_STR_ITEM_TEST_SPIRITSTONE_LIMIT_A_C_10_01A_B_DESC_body,"Can be engraved on Soulstone slots in all accessories to imbue them with stats.
 The type and value of the stats are determined by chance.","Można wygrawerować na gniazdach kamieni duszy we wszystkich akcesoriach, aby nadać im statystyki.
 Rodzaj i wartość statystyk są ustalane losowo.",
@@ -3570,9 +3571,9 @@ Czas odnowienia aktywacji efektu: <desc_point>5 s</>
 Po wygrawerowaniu identycznych Theostone’ów działa efekt tylko jednego z nich.",
 String_STR_ITEM_ELEVATE_CRAFTJEWEL_MASTER_A_C_01_B_DESC_body,"Unlocks the secrets of Handicrafting upgrade.
 
-Advances the capped Handicrafting Proficiency Level to Artisan.","Odkrywa tajniki ulepszania rękodzieła.
+Advances the capped Handicrafting Proficiency Level to Master.","Odkrywa tajniki ulepszania rękodzieła.
 
-Podnosi maksymalny poziom biegłości w rękodziele do rangi Rzemieślnika.",
+Podnosi maksymalny poziom biegłości w rękodziele do poziomu mistrzowskiego.",
 String_STR_ITEM_TEST_BOX_EQUIP_SO_A_C_45_01A_B_DESC_body,[Test][Sorcerer] Superior Standard Gear Chest (Level 45),[Test][Sorcerer] Wyższa standardowa skrzynia ekwipunku (poziom 45),
 String_STR_ITEM_BOX_EQUIP_D_C1_1_01A_B_DESC_body,A weapon obtained from an Ishalgen Mercenary corpse.,Broń zdobyta przy zwłokach najemnika z Ishalgen.,
 String_STR_ITEM_GODSTONE_ARMOR_U_003A_B_DESC_body,"Grants [Theostone: Siel's Freedom].

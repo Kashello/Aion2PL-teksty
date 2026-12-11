@@ -1,4 +1,12 @@
 ﻿klucz,angielski,polski,uwagi
+String_UI_PARTYDUNGEON_POPUP_ADDTICKET_GUIDE_body,"Recharging <system_point>{0}</>.
+<system_point>Select</> an item to recharge.","Doładowywanie <system_point>{0}</>.
+<system_point>Wybierz</> przedmiot do doładowania.",
+String_UI_TRADE_FILTER_RACE_LIGHT_body,Elyos,Elyos,
+String_UI_HUD_WEEKLY_TOTAL_KINA_body,Daily Gain Limit,Dzienny limit zysku,
+String_UI_CONTENTS_UNLOCK_SNAPSHOT_body,Snapshot,Zrzut ekranu,
+String_UI_EXCHANGE_CHARGE_body,Service Fee,Opłata za usługę,
+String_UI_SEASON_ABYSS_PVP_RECORD_body,Match History,Historia meczów,
 String_UI_CRAFT_SKILL_INFO_EFFECT_SUCCESSGAUGEFULL_body,"{0}% chance to activate, guaranteed Crafting Success when activated","{0}% szans na aktywację, po aktywacji gwarantowany sukces wytwarzania",
 String_UI_DISCONNECT_SELECT_SERVER_POPUP_DESC_body,"Leaving in <Quit_TimeCount>{0}s</>.
 Countdown freezes while in combat.","Opuszczenie za <Quit_TimeCount>{0}s</>.
@@ -155,6 +163,7 @@ String_UI_Server_Transfer_Check_Character_No_More_Selections_body,Cannot select 
 String_UI_CONTENTS_UNLOCK_DAILYDUNGEON_body,Unknown Fissure,Nieznana Szczelina,
 String_UI_CUSTOMIZE_TAB_BODY_SETTING_MENU_GENDER_MALE_body,Male,Mężczyzna,
 String_UI_SETTING_TAB_AUTO_BATTLE_TARGET_SEARCH_ACTIVE_RANGE_BUTTON_40M_body,40M,40 m,
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_RECOVER_DESC_body,Displays floaters for Restoration.,Wyświetla wyskakujące komunikaty dotyczące Odnowy.,
 String_UI_SETTING_TAB_AUDIO_SUBTAB_ADVANCED_3DAUDIO_BUTTON3_body,Auro 3D,Auro 3D,
 String_UI_RANKING_ONBOARDING_NO_SEARCH_RESULT_body,No search result.,Brak wyników wyszukiwania.,
 String_UI_RANKING_TAB_AWAKEN_DUNGEON_body,Ascension Trial,Próba Wzniesienia,
@@ -294,8 +303,7 @@ String_UI_NET_EXTERNAL_ACCOUNT_MISMATCH_body,Linked external account information
 String_UI_ACHIEVEMENT_REWARD_POPUP_CHECKBOX_ONLY_CHAR_REWARD_body,Collect character achievement rewards only,Odbieraj tylko nagrody za osiągnięcia postaci,
 String_UI_EXCHANGE_DAILY_LIMIT_CONFIDENCE_STEP_body,Purchase Limit {0},Limit zakupów {0},
 String_UI_CONTENTS_UNLOCK_MESSAGE_BODY_body,Content unlocked.,Odblokowano zawartość.,
-String_UI_LOGIN_GUIDETEXT_SCREEN_CLICK_body,Click the screen,"Kliknij ekran
-Nieoficjalne spolszczenie: Aion2PL by Kashello",
+String_UI_LOGIN_GUIDETEXT_SCREEN_CLICK_body,Click the screen,Kliknij ekranNieoficjalne spolszczenie: Aion2PL by Kashello,
 String_UI_STATINFO_GROWTH_SUMMARY_DAEVANION_BOARD_04_body,Triniel,Triniel,
 String_UI_HUD_EDIT_M_QUICKSLOT_DIVIDE_BTN_body,Separate Quickslots,Rozdziel szybkie sloty,
 String_UI_ARCANA_CREATE_BUTTON_REMAIN_TIME_body,Waiting Time,Czas oczekiwania,
@@ -413,6 +421,7 @@ String_UI_SETTING_TAB_GAMEPLAY_SUBTAB_CONVENIENCE_EXCHANGE_AUTOREJECT_DESC_body,
 String_UI_RAID_WAITING_LIST_MEMBER_body,<Raid_ListTitle> Members: </>{0}/{1},<Raid_ListTitle> Członkowie: </>{0}/{1},
 String_UI_SETTING_TAB_BATTLE_SUBTAB_TARGETSEARCH_DETECT_DIRECTION_body,Preferred Search Direction,Preferowany kierunek wyszukiwania,
 String_UI_KEYMAPPING_CATEGORY_PLAY_MOVE_body,Movement Controls,Sterowanie ruchem,
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_NORMAL_body,Normal Attack,Zwykły atak,
 String_UI_ITEM_TOOLTIP_MOUSEOVER_TEXT_RANGER_body,Ranger,Łowca,
 String_UI_WORLDMAP_LIST_FILTER_CONTENT_RIFT_body,Spacetime Rift,Szczelina czasoprzestrzenna,
 String_UI_SETTING_TAB_GRAPHIC_SUBTAB_OPTIMIZE_CLOUD_body,Cloud Quality,Jakość chmur,
@@ -1024,8 +1033,8 @@ String_UI_LOGIN_FAIL_LOCKED_ACCOUNT_BY_SYSTEM_body,This account has been tempora
 String_UI_SETTING_TAB_ETC_SUBTAB_ACCOUNT_LOGOUT_POPUP_body,Do you want to log out?,Czy chcesz się wylogować?,
 String_UI_ITEMFILTERTYPE_INVENTORY_WEAPON_body,Weapons,Broń,
 String_UI_desc_Life_body,"<unique>Life [Yustiel]</>
-Increases HP and Regeneration Activation Chance.","<unique>Życie [Yustiel]</>
-Zwiększa PŻ i szansę na aktywację regeneracji.",
+Increases HP and Restoration activation chance.","<unique>Życie [Yustiel]</>
+Zwiększa HP i szansę aktywacji efektu Restoration.",
 String_UI_HUD_EDIT_SNAP_ON_body,ON,WŁ.,
 String_UI_PARTY_ODENERGYCUBE_KINA_LIMIT_REWARD_body,Kina Reward from defeating all bosses,Nagroda w postaci Kiny za pokonanie wszystkich bossów,
 String_UI_PERIOD_COLLECTION_NONE_ERROR_body,No ongoing supply requests.,Brak aktywnych próśb o dostawy.,
@@ -2043,6 +2052,7 @@ String_UI_SEASON_INFO_RECORD_RANKING_POINT_body,Points,Punkty,
 String_UI_SETTING_TAB_GRAPHIC_SUBTAB_OPTIMIZE_NVIDIA_REFLEX_BUTTON3_body,BOOST,BOOST,
 String_UI_SETTING_TAB_GRAPHIC_SUBTAB_OPTIMIZE_PLAYER_CHARACTERSYMBOL_FIELD_body,Field,Pole,
 String_UI_ACHIEVEMENT_STEP_INFO_COMPLETE_body,Complete,Ukończono,
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_BLOCK_body,Block,Blok,
 String_UI_SHOP_BUY_INFO_BTN_CANCEL_body,Cancel,Anuluj,
 String_UI_ABYSSRIFT_RESULT_DRAW_body,Draw,Remis,
 String_UI_CRAFT_MASTERY_MASTER_POPUP_TITLE_body,Artisan Guide,Poradnik rzemieślnika,
@@ -2069,8 +2079,10 @@ String_UI_HUD_EDIT_M_DETAILED_TITLE_SKILL_POLYMORPH_body,Skill/Transformation Sk
 String_UI_RANKING_ABYSS_MY_RANK_TEXT_body,My Rank,Moja ranga,
 String_UI_RIFTEVENT_RANKING_POPUP_MINI_PROGRESS_OPEN_WHOLE_RANKING_body,View All,Pokaż wszystko,
 String_UI_PARTY_ODENERGYCUBE_KINA_LIMIT_TOOLTIP_CATEGORY_02_body,Kina Recieved,Otrzymana Kina,
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_EVADE_DESC_body,Displays floaters for Evasion/Invincibility.,Wyświetla powiadomienia o unikach i nietykalności.,
 String_UI_SKILL_SPECIALIZED_SKILL_BUTTON_EQUIP_ON_body,Equip,Załóż,
 String_UI_PARTYDUNGEON_POPUP_ROOM_SETTING_BUTTON_ROLE_RECRUIT_ALL_body,Assign Role,Przypisz rolę,
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_TARGET_OTHER_body,On Target,Na celu,
 String_UI_COUNTTEXT_TENTHOUSAND_body,0K,0K,
 String_UI_DAMAGEANALYZER_BUTTON_RECORD_body,History,Historia,
 String_UI_SETTING_TAB_NOTICE_SUBTAB_INGAMENITICE_LOWHPALARM_VIBE_BUTTON2_body,Vibration OFF,Wibracje wyłączone,
@@ -2157,6 +2169,7 @@ Spróbuj ponownie później.",
 String_UI_ABYSS_USETIME_RESET_NOTICE_body,{0} until Basic Usage Time Reset,{0} do resetu podstawowego czasu użytkowania,
 String_UI_COIN_SHOP_CATEGORY_BATTLEPASS_SEASON_4_body,Chapter 1,Rozdział 1,
 String_UI_LOBBY_PC_CREATE_YES_body,Create,Utwórz,
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_TARGET_MYSUMMON_body,On My Spirit,Na moim duchu,
 String_UI_AWAKEN_DIFFICULTY_NORMAL_body,Normal,Normalny,
 String_UI_desc_KnockdownInstantResist_body,Reduces the target's chance of landing Knockdown skills by a certain rate.,Zmniejsza o określoną wartość szansę celu na trafienie umiejętnościami powalającymi.,
 String_UI_CONTENTSNAVIGATOR_TYPE_ASCENSION_GRADE_4_DESC_body,"For the fourth Ascension, you will undertake a trial from the Empyrean Lords.",Podczas czwartego Wzniesienia podejmiesz próbę wyznaczoną przez władców Empyreum.,
@@ -2404,9 +2417,9 @@ String_UI_Server_Transfer_Check_Receive_Post_body,Mail,Poczta,
 String_UI_ITEM_USE_MULTI_POPUP_GUIDE_body,Use the selected number of items at once.,Użyj jednocześnie wybranej liczby przedmiotów.,
 String_UI_SETTING_TAB_BATTLE_SUBTAB_CONTROL_AUTOUSE_SKILL_PRIORITY_BUTTON1_body,"Buffs, Heals, and Other Beneficial Skills","Wzmocnienia, leczenie i inne umiejętności wspierające",
 String_UI_SKIN_SHOP_SALE_END_TODAY_body,Ends today!,Kończy się dziś!,
-String_UI_desc_AdditionalHitRate_body,"Increases Multi-hit Chance.
+String_UI_desc_AdditionalHitRate_body,"Increases Multi-Hit Chance.
 Adds up to <unique>4</> hits, inflicting damage proportional to Attack.","Zwiększa szansę na wielokrotne trafienie.
-Dodaje do <unique>4</> trafień, zadających obrażenia proporcjonalne do Ataku.",
+Dodaje do <unique>4</> trafień, zadając obrażenia proporcjonalne do Ataku.",
 String_UI_SETTING_TAB_GRAPHIC_SUBTAB_SUBTITLE_SCREEN_DISPLAY_RESOLUTION_MOBILE_body,Resolution Scale,Skala rozdzielczości,
 String_UI_CUSTOMIZE_POPUP_PROFITS_CUMULATIVE_FEE_body,Total Settlement,Łączne rozliczenie,
 String_UI_CONTENTSNAVIGATOR_TYPE_PARTYDUNGEON_HARD_body,Transcendence,Transcendencja,
@@ -2437,6 +2450,7 @@ String_UI_CUSTOMIZE_TAB_FACE_SETTING_SUBTAB_TATTOO_SCAR_SUBTITLE_TATTOO_MENU_SHA
 String_UI_DUTY_QUEST_RESET_TIME_body,Reset {0},Reset: {0},
 String_UI_ABYSSWAR_HUD_POINT_TITLE_PROCESS_body,Rift Zone Scoreboard,Tablica wyników Strefy Szczeliny,
 String_UI_PARTYDUNGEON_POPUP_ROOM_SETTING_SUBTITLE_PUBLIC_SETTING_GRADE_body,Stage,Etap,
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_TARGET_ME_body,On Me,Na mnie,
 String_UI_desc_DecreasePhysicCriticalDamage_body,<epic>Weakens</> Physical Critical Hit Damage taken from Physical Critical Hit.,<epic>Osłabia</> otrzymywane obrażenia od fizycznych trafień krytycznych.,
 String_UI_ARCANA_ENCHANT_SUCCESS_POPUP_TITLE_body,Enhance Success,Ulepszanie zakończone sukcesem,
 String_UI_CUSTOMIZE_TAB_FACE_SETTING_SUBTAB_EYE_BROW_SUBTITLE_BROW_MENU_UP_DOWN_body,Eyebrow Position,Położenie brwi,
@@ -3200,6 +3214,7 @@ String_UI_HUD_EDIT_PREVIEW_GUIDE_TEXT_body,Viewing Preview,Podgląd,
 String_UI_ENCHANT_BUTTON_SUCCESSION_body,Transfer,Transfer,
 String_UI_SETTING_TAB_GRAPHIC_SUBTAB_SUBTITLE_ADVANCED_QUALITY_PERFORMANCE_body,Performance,Wydajność,
 String_UI_ENCHANT_SOULBIND_RESULT_EQUIP_BTN_body,Equip,Załóż,
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_ETC_DESC_body,Displays floaters for other calculations.,Wyświetla powiadomienia o innych obliczeniach.,
 String_UI_FORCE_DIALOGUE_FORCE_ENTRUST_BUTTON_ENTRUST_body,Reassign,Przekaż,
 String_UI_SKIN_INFO_GET_SKINEFFECT_TITLE_body,Skin Effects,Efekty skórki,
 String_UI_HUD_RIFTEVENT_ENTRY_CONDITION_LEVEL_body,Lv. {0},Poz. {0},
@@ -3664,6 +3679,7 @@ String_UI_desc_AbnormalResistance_body,Reduces the target's chance of landing St
 String_UI_BATTLEPASS_LEVEL_body,Lv. {0},Poz. {0},
 String_UI_MONOLITH_REWARD_LEVEL_AFTER_body,Lv. {0},Poz. {0},
 String_UI_DAILYDUNGEON_POPUP_REWARD_HEADER_REWARD_body,Rewards,Nagrody,
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_DOUBLE_DESC_body,Displays floaters for Double.,Wyświetla unoszące się komunikaty dla podwójnego ataku.,
 String_UI_CHAT_CONTEXT_TYPE_FIELD_EVENT_body,Event,Wydarzenie,
 String_UI_SKIN_GRADE_BUFF_TITLE_body,Closet Effect,Efekt garderoby,
 String_UI_SETTING_TAB_ACCESSIBILITY_SUBTAB_COMMUNICATION_TTS_SOCIALACTION_DESC_body,Set whether to convert Emote chat messages into voice.,"Ustaw, czy wiadomości czatu z emotkami mają być zamieniane na mowę.",
@@ -4125,19 +4141,3 @@ String_UI_CONFIDENCE_STEP_0_body,Info,Informacje,
 String_UI_BATTLEPASSGROUP_LIGHT_S2_5_body,Grace of Odyle,Łaska Odyle,
 String_UI_POST_BUTTON_DELETE_body,Delete,Usuń,
 String_UI_WORLDMAP_TOOLTIP_ABYSSARTIFACT_DRAGON_body,Balaur,Balaur,
-String_UI_BUFFGROUP_DAEVANION6_TITLE_body,Daevanion Azphel Effects,Efekty Daevanion Azphel,
-String_UI_HUD_EDIT_M_DETAILED_TITLE_TAB_body,Change Target,Zmień cel,
-String_UI_BATTLEPASS_BENEFIT_BUFF_body,Subscription Buff,Premia z subskrypcji,
-String_UI_AUTOREGISTER_IFNO_DESC_body,"Auto Extract only works on items from drops, Odyle Energy Cubes, and Monster Cubes (Shugo Festival, Dimensional Invasion).
-
-If there is insufficient Kina to Auto Extract, it will automatically stop.
-
-When Exclude Supply Request Gear is checked, gear from incomplete Supply Requests will be excluded.","Automatyczne rozkładanie działa tylko na przedmiotach z łupów, kostkach energii Odyle i kostkach potworów (Festiwal Shugo, Inwazja wymiarowa).
-
-Jeśli nie masz wystarczającej ilości Kiny, automatyczne rozkładanie zostanie zatrzymane.
-
-Po zaznaczeniu opcji „Wyklucz wyposażenie z zamówień zaopatrzeniowych” wyposażenie z niezrealizowanych zamówień zaopatrzeniowych zostanie wykluczone.",
-String_UI_WORLDMAP_LIST_FILTER_MOVEMAPCONDITON_body,Teleportation Portal,Portal teleportacyjny,
-String_UI_CUSTOMIZE_TAB_FACE_SETTING_SUBTAB_EYEBALL_DETAIL_MENU_IRIS_SIZE_body,Basic Iris Size,Podstawowy rozmiar tęczówki,
-String_UI_SKILLINFO_STIGMA_EFFECT_body,Equipped Effect,Efekt wyposażenia,
-String_UI_INGAME_WARNING_BAN_REASON_11024_body,Distribution of Inappropriate Character Appearance,Rozpowszechnianie nieodpowiedniego wyglądu postaci,

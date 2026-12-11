@@ -3069,6 +3069,17 @@ String_STR_ITEM_G_EVENT_RECHARGE_REWARDTICKET_PARTYDUNGEON_COMMON_02A_A_S_02_B_D
 Odyle Energy can be used to activate the Odyle Energy Cube that appears when you clear an Expedition, Transcendence, or Sanctuary.","Odnawia 10 Energii Odyle.
 Energię Odyle można wykorzystać do aktywowania Kostki energii Odyle, która pojawia się po ukończeniu Ekspedycji, Transcendencji lub Sanktuarium.",
 String_STR_ITEM_TITLE_A_S_STREAMER_002_B_DESC_body,Title given to partnering content creators.,Tytuł przyznawany partnerskim twórcom treści.,
+String_STR_ITEM_G_BOX_ADDTIME_DUNGEON_A_02_B_DESC_body,"A chest containing a Count Recharge Ticket that can be used to recharge the play count for a selected game mode.
+
+[Available Modes]
+Shugo Festival
+Growth Dungeon - <Unknown Fissure> <Ascension Trial>
+Season - <Nightmare>","Skrzynia zawierająca bilet odnowienia liczby rozgrywek, którego można użyć, aby odnowić limit rozgrywek w wybranym trybie gry.
+
+[Dostępne tryby]
+Festiwal Shugo
+Loch rozwoju — <Unknown Fissure> <Ascension Trial>
+Sezon — <Nightmare>",
 String_STR_ITEM_G_EVENT_RECHARGE_ENTRANCETICKET_DUNGEON_NIGHTMARE_001_A_S_02_B_DESC_body,Recharges 1 attempt count for Nightmare Dungeon.,Odnawia 1 próbę w Lochu Koszmaru.,
 String_STR_ITEM_Material_Wing_PartyDungeon_u_04a_b_DESC_body,"Sealed wings found in Vakron Sky Island [Conquest].
 Use as a Substance Morph material to obtain [Forest Spirit Wings].","Zapieczętowane skrzydła znalezione na Podniebnej Wyspie Vakron [Podbój].
@@ -5382,4 +5393,3 @@ String_STR_ITEM_EVENT_SCROLL_MAXHPRATIO_MPMAX_A_C_01C_B_DESC_body,Increases Max 
 String_STR_ITEM_DRINK_BUFF_D_C_02A_F_DESC_body,Increases Natural HP Regen by <desc_point>{se_abe_dmg:211060511:211060511:StatchangeTotal:none}</> and Natural Stamina Regen by <desc_point>{se_abe_dmg:211060511:211060512:StatchangeTotal:divide100}%</> for <desc_point>{se:211060511:effect_value01:time}</>.,Zwiększa naturalną regenerację PŻ o <desc_point>{se_abe_dmg:211060511:211060511:StatchangeTotal:none}</> oraz naturalną regenerację wytrzymałości o <desc_point>{se_abe_dmg:211060511:211060512:StatchangeTotal:divide100}%</> na <desc_point>{se:211060511:effect_value01:time}</>.,
 String_STR_ITEM_EVENT_SCROLL_PROTECTSHIELD_A_C_02A_B_DESC_body,Prevents status effects <desc_point>once</> for <desc_point>{se:221210111:effect_value01:time}</>.,Chroni przed efektami statusu <desc_point>once</> na <desc_point>{se:221210111:effect_value01:time}</>.,
 String_STR_ITEM_EVENT_FOOD_BUFF_A_R_02B_B_DESC_body,"Increases Attack by <desc_point>{se_abe_dmg:270031511:270031511:StatchangeTotal:none}</>, Defense by <desc_point>{se_abe_dmg:270031511:270031512:StatchangeTotal:none}</>, Status Effect Resist by <desc_point>{se_abe_dmg:270031511:270031513:StatchangeTotal:divide100}%</>, Max Stamina by <desc_point>{se_abe_dmg:270031511:270031514:StatchangeTotal:divide100}</>, and Accuracy by <desc_point>{se_abe_dmg:270031511:270031515:StatchangeTotal:none}</> for <desc_point>{se:270031511:effect_value01:time}</>.","Zwiększa atak o <desc_point>{se_abe_dmg:270031511:270031511:StatchangeTotal:none}</>, obronę o <desc_point>{se_abe_dmg:270031511:270031512:StatchangeTotal:none}</>, odporność na efekty statusu o <desc_point>{se_abe_dmg:270031511:270031513:StatchangeTotal:divide100}%</>, maksymalną wytrzymałość o <desc_point>{se_abe_dmg:270031511:270031514:StatchangeTotal:divide100}</> oraz celność o <desc_point>{se_abe_dmg:270031511:270031515:StatchangeTotal:none}</> na <desc_point>{se:270031511:effect_value01:time}</>.",
-String_STR_ITEM_EVENT_SCROLL_ATTACKSPEED_A_C_01C_B_DESC_body,Increases Combat Speed by <desc_point>{se_abe_dmg:221012111:221012111:StatchangeTotal:divide100}%</> for <desc_point>{se:221012111:effect_value01:time}</>.,Zwiększa szybkość walki o <desc_point>{se_abe_dmg:221012111:221012111:StatchangeTotal:divide100}%</> na <desc_point>{se:221012111:effect_value01:time}</>.,

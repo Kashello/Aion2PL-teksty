@@ -1,4 +1,20 @@
 ﻿klucz,angielski,polski,uwagi
+String_UI_BUFFGROUP_DAEVANION6_TITLE_body,Daevanion Azphel Effects,Efekty Daevanion Azphel,
+String_UI_HUD_EDIT_M_DETAILED_TITLE_TAB_body,Change Target,Zmień cel,
+String_UI_BATTLEPASS_BENEFIT_BUFF_body,Subscription Buff,Premia z subskrypcji,
+String_UI_AUTOREGISTER_IFNO_DESC_body,"Auto Extract only works on items from drops, Odyle Energy Cubes, and Monster Cubes (Shugo Festival, Dimensional Invasion).
+
+If there is insufficient Kina to Auto Extract, it will automatically stop.
+
+When Exclude Supply Request Gear is checked, gear from incomplete Supply Requests will be excluded.","Automatyczne rozkładanie działa tylko na przedmiotach z łupów, kostkach energii Odyle i kostkach potworów (Festiwal Shugo, Inwazja wymiarowa).
+
+Jeśli nie masz wystarczającej ilości Kiny, automatyczne rozkładanie zostanie zatrzymane.
+
+Po zaznaczeniu opcji „Wyklucz wyposażenie z zamówień zaopatrzeniowych” wyposażenie z niezrealizowanych zamówień zaopatrzeniowych zostanie wykluczone.",
+String_UI_WORLDMAP_LIST_FILTER_MOVEMAPCONDITON_body,Teleportation Portal,Portal teleportacyjny,
+String_UI_CUSTOMIZE_TAB_FACE_SETTING_SUBTAB_EYEBALL_DETAIL_MENU_IRIS_SIZE_body,Basic Iris Size,Podstawowy rozmiar tęczówki,
+String_UI_SKILLINFO_STIGMA_EFFECT_body,Equipped Effect,Efekt wyposażenia,
+String_UI_INGAME_WARNING_BAN_REASON_11024_body,Distribution of Inappropriate Character Appearance,Rozpowszechnianie nieodpowiedniego wyglądu postaci,
 String_UI_SNAPSHOT_MENU_CUSTOMIZE_INFO_TOOLTIP_02_body,"Snapshots will be saved with skin info included when you take a shot. You can register the saved snapshot in the Style Shop to share skin info.
 There may be a delay until a snapshot is taken.
 [Save Location]
@@ -490,6 +506,7 @@ String_UI_TITLE_MAIN_POPUP_ALL_EFFECT_body,All Equipped Effects,Wszystkie zało�
 String_UI_SHOP_BUY_WARNING_DESC_body,"Products purchased with cash are refundable within 7 days of purchase; however, refunds may be limited if the product is in the process of delivery or has been used.
 Payments made by minors without the legal guardian's consent can be canceled.","Produkty zakupione za gotówkę można zwrócić w ciągu 7 dni od zakupu. Zwrot może być jednak ograniczony, jeśli produkt jest w trakcie dostawy lub został użyty.
 Płatności dokonane przez osoby niepełnoletnie bez zgody opiekuna prawnego można anulować.",
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_PERFECT_DESC_body,Displays floaters for Perfect.,Wyświetla unoszące się komunikaty dla doskonałych ataków.,
 String_UI_COMMON_BUTTON_ON_body,ON,WŁ.,
 String_UI_LOBBY_GLOBAL_SERVICE_SERVER_REGION_TITLE_body,Select Global Server,Wybierz serwer globalny,
 String_UI_HUD_EDIT_UI_TEXT_BOSS_GIMMICK_GAUGE_body,Boss Mechanism Gauge,Wskaźnik mechaniki bossa,
@@ -640,6 +657,7 @@ String_UI_SETTING_TAB_NOTICE_SUBTAB_REQUESTRECEIVE_PARTY_INVITE_DESC_body,Config
 String_UI_ACHIEVEMENT_PROGRESS_body,Total Completion,Całkowity postęp,
 String_UI_SNAPSHOT_MENU_body,Snapshot,Zrzut ekranu,
 String_UI_PREGAMEWARNING_MOTION_SICKNESS_TITLE_body,Motion Sickness and Nausea Warning,Ostrzeżenie przed chorobą lokomocyjną i nudnościami,
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_ETC_body,Miscellaneous,Pozostałe,
 String_UI_ARENA_REENTER_POPUP_BUTTON_REENTER_body,Re-enter,Wejdź ponownie,
 String_UI_CUSTOMIZE_TAB_FACE_SETTING_SUBTAB_MAKEUP_SUBTITLE_EYELINE_MENU_ROUGHNESS_body,Eyeliner Gloss,Połysk eyelinera,
 String_UI_COIN_SHOP_SUB_CATEGORY_ARCHON_COMMANDER_100_body,Archon Centurion,Archont Centurion,
@@ -720,6 +738,7 @@ String_UI_CONTENTS_UNLOCK_CUSTOMIZING_body,Customization,Personalizacja,
 String_UI_WORLDMAP_LIST_FILTER_REGION_body,Regions,Regiony,
 String_UI_SEASON_POPUP_REWARD_HEADER_REWARD_BUFF_body,Buffs,Wzmocnienia,
 String_UI_SETTING_TAB_NOTICE_SUBTAB_REQUESTRECEIVE_PARTY_INVITE_BUTTON2_body,Friends Only,Tylko znajomi,
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_PERFECT_body,Perfect,Doskonały atak,
 String_UI_CONVERSION_RECIPE_LIST_NOTHING_body,No designs to display.,Brak projektów do wyświetlenia.,
 String_UI_BUFFGROUP_DAEVANION2_TITLE_body,Daevanion Zikel Effects,Efekty Daevanion Zikela,
 String_UI_TRADE_SELL_REGISTRATION_ITEM_POPUP_TITLE_body,Resale Registration,Rejestracja odsprzedaży,
@@ -921,7 +940,7 @@ String_UI_HUD_EDIT_UI_TEXT_JOURNAL_NAME_body,Quest Name,Nazwa zadania,
 String_UI_LEVELUP_SKILL_SPECIALIZED_SKILL_SLOT_OPEN_body,{0} Specialty Skill slot(s) removed.,{0} miejsce(a) na umiejętności specjalistyczne usunięte.,
 String_UI_desc_AbyssAmplifyDamage_body,<Rare>Boosts</> Damage against Abyss monsters.,<Rare>Zwiększa</> obrażenia zadawane potworom z Otchłani.,
 String_UI_ARCANA_LIST_FILTER_APPLY_BUTTON_body,Apply Filter,Zastosuj filtr,
-String_UI_SETTING_TAB_GRAPHIC_SUBTAB_SUBTITLE_CAMERA_CAMERASHAKE_DESC_body,"Plays camera shake effects for critical hits, multi-hit judgments, and skill effects.","Odtwarza efekty drgań kamery przy trafieniach krytycznych, seriach trafień i efektach umiejętności.",
+String_UI_SETTING_TAB_GRAPHIC_SUBTAB_SUBTITLE_CAMERA_CAMERASHAKE_DESC_body,"Plays camera shake effects for critical hits, multi-hit calculations, and skill effects.","Odtwarza efekty drgań kamery przy trafieniach krytycznych, obliczeniach trafień wielokrotnych i efektach umiejętności.",
 String_UI_ARTIFACTWAR_HUD_CORRIDOR_CLOSED_body,Unavailable,Niedostępne,
 String_UI_SETTING_TAB_BATTLE_SUBTAB_AUTOUSE_BUFFSKILL_BUTTON3_body,Always,Zawsze,
 String_UI_ENCHANT_GODSTONE_COMBINE_GRADE_TAB_ALL_body,ALL,WSZYSTKIE,
@@ -1049,6 +1068,7 @@ String_UI_SETTING_TAB_AUDIO_SUBTAB_VOLUME_MONSTER_VOLUME_DESC_body,Adjusts the m
 String_UI_CUSTOMIZE_TAB_FACE_SETTING_SUBTAB_EYEBROW_SCLERA_body,Sclera,Twardówka,
 String_UI_CRAFT_RECIPE_BLACKSMITHING_WEAPON_body,Weapons,Broń,
 String_UI_ENCHANT_MAGICSTONE_GUIDTEXT_SELECT_ITEM_body,Select the gear and Manastone you wish to Engrave.,"Wybierz sprzęt i Kamień Many, które chcesz wygrawerować.",
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_EVADE_body,Evasion/Invincibility,Uniknięcie/Niewrażliwość,
 String_UI_KEYMAPPING_CATEGORY_PLAY_EQUIPPRESET_body,Gear Preset,Zestaw wyposażenia,
 String_UI_VEHICLE_LEVELUP_LEVEL_MAX_body,Lv. {0} (MAX),Poz. {0} (MAKS.),
 String_UI_ENCHANT_SOULADD_OPTION_TITLE_body,Soul Fuse,Fuzja dusz,
@@ -1467,6 +1487,7 @@ String_UI_LEGION_MEMBER_COMBAT_POWER_body,Combat Power,Siła bojowa,
 String_UI_DUNGEON_HINT_MESSAGE_MINLV_body,Your level is too low to enter.,"Twój poziom jest za niski, aby wejść.",
 String_UI_HUD_EDIT_M_DETAILED_TITLE_SEALSTONE_body,Auto-Use Power Shards,Automatyczne używanie Odłamków Mocy,
 String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_SKILLFLOATER_DESC_body,Displays floater when using a skill.,Wyświetla wyskakujący komunikat podczas używania umiejętności.,
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_DOUBLE_body,Double Chance,Szansa na podwójne trafienie,
 String_UI_SOULBIND_PROBABILITY_INFO_POPUP_NAME_body,Soul Binding,Wiązanie duszy,
 String_UI_LOBBY_LOGIN_SERVER_UNAUTHORIZED_body,You do not have permission to access the server.,Nie masz uprawnień do dostępu do serwera.,
 String_UI_EVENT_TICKET_RESET_TIME_body,Until Basic Ticket Reset,Do resetu podstawowego biletu,
@@ -1644,6 +1665,7 @@ String_UI_EMBLEM_EMPTY_SLOT_TOOLTIP_SLOT3_body,Calamity Seal,Pieczęć katastrof
 String_UI_SETTING_TAB_AUDIO_SUBTAB_VOLUME_BACKGROUND_PLAY_DESC_body,Set game sounds to play even when the game is running in the background.,"Odtwarzaj dźwięki gry nawet wtedy, gdy gra działa w tle.",
 String_UI_SETTING_TAB_GRAPHIC_SUBTAB_OPTIMIZE_VOLUMETRIC_LIGHT_SCATTERING_WARNING_body,Option is only available when Cloud Quality is at least High.,"Ta opcja jest dostępna tylko wtedy, gdy jakość chmur jest ustawiona co najmniej na Wysoką.",
 String_UI_GATHER_SKILL_TRIGGER_GATHER_body,Mid-Gathering Effect,Efekt w trakcie zbierania,
+String_UI_SETTING_TAB_INFO_SUBTAB_FLOATER_IRONWALL_RESTORATION_body,Endurance/Restoration,Wytrzymałość/Przywracanie,
 String_UI_ATTENDANCE_TITLE_G_002_body,Daily Attendance,Codzienna obecność,
 String_UI_WORLDMAP_TOOLTIP_DUNGEON_INFO_TITLE_body,Dungeon Info,Informacje o lochu,
 String_UI_ATTENDANCE_TITLE_018_body,Invitation to a Season in Bloom,Zaproszenie na rozkwitający sezon,
@@ -1938,8 +1960,10 @@ String_UI_CRAFT_HIT_NOTIFICATION_body,"If hit during crafting, the process will 
 String_UI_ENCHANT_BUTTON_ENCHANT_body,Enhance,Ulepsz,
 String_UI_HUD_EDIT_M_UI_TEXT_GATHER_SUCCESS_body,Success,Sukces,
 String_UI_GAMEFLOW_ERROR_MAP_LOAD_FAILED_body,"Failed to load map data.
-Download was not completed, please try again later.","Nie udało się wczytać danych mapy.
-Pobieranie nie zostało ukończone. Spróbuj ponownie później.",
+Download was not completed, please try again later.
+If the issue persists, check file integrity in the launcher or reinstall.","Nie udało się wczytać danych mapy.
+Pobieranie nie zostało ukończone. Spróbuj ponownie później.
+Jeśli problem nie ustąpi, sprawdź integralność plików w launcherze lub zainstaluj grę ponownie.",
 String_UI_SKILL_FILTER_SORT_TITLE_body,Filter and Sort,Filtruj i sortuj,
 String_UI_PARTY_TAB_PARTY_INVITE_LIST_BUTTON_INVITE_body,Invite,Zaproś,
 String_UI_SETTING_TAB_AUTO_BATTLE_TARGET_SEARCH_ACTIVE_RANGE_BUTTON_50M_body,50M,50 m,
@@ -2173,11 +2197,11 @@ String_UI_SETTING_TAB_ACCESSIBILITY_SUBTAB_SCROLLING_TEXT_SPEED_FAST_body,Fast,S
 String_UI_CHAT_CONTEXT_INTERACTION_MENU_REMOVE_FRIEND_body,Remove Friend,Usuń znajomego,
 String_UI_CHARACTER_INFO_SKIN_PREVIEW_body,Preview,Podgląd,
 String_UI_ARENA_NEXT_SEASON_START_UNDETERMINED_body,Next season start is not yet determined.,Termin rozpoczęcia następnego sezonu nie został jeszcze ustalony.,
-String_UI_desc_Restoration_body,"Increases Regeneration activation chance.
-Affected by target's Regeneration Penetration.
-<Legend>※ Regeneration: Recovers a portion of Damage as HP.</>","Zwiększa szansę aktywacji Regeneracji.
-Podlega wpływowi Przebicia Regeneracji celu.
-<Legend>※ Regeneracja: Odzyskuje część obrażeń w postaci PŻ.</>",
+String_UI_desc_Restoration_body,"Increases Restoration activation chance.
+Affected by target's Restoration Penetration.
+<Legend>※ Restoration: Recovers a portion of Damage as HP.</>","Zwiększa szansę na aktywację Restoration.
+Efekt zależy od przebicia Restoration celu.
+<Legend>※ Restoration: Odzyskuje część obrażeń w postaci PŻ.</>",
 String_UI_CUSTOMIZE_TAB_FACE_SETTING_DROPBOX_TITLE_FACE_DECORATION_DETAIL_FRECKLE_body,Freckle,Piegi,
 String_UI_SETTING_TAB_GRAPHIC_SUBTAB_SUBTITLE_GRAPHIC_QUALITY_TEXTUER_QUALITY_body,Texture Quality,Jakość tekstur,
 String_UI_WAVEDUNGEON_RESULT_BTN_EXIT_body,Exit,Wyjdź,
@@ -2452,7 +2476,7 @@ String_UI_CONVERSION_TAB_SUB_BMSHOP_body,Wind Breeze Merchants,Kupcy Wietrznej B
 String_UI_desc_FrozenTimeIncrease_body,Increases Frost duration.,Wydłuża czas trwania mrozu.,
 String_UI_ITEMFILTERTYPE_INVENTORY_ENCHANTSTONE_body,Gear Enhance,Ulepszanie wyposażenia,
 String_UI_DAMAGEANALYZER_INFO_GUIDE_DETAILED_MODE_body,"[Auto-Analysis Mode]
-- Automatically analyzes combat when attacking a scarecrow or boss.
+- Automatically analyzes combat when attacking a training dummy or boss.
 
 [Single-Target Mode]
 - Select a target and press the Start button. Start analysis by attacking selected target.
@@ -2460,38 +2484,42 @@ String_UI_DAMAGEANALYZER_INFO_GUIDE_DETAILED_MODE_body,"[Auto-Analysis Mode]
 [Multi-Target Mode]
 - Press the Start button. Start analysis by attacking any target. Press the Stop button to end analysis.
 
-Analysis result will be stored after each session, and the oldest record will be deleted if maximum number of records is reached.
+Analysis result will be stored after each session, and the oldest records will be deleted if history full.
 
 > HIT: Hit count
+> ACC: Accuracy
 > CRI: Critical
 > PERF: Perfect
 > DOUB: Double
 > FRNT: Front
 > BACK: Back
 > MULT: Multi-Hit
-> IMMU: Invincibility
+>BLOC: Block
+> IMMU: Immunity
 ENDR: Endurance
-RSTO: Regeneration","[Tryb automatycznej analizy]
-- Automatycznie analizuje walkę podczas atakowania stracha na wróble lub bossa.
+RSTO: Restoration","[Tryb automatycznej analizy]
+- Automatycznie analizuje walkę podczas ataku na manekina treningowego lub bossa.
 
 [Tryb pojedynczego celu]
-- Wybierz cel i naciśnij przycisk Rozpocznij. Rozpocznij analizę, atakując wybrany cel.
+- Wybierz cel i naciśnij przycisk Start. Rozpocznij analizę, atakując wybrany cel.
 
 [Tryb wielu celów]
-- Naciśnij przycisk Rozpocznij. Rozpocznij analizę, atakując dowolny cel. Naciśnij przycisk Zatrzymaj, aby zakończyć analizę.
+- Naciśnij przycisk Start. Rozpocznij analizę, atakując dowolny cel. Naciśnij przycisk Stop, aby zakończyć analizę.
 
-Wynik analizy zostanie zapisany po każdej sesji. Po osiągnięciu maksymalnej liczby zapisów najstarszy z nich zostanie usunięty.
+Wyniki analizy będą zapisywane po każdej sesji. Gdy historia się zapełni, najstarsze zapisy zostaną usunięte.
 
 > HIT: Liczba trafień
+> ACC: Celność
 > CRI: Trafienie krytyczne
 > PERF: Trafienie perfekcyjne
 > DOUB: Podwójne trafienie
-> FRNT: Z przodu
-> BACK: Z tyłu
+> FRNT: Atak od przodu
+> BACK: Atak od tyłu
 > MULT: Wielokrotne trafienie
-> IMMU: Niewrażliwość
+>BLOC: Blok
+> IMMU: Odporność
 ENDR: Wytrzymałość
-RSTO: Regeneracja",
+RSTO: Restoration",
 String_UI_desc_SleepTimeIncrease_body,Increases Sleep duration.,Wydłuża czas trwania uśpienia.,
 String_UI_SUBSCRIBE_BENEFIT_USESTORE_body,Grants Access to Wind Breeze Merchants,Daje dostęp do sklepów Wietrznej Bryzy,
 String_UI_SKIN_MENU_Deco_Pattern_body,Patterns,Wzory,
@@ -3170,8 +3198,8 @@ Please check your network status and device info again.","Nie można przetworzy�
 Sprawdź ponownie stan połączenia z siecią i informacje o urządzeniu.",
 String_UI_SETTING_TAB_GRAPHIC_SUBTAB_OPTIMIZE_POSTPROCESS_DESC_body,Raise the level of this option to enhance a variety of visual effects.,"Zwiększ poziom tej opcji, aby ulepszyć różne efekty wizualne.",
 String_UI_desc_Death_body,"<unique>Death [Triniel]</>
-Increases Critical Hit and Regeneration Penetration.","<unique>Śmierć [Triniel]</>
-Zwiększa trafienie krytyczne i przebicie regeneracji.",
+Increases Critical Hit and Restoration Penetration.","<unique>Death [Triniel]</>
+Zwiększa szansę na trafienie krytyczne i przebicie Restoration.",
 String_UI_CONTENTSNAVIGATOR_TYPE_INVASION_body,Dimensional Invasion,Inwazja międzywymiarowa,
 String_UI_SUBSCRIBE_MEMBERSHIP_S1_02_TITLE_body,Tsenka Membership,Członkostwo Tsenka,
 String_UI_SETTING_TAB_NOTICE_SUBTAB_INGAMENITICE_LOWHPGAUGE_SOUND_BUTTON2_body,Sound Effect 2,Efekt dźwiękowy 2,
@@ -3261,7 +3289,7 @@ String_UI_CONTENTSNAVIGATOR_MENU_COLUMN_LEVEL_body,Character Level,Poziom postac
 String_UI_SETTING_TAB_AUDIO_VOLUME_SIMPLE_SETTING_BUTTON_RESET_body,Reset,Resetuj,
 String_UI_desc_MaxDPRatio_body,Increases Divine Power.,Zwiększa Moc Boską.,
 String_UI_BOSSCHALLENGE_RESULT_NEED_OBJ_CONSUME_body,Consume,Zużyj,
-String_UI_desc_IgnoreRestoration_body,Ignores target's Regeneration activation chance.,Ignoruje szansę aktywacji regeneracji celu.,
+String_UI_desc_IgnoreRestoration_body,Ignores target's Restoration activation chance.,Ignoruje szansę aktywacji efektu Restoration u celu.,
 String_UI_WORLDMAP_LIST_FILTER_QUEST_ASCENSION_body,Ascension Quest,Zadanie Wzniesienia,
 String_UI_DAMAGEANALYZER_RECORD_TARGET_DESC_body,Target: {0},Cel: {0},
 String_UI_SETTING_TAB_DATA_PACKAGE_PROCESS_PAUSE_body,Pause,Wstrzymaj,
@@ -4035,23 +4063,3 @@ String_UI_CONTENTSNAVIGATOR_TYPE_RAID_REWARD_DESC_body,"Sanctuary is an extremel
 + Careful preparation and proper role assignment are essential for success.","Sanktuarium to loch rajdowy o wyjątkowo wysokim poziomie trudności, w którym osiągnięcie optymalnych wyników wymaga dokładnego zrozumienia każdej roli.
 
 + Do sukcesu niezbędne są staranne przygotowania i odpowiedni przydział ról.",
-String_UI_TITLE_FILTER_ALL_STAT_body,All Stats,Wszystkie statystyki,
-String_UI_desc_ShockPropertyResist_body,Reduces the target's chance of landing Impact-type status effect skills by a certain rate.,Zmniejsza o określoną wartość szansę celu na trafienie umiejętnościami wywołującymi efekty statusu typu Uderzenie.,
-String_UI_HUD_EDIT_UI_BTN_HIDE_ALL_body,Batch Hide,Ukryj wszystkie,
-String_UI_CONVERSION_TAB_SUB_USABLE_body,Consumable,Zużywalne,
-String_UI_COIN_SHOP_CATEGORY_WING_body,Wings,Skrzydła,
-String_UI_HUD_RIFTEVENT_STEPINFO_TITLE_DEFENSE_body,Defending Team Mission,Misja drużyny broniącej,
-String_UI_CONVERSION_RECIPE_INFO_FAILURE_REWARD_PROB_body,"<ref style=""sufficient"" attr=""color, size"">Compensation Chance on failure:</>{0}","<ref style=""sufficient"" attr=""color, size"">Szansa na rekompensatę w przypadku niepowodzenia:</>{0}",
-String_UI_SKILL_FILTER_FIRST_CHAINSKILL_body,Opening Skill,Umiejętność otwierająca,
-String_UI_MONOLITH_COLLECTION_ELTNEN_body,[Empyrean Trace: Eltnen] Collection Status,[Ślad Empyreum: Eltnen] Stan kolekcji,
-String_UI_COIN_SHOP_SUB_CATEGORY_LIGHT_BATTLEPASS_SEASON_1_body,Season 1,Sezon 1,
-String_UI_SETTING_TAB_BATTLE_SUBTAB_CONTROL_CONTROL_MODE_DESC_MOBILE_body,Setting Control Mode.,Ustaw tryb sterowania.,
-String_UI_SETTING_TAB_GRAPHIC_SUBTAB_SUBTITLE_GRAPHIC_QUALITY_MODEL_body,Model Quality,Jakość modeli,
-String_UI_SUPPRESSION_RESULT_SUCCESS_DIFFICULTY_BONUS_body,Difficulty Bonus,Premia za poziom trudności,
-String_UI_CONVERSION_TAB_SUB_GEMSTONE_body,Gem,Klejnot,
-String_UI_PET_LOOTING_BUY_TICKET_GOTO_SHOP_BUTTION_MOVE_body,Move,Przejdź,
-String_UI_SKIN_DYE_PURCHASE_POPUP_GUID_2_body,"Once applied, it may appear differently in-game depending on device settings and environment (lighting, background, etc.).","Po zastosowaniu wygląd w grze może się różnić w zależności od ustawień urządzenia i otoczenia (oświetlenia, tła itp.).",
-String_UI_SETTING_TAB_BATTLE_SUBTAB_LOOTING_ITEMCOLLECT_body,Obtaining Gear,Zdobywanie ekwipunku,
-String_UI_SERVER_TRANSFER_CHECK_CREATURE_SELECT3_body,Select Genus Insight,Wybierz wgląd Genus,
-String_UI_ITEM_RECOVERY_POLICY_STANDARD_TITLE_body,Recovery Eligibility,Kwalifikacja do odzyskania,
-String_UI_SETTING_TAB_GRAPHIC_SUBTAB_CAMERA_OTHER_body,Miscellaneous Effects,Różne efekty,
