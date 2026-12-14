@@ -303,7 +303,8 @@ String_UI_NET_EXTERNAL_ACCOUNT_MISMATCH_body,Linked external account information
 String_UI_ACHIEVEMENT_REWARD_POPUP_CHECKBOX_ONLY_CHAR_REWARD_body,Collect character achievement rewards only,Odbieraj tylko nagrody za osiągnięcia postaci,
 String_UI_EXCHANGE_DAILY_LIMIT_CONFIDENCE_STEP_body,Purchase Limit {0},Limit zakupów {0},
 String_UI_CONTENTS_UNLOCK_MESSAGE_BODY_body,Content unlocked.,Odblokowano zawartość.,
-String_UI_LOGIN_GUIDETEXT_SCREEN_CLICK_body,Click the screen,Kliknij ekranNieoficjalne spolszczenie: Aion2PL by Kashello,
+String_UI_LOGIN_GUIDETEXT_SCREEN_CLICK_body,Click the screen,"Kliknij ekran
+Nieoficjalne spolszczenie by Kashello",
 String_UI_STATINFO_GROWTH_SUMMARY_DAEVANION_BOARD_04_body,Triniel,Triniel,
 String_UI_HUD_EDIT_M_QUICKSLOT_DIVIDE_BTN_body,Separate Quickslots,Rozdziel szybkie sloty,
 String_UI_ARCANA_CREATE_BUTTON_REMAIN_TIME_body,Waiting Time,Czas oczekiwania,
