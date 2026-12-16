@@ -79,15 +79,30 @@
     return response.json();
   }
 
-  async function takeSnapshot() {
+  // Listę plików podaje nasz serwer (GitHub bez logowania daje tylko 60 zapytań na godzinę z adresu).
+  // Gdy serwer nie odpowiada, pytamy GitHuba bezpośrednio.
+  async function listFiles() {
+    try {
+      const response = await fetch(SENDER + '/wersja', { signal: AbortSignal.timeout(6000), cache: 'no-store' });
+      if (response.ok) {
+        const data = await response.json();
+        if (/^[0-9a-f]{40}$/.test(data.sha) && data.paths?.length) return data;
+      }
+    } catch { /* niżej droga zapasowa */ }
     const api = 'https://api.github.com/repos/' + REPO;
     const { sha } = await getJSON(api + '/commits/' + BRANCH);
-    if (snapshot && snapshot.sha === sha) return;
+    if (snapshot && snapshot.sha === sha) return { sha };
     const tree = await getJSON(api + '/git/trees/' + sha + '?recursive=1');
+    return { sha, paths: tree.tree.filter((item) => item.type === 'blob').map((item) => item.path) };
+  }
+
+  async function takeSnapshot() {
+    const { sha, paths } = await listFiles();
+    if (snapshot && snapshot.sha === sha) return;
     const files = {};
-    for (const item of tree.tree) {
-      const match = /^tlumaczenie\/([^/]+)\/AION2PL-[^/]+\.csv$/.exec(item.path);
-      if (match && item.type === 'blob') (files[match[1]] ||= []).push(item.path);
+    for (const path of paths) {
+      const match = /^tlumaczenie\/([^/]+)\/AION2PL-[^/]+\.csv$/.exec(path);
+      if (match) (files[match[1]] ||= []).push(path);
     }
     for (const list of Object.values(files)) list.sort();
     snapshot = { sha, files };
