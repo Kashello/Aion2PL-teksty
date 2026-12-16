@@ -1,0 +1,412 @@
+/* Edytor tłumaczenia Aion2PL: czyta CSV z publicznego repo, trzyma poprawki w przeglądarce,
+   a przy wysyłce oddaje oryginalne pliki z podmienionymi tylko poprawionymi polami. */
+(() => {
+  'use strict';
+
+  const REPO = 'Kashello/Aion2PL-teksty';
+  const BRANCH = 'main';
+  const PER_PAGE = 50;
+  const CATEGORIES = {
+    'questy': 'Questy', 'dialogi-cutscenki': 'Dialogi', 'interfejs': 'Interfejs', 'skille': 'Skille',
+    'przedmioty': 'Przedmioty', 'komunikaty': 'Komunikaty', 'pozostale': 'Pozostałe',
+  };
+
+  const $ = (selector) => document.querySelector(selector);
+  const el = (tag, props = {}, children = []) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+
+  function loadStore(name) {
+    try { return JSON.parse(localStorage.getItem(name)) || {}; } catch { return {}; }
+  }
+  const edits = loadStore('aion2pl.edits');     // klucz -> {kat, en, base: {pl, uw}, pl, uw}
+  const statuses = loadStore('aion2pl.status'); // klucz -> 'review' | 'done'
+  let storageFailed = false;
+  function persist() {
+    try {
+      localStorage.setItem('aion2pl.edits', JSON.stringify(edits));
+      localStorage.setItem('aion2pl.status', JSON.stringify(statuses));
+    } catch {
+      if (!storageFailed) alert('Przeglądarka nie pozwala zapisać postępu. Wyślij poprawki, zanim zamkniesz tę kartę.');
+      storageFailed = true;
+    }
+  }
+
+  let snapshot = null;          // {sha, files: {slug: [ścieżki]}}
+  const loaded = new Map();     // slug -> {rows: [{key, en, pl, uw, path}], texts: Map ścieżka -> treść}
+  let current = null, filter = 'all', query = '', page = 0, matches = [];
+
+  async function getJSON(url) {
+    const response = await fetch(url, { cache: 'no-store' });
+    if (response.status === 403 || response.status === 429)
+      throw new Error('GitHub chwilowo ogranicza liczbę zapytań z Twojego adresu. Spróbuj ponownie za kilkanaście minut.');
+    if (!response.ok) throw new Error('GitHub odpowiedział błędem ' + response.status + '.');
+    return response.json();
+  }
+
+  async function takeSnapshot() {
+    const api = 'https://api.github.com/repos/' + REPO;
+    const { sha } = await getJSON(api + '/commits/' + BRANCH);
+    if (snapshot && snapshot.sha === sha) return;
+    const tree = await getJSON(api + '/git/trees/' + sha + '?recursive=1');
+    const files = {};
+    for (const item of tree.tree) {
+      const match = /^tlumaczenie\/([^/]+)\/AION2PL-[^/]+\.csv$/.exec(item.path);
+      if (match && item.type === 'blob') (files[match[1]] ||= []).push(item.path);
+    }
+    for (const list of Object.values(files)) list.sort();
+    snapshot = { sha, files };
+    loaded.clear();
+  }
+
+  async function fetchText(path) {
+    const response = await fetch('https://raw.githubusercontent.com/' + REPO + '/' + snapshot.sha + '/' + path);
+    if (!response.ok) throw new Error('Nie udało się pobrać ' + path + ' (błąd ' + response.status + ').');
+    // ignoreBOM: BOM zostaje w tekście, żeby plik wrócił do repo bajt w bajt.
+    return new TextDecoder('utf-8', { ignoreBOM: true, fatal: true }).decode(await response.arrayBuffer());
+  }
+
+  async function loadCategory(slug, onProgress = () => {}) {
+    if (loaded.has(slug)) return loaded.get(slug);
+    const paths = snapshot.files[slug] || [];
+    const texts = new Map();
+    const queue = [...paths];
+    await Promise.all(Array.from({ length: 6 }, async () => {
+      while (queue.length) {
+        const path = queue.shift();
+        texts.set(path, await fetchText(path));
+        onProgress(texts.size, paths.length);
+      }
+    }));
+    const rows = [];
+    for (const path of paths) {
+      for (const fields of Core.parse(texts.get(path)).slice(1)) {
+        const value = (i) => Core.lf(fields[i] ? fields[i].value : '');
+        rows.push({ key: fields[0].value, en: value(1), pl: value(2), uw: value(3), path });
+      }
+    }
+    // Poprawka, która jest już na GitHubie (scalony pull request), przestaje być „moją zmianą”.
+    for (const row of rows) {
+      const edit = edits[row.key];
+      if (edit && edit.pl === row.pl && edit.uw === row.uw) delete edits[row.key];
+    }
+    persist();
+    const data = { rows, texts, keys: new Set(rows.map((row) => row.key)) };
+    loaded.set(slug, data);
+    return data;
+  }
+
+  function isConflict(row) {
+    const edit = edits[row.key];
+    return !!edit && (edit.en !== row.en || edit.base.pl !== row.pl || edit.base.uw !== row.uw);
+  }
+  const valueOf = (row) => edits[row.key] || row;
+  // Błędy pokazujemy tylko przy własnych poprawkach oraz pod filtrem „Z błędem”.
+  const errorsOf = (row) => Core.validate(row.key, row.en, valueOf(row).pl);
+
+  function setValue(row, field, value) {
+    const edit = edits[row.key] || { kat: current, en: row.en, base: { pl: row.pl, uw: row.uw }, pl: row.pl, uw: row.uw };
+    edit[field] = value;
+    if (!isConflictEdit(edit, row) && edit.pl === row.pl && edit.uw === row.uw) delete edits[row.key];
+    else edits[row.key] = edit;
+    persist();
+    updateCounters();
+  }
+  const isConflictEdit = (edit, row) => edit.en !== row.en || edit.base.pl !== row.pl || edit.base.uw !== row.uw;
+
+  function updateCounters() {
+    const count = Object.keys(edits).length;
+    const button = $('#send');
+    button.disabled = !count || !snapshot;
+    button.textContent = count ? 'Wyślij poprawki (' + count + ')' : 'Wyślij poprawki';
+  }
+
+  function say(text, isError = false) {
+    const box = $('#message');
+    box.textContent = text;
+    box.classList.toggle('error', isError);
+  }
+
+  function renderCategories() {
+    $('#categories').replaceChildren(...Object.entries(CATEGORIES)
+      .filter(([slug]) => snapshot.files[slug])
+      .map(([slug, name]) => {
+        const button = el('button', { textContent: name, className: slug === current ? 'on' : '' });
+        button.onclick = () => openCategory(slug);
+        return button;
+      }));
+  }
+
+  let opening = 0;
+  async function openCategory(slug) {
+    const ticket = ++opening;
+    current = slug;
+    page = 0;
+    history.replaceState(null, '', '#' + slug);
+    renderCategories();
+    $('#rows').replaceChildren();
+    $('#pager').hidden = true;
+    say('Wczytuję: ' + CATEGORIES[slug] + '…');
+    try {
+      await loadCategory(slug, (done, total) => {
+        if (ticket === opening) say('Wczytuję: ' + CATEGORIES[slug] + ' (' + done + ' z ' + total + ' plików)…');
+      });
+    } catch (error) {
+      if (ticket === opening) say(error.message, true);
+      return;
+    }
+    if (ticket !== opening) return;
+    updateCounters();
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const data = loaded.get(current);
+    if (!data) return;
+    const needle = query.toLocaleLowerCase('pl');
+    const tests = {
+      all: () => true,
+      changed: (row) => !!edits[row.key],
+      review: (row) => statuses[row.key] === 'review',
+      done: (row) => statuses[row.key] === 'done',
+      error: (row) => errorsOf(row).length > 0,
+      conflict: isConflict,
+    };
+    matches = data.rows.filter((row) => tests[filter](row) && (!needle
+      || row.key.toLocaleLowerCase('pl').includes(needle)
+      || row.en.toLocaleLowerCase('pl').includes(needle)
+      || valueOf(row).pl.toLocaleLowerCase('pl').includes(needle)));
+    renderPage();
+  }
+
+  function renderPage() {
+    const pages = Math.max(1, Math.ceil(matches.length / PER_PAGE));
+    page = Math.min(page, pages - 1);
+    $('#rows').replaceChildren(...matches.slice(page * PER_PAGE, (page + 1) * PER_PAGE).map(renderRow));
+    say(matches.length ? 'Teksty: ' + matches.length.toLocaleString('pl') : 'Nic tu nie ma przy tym filtrze i wyszukiwaniu.');
+    $('#pager').hidden = pages < 2;
+    $('#page').textContent = (page + 1) + ' z ' + pages;
+    $('#prev').disabled = page === 0;
+    $('#next').disabled = page === pages - 1;
+  }
+
+  function highlighted(text) {
+    const box = el('div', { className: 'english' });
+    let at = 0;
+    for (const match of text.matchAll(Core.tokens())) {
+      box.append(text.slice(at, match.index), el('span', { className: 'token', textContent: match[0] }));
+      at = match.index + match[0].length;
+    }
+    box.append(text.slice(at));
+    return box;
+  }
+
+  function renderRow(row) {
+    const card = el('div', { className: 'row' });
+    const area = el('textarea', { className: 'polish', value: valueOf(row).pl, lang: 'pl', spellcheck: true });
+    const errors = el('div', { className: 'errors' });
+    const length = el('span', { className: 'length' });
+    const review = el('button', { textContent: 'Do korekty', className: 'status-review' });
+    const done = el('button', { textContent: 'Gotowe', className: 'status-done' });
+    const revert = el('button', { textContent: 'Cofnij moją zmianę' });
+    const remarkButton = el('button', { textContent: 'Uwaga' });
+    const remark = el('input', { type: 'text', className: 'remark', value: valueOf(row).uw, hidden: true,
+                                 placeholder: 'Kolumna „uwagi” — np. dlaczego tak, o co zapytać' });
+    const note = el('div', { className: 'note' });
+    const conflict = el('div');
+
+    function refresh() {
+      const value = valueOf(row), changed = !!edits[row.key], status = statuses[row.key];
+      const found = changed || filter === 'error' ? errorsOf(row) : [];
+      card.className = 'row' + (found.length ? ' error' : isConflict(row) ? ' conflict'
+        : status ? ' ' + status : changed ? ' changed' : '');
+      errors.textContent = found.join('\n');
+      const have = [...value.pl].length, source = [...row.en].length;
+      length.textContent = 'PL ' + have + ' / EN ' + source + ' znaków';
+      length.classList.toggle('long', have > source * 1.4 + 10);
+      review.classList.toggle('on', status === 'review');
+      done.classList.toggle('on', status === 'done');
+      revert.hidden = !changed;
+      note.textContent = value.uw;
+      note.hidden = !value.uw || !remark.hidden;
+      conflict.replaceChildren();
+      if (isConflict(row)) {
+        const mine = el('button', { textContent: 'Zostaw moje' });
+        const theirs = el('button', { textContent: 'Weź z GitHuba' });
+        mine.onclick = () => {
+          Object.assign(edits[row.key], { en: row.en, base: { pl: row.pl, uw: row.uw } });
+          setValue(row, 'pl', edits[row.key].pl);
+          refresh();
+        };
+        theirs.onclick = () => reset();
+        conflict.append(el('div', { className: 'conflict-box' }, [
+          edits[row.key].en !== row.en
+            ? 'Od czasu Twojej poprawki zmienił się angielski oryginał. Sprawdź, czy poprawka nadal pasuje.'
+            : 'Ten tekst zmienił się na GitHubie w trakcie Twojej poprawki. Teraz brzmi tak:',
+          el('div', { className: 'theirs', textContent: row.pl }), mine, theirs,
+        ]));
+      }
+    }
+
+    function reset() {
+      delete edits[row.key];
+      persist();
+      updateCounters();
+      area.value = row.pl;
+      remark.value = row.uw;
+      refresh();
+    }
+    function mark(status) {
+      if (statuses[row.key] === status) delete statuses[row.key]; else statuses[row.key] = status;
+      persist();
+      refresh();
+    }
+
+    area.oninput = () => { setValue(row, 'pl', area.value); refresh(); };
+    area.onkeydown = (event) => {
+      if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey)) return;
+      event.preventDefault();
+      statuses[row.key] = 'done';
+      persist();
+      refresh();
+      const next = card.nextElementSibling?.querySelector('textarea');
+      if (next) { next.focus(); next.scrollIntoView({ block: 'center' }); }
+    };
+    remark.oninput = () => { setValue(row, 'uw', remark.value); refresh(); };
+    remarkButton.onclick = () => { remark.hidden = !remark.hidden; refresh(); if (!remark.hidden) remark.focus(); };
+    review.onclick = () => mark('review');
+    done.onclick = () => mark('done');
+    revert.onclick = reset;
+
+    card.append(
+      el('div', { className: 'key', textContent: row.key }),
+      el('div', { className: 'pair' }, [
+        el('div', {}, [el('div', { className: 'label', textContent: 'Angielski (oryginał)' }), highlighted(row.en)]),
+        el('div', {}, [el('div', { className: 'label', textContent: 'Polski' }), area]),
+      ]),
+      note, remark, errors, conflict,
+      el('div', { className: 'foot' }, [done, review, remarkButton, revert, length]),
+    );
+    refresh();
+    return card;
+  }
+
+  function download(name, text) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    el('a', { href: url, download: name }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function openSendDialog() {
+    const body = $('#dialog-body');
+    body.replaceChildren(el('p', { textContent: 'Sprawdzam najnowszą wersję tekstów na GitHubie…' }));
+    $('#dialog').showModal();
+    try {
+      await takeSnapshot();
+      renderCategories();
+      const problems = [], folders = new Map(), orphans = [];
+      const slugs = new Set(Object.values(edits).map((edit) => edit.kat));
+      for (const slug of slugs) await loadCategory(slug);
+      // Po patchu klucz mógł trafić do innej kategorii, więc szukamy go we wszystkich wczytanych.
+      const where = new Map();
+      for (const [slug, data] of loaded) for (const row of data.rows) where.set(row.key, { slug, row });
+      for (const [key, edit] of Object.entries(edits)) {
+        const hit = where.get(key);
+        if (!hit) { orphans.push(key); continue; }
+        const found = isConflict(hit.row)
+          ? ['tekst zmienił się na GitHubie — wybierz „Zostaw moje” albo „Weź z GitHuba”']
+          : Core.validate(key, hit.row.en, edit.pl);
+        if (found.length) { problems.push(key + ': ' + found.join(' ')); continue; }
+        const files = folders.get(hit.slug) || folders.set(hit.slug, new Map()).get(hit.slug);
+        const changes = files.get(hit.row.path) || files.set(hit.row.path, new Map()).get(hit.row.path);
+        changes.set(key, { pl: edit.pl, uw: edit.uw });
+      }
+
+      const parts = [];
+      if (problems.length) {
+        parts.push(el('p', { className: 'warning', textContent: 'Te poprawki nie wejdą do wysyłki, dopóki ich nie poprawisz (' + problems.length + '):' }));
+        parts.push(el('ul', {}, problems.map((text) => el('li', { textContent: text }))));
+      }
+      if (orphans.length) {
+        const drop = el('button', { textContent: 'Usuń te poprawki' });
+        drop.onclick = () => {
+          if (!confirm('Usunąć ' + orphans.length + ' poprawek do tekstów, których nie ma już w grze?')) return;
+          for (const key of orphans) delete edits[key];
+          persist();
+          updateCounters();
+          openSendDialogAgain();
+        };
+        parts.push(el('p', { className: 'warning', textContent: 'Tych tekstów nie ma już na GitHubie: ' + orphans.join(', ') }), drop);
+      }
+      if (!folders.size) {
+        parts.push(el('p', { textContent: 'Nie ma teraz żadnych poprawek gotowych do wysłania.' }));
+      } else {
+        parts.push(el('p', { textContent: 'Potrzebujesz darmowego konta GitHub. Każda kategoria to osobna wysyłka.' }));
+      }
+      for (const [slug, files] of folders) {
+        const list = el('div', { className: 'files' });
+        let count = 0;
+        for (const [path, changes] of files) {
+          count += changes.size;
+          const before = loaded.get(slug).texts.get(path);
+          const after = Core.patch(before, changes);
+          const broken = Core.checkLikePR(before, after);
+          if (broken.length) throw new Error('Plik ' + path + ' nie przeszedłby kontroli (' + broken[0] + '). Niczego nie pobieraj i zgłoś ten błąd.');
+          const name = path.split('/').pop();
+          const button = el('button', { textContent: '⬇ ' + name });
+          button.onclick = () => download(name, after);
+          list.append(button);
+        }
+        const link = el('a', { href: 'https://github.com/' + REPO + '/upload/' + BRANCH + '/tlumaczenie/' + slug,
+                               target: '_blank', rel: 'noopener', textContent: 'Otwórz stronę wysyłki na GitHubie' });
+        parts.push(el('div', { className: 'folder' }, [
+          el('h3', { textContent: CATEGORIES[slug] + ' — poprawione teksty: ' + count }),
+          el('ol', {}, [
+            el('li', {}, ['Pobierz ' + (files.size > 1 ? 'wszystkie pliki:' : 'plik:'), list,
+              el('div', { className: 'warning', textContent: 'Nazwa musi zostać bez zmian. Jeśli przeglądarka dopisała „(1)”, usuń to z nazwy.' })]),
+            el('li', {}, [link]),
+            el('li', { textContent: 'Przeciągnij ' + (files.size > 1 ? 'pobrane pliki' : 'pobrany plik') + ' na tę stronę.' }),
+            el('li', { textContent: 'Kliknij zielony przycisk „Propose changes”, a potem „Create pull request”.' }),
+          ]),
+        ]));
+      }
+      if (folders.size) parts.push(el('p', { className: 'hint', textContent: 'Poprawki zostaną w „Moje zmiany”, dopóki nie zostaną przyjęte. Potem znikną stąd same.' }));
+      body.replaceChildren(...parts);
+      if (current && snapshot.files[current]) { await loadCategory(current); applyFilters(); }
+    } catch (error) {
+      body.replaceChildren(el('p', { className: 'warning', textContent: error.message }));
+    }
+  }
+  function openSendDialogAgain() { $('#dialog').close(); openSendDialog(); }
+
+  $('#send').onclick = openSendDialog;
+  $('#prev').onclick = () => { page--; renderPage(); scrollTo(0, 0); };
+  $('#next').onclick = () => { page++; renderPage(); scrollTo(0, 0); };
+  let searchTimer;
+  $('#search').oninput = (event) => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { query = event.target.value.trim(); page = 0; applyFilters(); }, 200);
+  };
+  $('#filters').onclick = (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    filter = button.dataset.filter;
+    for (const other of $('#filters').children) other.classList.toggle('on', other === button);
+    page = 0;
+    applyFilters();
+  };
+
+  (async () => {
+    say('Łączę się z GitHubem…');
+    try {
+      await takeSnapshot();
+    } catch (error) {
+      say(error.message === 'Failed to fetch' ? 'Brak połączenia z GitHubem. Sprawdź internet i odśwież stronę.' : error.message, true);
+      return;
+    }
+    const wanted = location.hash.slice(1);
+    openCategory(snapshot.files[wanted] ? wanted : 'questy');
+  })();
+})();

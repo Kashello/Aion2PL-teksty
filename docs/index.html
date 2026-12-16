@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aion2PL — edytor tłumaczenia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <strong class="brand">Aion2PL <span>edytor tłumaczenia</span></strong>
+      <nav id="categories"></nav>
+      <button id="send" class="primary" disabled>Wyślij poprawki</button>
+    </div>
+    <div class="bar tools">
+      <input id="search" type="search" placeholder="Szukaj po angielsku, po polsku albo po kluczu…">
+      <div id="filters">
+        <button data-filter="all" class="on">Wszystkie</button>
+        <button data-filter="changed">Moje zmiany</button>
+        <button data-filter="review">Do korekty</button>
+        <button data-filter="done">Gotowe</button>
+        <button data-filter="error">Z błędem</button>
+        <button data-filter="conflict">Zmienione na GitHubie</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <p id="message" role="status"></p>
+    <div id="rows"></div>
+    <div id="pager" hidden>
+      <button id="prev">← Poprzednie</button>
+      <span id="page"></span>
+      <button id="next">Następne →</button>
+    </div>
+    <p class="hint">Poprawki zapisują się same w tej przeglądarce. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> oznacza tekst jako gotowy i przechodzi do następnego.</p>
+  </main>
+
+  <dialog id="dialog">
+    <h2>Wyślij poprawki</h2>
+    <div id="dialog-body"></div>
+    <form method="dialog"><button>Zamknij</button></form>
+  </dialog>
+
+  <script src="csv-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
