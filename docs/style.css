@@ -201,3 +201,6 @@ dialog summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 }
 .share-body .share-button:hover { border-color: var(--accent); }
 .share-body .share-tip { padding: 10px 12px; border-radius: 8px; background: var(--panel-2); color: var(--text); }
+
+.bar.tools { justify-content: center; }
+input#search { flex: 0 0 min(680px, 100%); min-width: 0; margin-inline: max(0px, calc((100% - 680px) / 2)); text-align: center; }
