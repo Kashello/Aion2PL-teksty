@@ -13,11 +13,18 @@
       <strong class="brand"><img src="logo.png" alt="Logo spolszczenia Aion2PL" width="44" height="44">
         <span><b>Aion2PL</b><small>edytor spolszczenia</small></span></strong>
       <nav id="categories"></nav>
+      <button id="help">📖 Instrukcja</button>
       <button id="send" class="primary" disabled>Wyślij poprawki</button>
     </div>
     <div class="bar tools">
       <input id="search" type="search" placeholder="Szukaj po angielsku, po polsku albo po kluczu…">
       <select id="season" hidden aria-label="Sezon gry"></select>
+      <select id="gender" aria-label="Kto mówi">
+        <option value="">Płeć: wszystkie</option>
+        <option value="kobieta">♀ Mówi kobieta</option>
+        <option value="mężczyzna">♂ Mówi mężczyzna</option>
+        <option value="nieznana">? Ktoś mówi, płeć nieznana</option>
+      </select>
       <div id="filters">
         <button data-filter="all" class="on">Wszystkie</button>
         <button data-filter="changed">Moje zmiany</button>
@@ -53,6 +60,75 @@
   <dialog id="dialog">
     <h2>Wyślij poprawki</h2>
     <div id="dialog-body"></div>
+    <form method="dialog"><button>Zamknij</button></form>
+  </dialog>
+
+  <dialog id="guide">
+    <h2>Instrukcja tłumaczenia</h2>
+
+    <h3>Jak to działa</h3>
+    <ol>
+      <li>Wybierz kategorię albo wyszukaj tekst, który widzisz w grze.</li>
+      <li>Popraw pole <b>Polski</b>. Zapisuje się samo, w Twojej przeglądarce.</li>
+      <li>Kliknij <b>Wyślij poprawki</b> i zrób to, co pokaże okno. Potrzebne jest darmowe konto GitHub.</li>
+      <li>Poprawki trafiają do spolszczenia dopiero, gdy Kashello je przyjmie.</li>
+    </ol>
+    <p><b>Gotowe</b> i <b>Do korekty</b> to Twoje prywatne zakładki. Nikt inny ich nie widzi.</p>
+
+    <h3>Płeć i forma</h3>
+    <table>
+      <tr><th>Kto mówi albo do kogo</th><th>Jak pisać</th><th>Przykład</th></tr>
+      <tr><td>♀ mówi kobieta</td><td>forma żeńska</td><td>„Widziałam to na własne oczy.”</td></tr>
+      <tr><td>♂ mówi mężczyzna</td><td>forma męska</td><td>„Widziałem to na własne oczy.”</td></tr>
+      <tr><td>? płeć nieznana</td><td>bez płci</td><td>„To działo się na moich oczach.”</td></tr>
+      <tr><td>tekst do gracza</td><td><b>zawsze</b> bez płci</td><td>„Udało ci się!”, a nie „Zrobiłeś to!” ani „Zrobiłaś to!”</td></tr>
+    </table>
+    <p>Jak pisać bez płci: czas teraźniejszy („Jeśli słyszysz…”), bezosobowo („Trzeba wrócić do wioski”),
+       „udało ci się”, „w pojedynkę” zamiast „sam/sama”. <b>Nie zgaduj płci po imieniu.</b></p>
+    <p>Wiesz, kto mówi (bo widać to w grze albo na cutscence)? Kliknij przy tekście <b>Płeć i forma</b>,
+       zaznacz i wyślij jak zwykłą poprawkę. W komentarzu napisz, skąd to wiadomo.</p>
+
+    <h3>Co zostaje po angielsku</h3>
+    <ul>
+      <li>nazwy umiejętności, efektów, przedmiotów, skórek i skrzydeł,</li>
+      <li>imiona postaci (w zdaniu można je odmieniać: Reda → z Redą),</li>
+      <li><b>wszystkie nazwy potworów i bossów</b> (pokonaj Berka, z Ultimate Berkiem, pokonaj Kromede's Desire),</li>
+      <li>nazwy własne typu Outland (w Outlandzie, nagrody z Outlandu),</li>
+      <li>nazwy w nawiasach kwadratowych, np. <code>[Fledgling Arch Daeva Wings]</code>.</li>
+    </ul>
+
+    <h3>Co tłumaczymy</h3>
+    <ul>
+      <li>dialogi, cutscenki, treść i cele questów, interfejs, opisy,</li>
+      <li>tytuły questów w formacie: <b>Polski tytuł (English title)</b>.</li>
+    </ul>
+
+    <h3>Czego nie ruszać</h3>
+    <ul>
+      <li>znaczników i zmiennych: <code>{0}</code>, <code>%s</code>, <code>&lt;b&gt;</code>. Edytor ostrzeże, jeśli któryś zginie,</li>
+      <li>liczb,</li>
+      <li>podziału na linie: entery w tych samych miejscach co w angielskim,</li>
+      <li><code>???</code> i <code>TBD</code>. Nie wymyślamy treści, której nie ma.</li>
+    </ul>
+
+    <h3>Przyjęte słowa</h3>
+    <table>
+      <tr><th>Angielski</th><th>Polski</th></tr>
+      <tr><td>Daeva</td><td>Daeva, rodzaj żeński: Daevy, Daevie, Daevę, wołacz „Daevo”</td></tr>
+      <tr><td>Arch Daeva</td><td>arcydaeva</td></tr>
+      <tr><td>Ascension</td><td>Wzniesienie (nigdy „Wniebowstąpienie”)</td></tr>
+      <tr><td>Empyrean Lord</td><td>władca Empyreum / władczyni Empyreum</td></tr>
+      <tr><td>Dragon Lord</td><td>Smoczy Władca / Smocza Władczyni</td></tr>
+      <tr><td>Archon</td><td>Archont</td></tr>
+      <tr><td>Kinah</td><td>Kina (Kiny, Kinę)</td></tr>
+      <tr><td>Manastone</td><td>kamień many</td></tr>
+      <tr><td>Power Shard</td><td>Odłamek Mocy</td></tr>
+      <tr><td>Pet</td><td>zwierzak</td></tr>
+      <tr><td>Nightmare (tryb)</td><td>Koszmar</td></tr>
+      <tr><td>Transcendence (tryb)</td><td>Transcendencja</td></tr>
+    </table>
+
+    <p>Czegoś tu brakuje albo nie masz pewności? Napisz na <a href="https://discord.gg/YgpYQg45Mp" target="_blank" rel="noopener">Discordzie</a>.</p>
     <form method="dialog"><button>Zamknij</button></form>
   </dialog>
 

@@ -11,6 +11,34 @@
     'przedmioty': 'Przedmioty', 'komunikaty': 'Komunikaty', 'pozostale': 'Pozostałe',
   };
 
+  // Kolumna „uwagi”: podpowiedź programu („Mówi: …”), a po „ || ” to, co dopisali tłumacze.
+  const SEPARATOR = ' || ';
+  function readNotes(uw) {
+    const cut = uw.indexOf(SEPARATOR);
+    const auto = cut < 0 ? uw : uw.slice(0, cut);
+    let rest = cut < 0 ? '' : uw.slice(cut + SEPARATOR.length);
+    const take = (name) => {
+      const match = new RegExp('\\[' + name + ': ([^\\]]+)\\]\\s*').exec(rest);
+      if (!match) return '';
+      rest = rest.replace(match[0], '');
+      return match[1];
+    };
+    const who = take('mówi'), form = take('forma');
+    const speaker = /^Mówi: (.+?)(?: \((kobieta|mężczyzna)\))?$/.exec(auto);
+    return { auto, who, form, comment: rest, name: speaker ? speaker[1] : '', known: (speaker && speaker[2]) || '' };
+  }
+  function writeNotes({ auto, who, form, comment }) {
+    const parts = [who && '[mówi: ' + who + ']', form && '[forma: ' + form + ']', comment].filter(Boolean);
+    return parts.length ? auto + SEPARATOR + parts.join(' ') : auto;
+  }
+  function inGender(uw, value) {
+    if (!value) return true;
+    const notes = readNotes(uw), gender = notes.who || notes.known;
+    if (value === 'nieznana') return !!notes.name && gender !== 'kobieta' && gender !== 'mężczyzna';
+    return gender === value;
+  }
+  let gender = '';
+
   const $ = (selector) => document.querySelector(selector);
   const el = (tag, props = {}, children = []) => {
     const node = Object.assign(document.createElement(tag), props);
@@ -239,7 +267,7 @@
       conflict: isConflict,
     };
     renderSeasonSelect();
-    matches = data.rows.filter((row) => tests[filter](row) && inSeason(row, season) && (!needle
+    matches = data.rows.filter((row) => tests[filter](row) && inSeason(row, season) && inGender(valueOf(row).uw, gender) && (!needle
       || row.key.toLocaleLowerCase('pl').includes(needle)
       || row.en.toLocaleLowerCase('pl').includes(needle)
       || valueOf(row).pl.toLocaleLowerCase('pl').includes(needle)));
@@ -276,10 +304,39 @@
     const review = el('button', { textContent: 'Do korekty', className: 'status-review' });
     const done = el('button', { textContent: 'Gotowe', className: 'status-done' });
     const revert = el('button', { textContent: 'Cofnij moją zmianę' });
-    const remarkButton = el('button', { textContent: 'Uwaga' });
-    const remark = el('input', { type: 'text', className: 'remark', value: valueOf(row).uw, hidden: true,
-                                 placeholder: 'Kolumna „uwagi” — np. dlaczego tak, o co zapytać' });
-    const note = el('div', { className: 'note' });
+    const metaButton = el('button', { textContent: 'Płeć i forma' });
+    const choice = (options) => el('select', {}, options.map(([value, label]) => el('option', { value, textContent: label })));
+    const who = choice([['', '—'], ['kobieta', '♀ kobieta'], ['mężczyzna', '♂ mężczyzna'], ['nie wiadomo', '? nie wiadomo']]);
+    const form = choice([['', '—'], ['żeńska', 'żeńska (widziałam)'], ['męska', 'męska (widziałem)'], ['bez płci', 'bez płci (udało się)']]);
+    const comment = el('input', { type: 'text', placeholder: 'np. widać w cutscence, że to kobieta' });
+    const meta = el('div', { className: 'meta', hidden: true }, [
+      el('label', {}, ['Kto mówi', who]),
+      el('label', {}, ['Jak to pisać', form]),
+      el('label', { className: 'grow' }, ['Komentarz (skąd to wiadomo)', comment]),
+    ]);
+    const tags = el('div', { className: 'tags' });
+    function fillMeta() {
+      const notes = readNotes(valueOf(row).uw);
+      who.value = notes.who;
+      form.value = notes.form;
+      comment.value = notes.comment;
+    }
+    function showTags() {
+      const notes = readNotes(valueOf(row).uw), found = [];
+      const look = { 'kobieta': ['f', '♀'], 'mężczyzna': ['m', '♂'] };
+      const tag = (kind, text) => found.push(el('span', { className: 'tag ' + kind, textContent: text }));
+      if (notes.name) {
+        const [kind, sign] = look[notes.known] || ['u', '?'];
+        tag(kind, sign + ' Mówi: ' + notes.name + ' — ' + (notes.known || 'płeć nieznana'));
+      } else if (notes.auto) tag('comment', notes.auto);
+      if (notes.who) {
+        const [kind, sign] = look[notes.who] || ['u', '?'];
+        tag(kind, sign + ' Według tłumaczy: ' + notes.who);
+      }
+      if (notes.form) tag('form', 'Forma: ' + notes.form);
+      if (notes.comment) tag('comment', '💬 ' + notes.comment);
+      tags.replaceChildren(...found);
+    }
     const conflict = el('div');
 
     function refresh() {
@@ -294,8 +351,7 @@
       review.classList.toggle('on', status === 'review');
       done.classList.toggle('on', status === 'done');
       revert.hidden = !changed;
-      note.textContent = value.uw;
-      note.hidden = !value.uw || !remark.hidden;
+      showTags();
       conflict.replaceChildren();
       if (isConflict(row)) {
         const mine = el('button', { textContent: 'Zostaw moje' });
@@ -321,7 +377,7 @@
       persist();
       updateCounters();
       area.value = row.pl;
-      remark.value = row.uw;
+      fillMeta();
       refresh();
     }
     function mark(status) {
@@ -348,8 +404,13 @@
       field.focus({ preventScroll: true });
       next.scrollIntoView({ block: 'center' });
     };
-    remark.oninput = () => { setValue(row, 'uw', remark.value); refresh(); };
-    remarkButton.onclick = () => { remark.hidden = !remark.hidden; refresh(); if (!remark.hidden) remark.focus(); };
+    meta.oninput = () => {
+      const notes = { auto: readNotes(valueOf(row).uw).auto, who: who.value, form: form.value, comment: comment.value };
+      setValue(row, 'uw', writeNotes(notes));
+      refresh();
+    };
+    metaButton.onclick = () => { meta.hidden = !meta.hidden; };
+    fillMeta();
     review.onclick = () => mark('review');
     done.onclick = () => mark('done');
     revert.onclick = reset;
@@ -364,8 +425,8 @@
         el('div', {}, [el('div', { className: 'label', textContent: 'Angielski (oryginał)' }), highlighted(row.en)]),
         el('div', {}, [el('div', { className: 'label', textContent: 'Polski' }), area]),
       ]),
-      note, remark, errors, conflict,
-      el('div', { className: 'foot' }, [done, review, remarkButton, revert, length]),
+      tags, meta, errors, conflict,
+      el('div', { className: 'foot' }, [done, review, metaButton, revert, length]),
     );
     refresh();
     return card;
@@ -460,6 +521,13 @@
   function openSendDialogAgain() { $('#dialog').close(); openSendDialog(); }
 
   $('#send').onclick = openSendDialog;
+  $('#help').onclick = () => { $('#guide').showModal(); $('#guide').scrollTop = 0; };
+  $('#gender').onchange = (event) => {
+    gender = event.target.value;
+    event.target.classList.toggle('on', !!gender);
+    page = 0;
+    applyFilters();
+  };
   $('#season').onchange = (event) => { season = event.target.value; page = 0; applyFilters(); };
   $('#prev').onclick = () => { page--; renderPage(); scrollTo(0, 0); };
   $('#next').onclick = () => { page++; renderPage(); scrollTo(0, 0); };
