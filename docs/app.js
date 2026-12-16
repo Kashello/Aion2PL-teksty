@@ -319,6 +319,7 @@
     renderCategories();
     $('#rows').replaceChildren();
     $('#classes').hidden = true;
+    jumpBar.hidden = true;
     $('#pager').hidden = true;
     say('Wczytuję: ' + CATEGORIES[slug] + '…');
     try {
@@ -415,6 +416,29 @@
       ...(title ? [el('span', { className: 'group-en', textContent: title.en })] : []),
       el('span', { className: 'group-id', textContent: (place.big ? '' : place.id + ' · ') + 'tekstów: ' + rows.length.toLocaleString('pl') }),
     ]);
+    if (!place.big) {
+      head.dataset.id = place.id;
+      // Oznaczenie całości: to samo „Gotowe” co przy pojedynczym tekście, tylko dla wszystkich naraz.
+      const noun = place.quest ? 'Cały quest' : place.icon === '🎬' ? 'Cała scenka' : 'Cały skill';
+      const ready = place.icon === '🎬' ? 'gotowa' : 'gotowy';
+      const mark = el('button', { className: 'group-done' });
+      head.showDone = () => {
+        const done = rows.filter((row) => statuses[row.key] === 'done').length, all = done === rows.length;
+        mark.textContent = all ? '✓ ' + noun + ' ' + ready : noun + ' ' + ready + '? (' + done + ' z ' + rows.length + ')';
+        mark.title = all ? 'Kliknij, żeby zdjąć oznaczenie' : 'Oznacz wszystkie teksty jako gotowe';
+        head.classList.toggle('complete', all);
+      };
+      mark.onclick = () => {
+        const all = rows.every((row) => statuses[row.key] === 'done');
+        for (const row of rows) if (all) delete statuses[row.key]; else statuses[row.key] = 'done';
+        persist();
+        const y = scrollY;
+        renderPage();
+        scrollTo(0, y);
+      };
+      head.showDone();
+      head.append(mark);
+    }
     if (place.search && shown < rows.length) {
       const all = el('button', { textContent: place.quest ? 'Pokaż całego questa' : place.icon === '🎬' ? 'Pokaż całą cutscenkę' : 'Pokaż całego skilla' });
       all.onclick = () => {
@@ -493,6 +517,70 @@
     }));
   }
 
+  // Przeskakiwanie po całych questach (cutscenkach, skillach): pasek na dole i Alt+strzałki.
+  let jumpList = [], pinned = null;
+  const jumpCount = el('span', { className: 'jump-count' });
+  const jumpPrev = el('button', { type: 'button', title: 'Alt + strzałka w górę' });
+  const jumpNext = el('button', { type: 'button', title: 'Alt + strzałka w dół' });
+  const jumpBar = el('div', { id: 'jump', hidden: true }, [jumpPrev, jumpCount, jumpNext]);
+  document.body.append(jumpBar);
+  const top = () => $('header').offsetHeight + 8;
+  function jumpIndex() {
+    if (pinned && Math.abs(scrollY - pinned.y) < 4) return jumpList.findIndex((item) => item.id === pinned.id);
+    const heads = [...document.querySelectorAll('#rows .group[data-id]')];
+    let id = null;
+    for (const head of heads) if (head.getBoundingClientRect().top <= top() + 40) id = head.dataset.id;
+    if (id) return jumpList.findIndex((item) => item.id === id);
+    const first = jumpList.findIndex((item) => item.page >= page);
+    return (first < 0 ? jumpList.length : first) - 1;
+  }
+  function updateJump() {
+    jumpBar.hidden = !jumpList.length;
+    if (jumpBar.hidden) return;
+    const index = jumpIndex();
+    jumpCount.textContent = Math.max(index + 1, 1).toLocaleString('pl') + ' z ' + jumpList.length.toLocaleString('pl');
+    jumpPrev.disabled = index <= 0;
+    jumpNext.disabled = index >= jumpList.length - 1;
+  }
+  function jump(step) {
+    const target = jumpList[jumpIndex() + step];
+    if (!target) return;
+    if (target.page !== page) { page = target.page; renderPage(); }
+    const head = [...document.querySelectorAll('#rows .group[data-id]')].find((node) => node.dataset.id === target.id);
+    if (!head) return;
+    scrollTo(0, head.getBoundingClientRect().top + scrollY - top());
+    pinned = { id: target.id, y: scrollY };
+    updateJump();
+  }
+  function buildJump() {
+    jumpList = [];
+    pinned = null;
+    const seen = new Set();
+    pageList.forEach((rows, index) => {
+      for (const row of rows) {
+        const place = placeOf(row.key);
+        if (place && !place.big && !seen.has(place.id)) { seen.add(place.id); jumpList.push({ id: place.id, page: index }); }
+      }
+    });
+    const word = { 'questy': 'quest', 'dialogi-cutscenki': 'scenka', 'skille': 'skill' }[current];
+    if (!word) jumpList = [];
+    jumpPrev.textContent = '◀ ' + (word === 'scenka' ? 'Poprzednia scenka' : 'Poprzedni ' + word);
+    jumpNext.textContent = (word === 'scenka' ? 'Następna scenka' : 'Następny ' + word) + ' ▶';
+  }
+  jumpPrev.onclick = () => jump(-1);
+  jumpNext.onclick = () => jump(1);
+  addEventListener('scroll', () => { if (!jumpBar.hidden) updateJump(); }, { passive: true });
+  addEventListener('keydown', (event) => {
+    if (!event.altKey || jumpBar.hidden || document.querySelector('dialog[open]')) return;
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    jump(event.key === 'ArrowDown' ? 1 : -1);
+  });
+
+  function showGroupsDone() {
+    for (const head of document.querySelectorAll('#rows .group')) head.showDone?.();
+  }
+
   function applyFilters() {
     const data = loaded.get(current);
     if (!data) return;
@@ -512,6 +600,7 @@
       || row.en.toLocaleLowerCase('pl').includes(needle)
       || valueOf(row).pl.toLocaleLowerCase('pl').includes(needle))).sort(byPlace);
     pageList = paginate(matches);
+    buildJump();
     renderPage();
   }
 
@@ -530,6 +619,7 @@
     say(matches.length ? 'Teksty: ' + matches.length.toLocaleString('pl') : 'Nic tu nie ma przy tym filtrze i wyszukiwaniu.');
     $('#pager').hidden = pages < 2;
     $('#page').textContent = (page + 1) + ' z ' + pages;
+    updateJump();
     $('#prev').disabled = page === 0;
     $('#next').disabled = page === pages - 1;
   }
@@ -637,6 +727,7 @@
     function reset() {
       delete edits[row.key];
       if (statuses[row.key] === 'done') delete statuses[row.key];
+      showGroupsDone();
       persist();
       updateCounters();
       area.value = row.pl;
@@ -647,6 +738,7 @@
       if (statuses[row.key] === status) delete statuses[row.key]; else statuses[row.key] = status;
       persist();
       refresh();
+      showGroupsDone();
     }
 
     area.oninput = () => { setValue(row, 'pl', area.value); refresh(); };
@@ -656,6 +748,7 @@
       statuses[row.key] = 'done';
       persist();
       refresh();
+      showGroupsDone();
       let next = card.nextElementSibling;
       while (next && !next.classList.contains('row')) next = next.nextElementSibling;
       if (!next && page + 1 < pageList.length) {

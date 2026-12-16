@@ -204,3 +204,17 @@ dialog summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 
 .bar.tools { justify-content: center; }
 input#search { flex: 0 0 min(680px, 100%); min-width: 0; margin-inline: max(0px, calc((100% - 680px) / 2)); text-align: center; }
+
+#jump {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 6;
+  display: flex; align-items: center; gap: 10px; padding: 7px; border-radius: 99px;
+  background: var(--panel); border: 1px solid var(--accent); box-shadow: 0 6px 20px rgb(0 0 0 / .45);
+  width: max-content; max-width: calc(100% - 16px);
+}
+#jump[hidden] { display: none; }
+#jump button { border-radius: 99px; padding: 8px 14px; font-size: 14px; }
+#jump button:disabled { opacity: .35; cursor: default; }
+.jump-count { font-size: 13px; color: var(--muted); min-width: 70px; text-align: center; }
+.group.complete { border-left-color: var(--ok); }
+.group.complete .group-name { color: var(--ok); }
+.group.complete .group-done { color: var(--bg); background: var(--ok); border-color: var(--ok); font-weight: 600; }
