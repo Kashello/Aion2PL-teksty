@@ -53,11 +53,13 @@
   }
   const edits = loadStore('aion2pl.edits');     // klucz -> {kat, en, base: {pl, uw}, pl, uw}
   const statuses = loadStore('aion2pl.status'); // klucz -> 'review' | 'done'
+  const notes = loadStore('aion2pl.notes');     // „kategoria|quest” -> prywatna notatka, nigdzie nie wysyłana
   let storageFailed = false;
   function persist() {
     try {
       localStorage.setItem('aion2pl.edits', JSON.stringify(edits));
       localStorage.setItem('aion2pl.status', JSON.stringify(statuses));
+      localStorage.setItem('aion2pl.notes', JSON.stringify(notes));
     } catch {
       if (!storageFailed) alert('Przeglądarka nie pozwala zapisać postępu. Wyślij poprawki, zanim zamkniesz tę kartę.');
       storageFailed = true;
@@ -437,7 +439,24 @@
         scrollTo(0, y);
       };
       head.showDone();
-      head.append(mark);
+      const noteId = current + '|' + place.id;
+      const area = el('textarea', { value: notes[noteId] || '', lang: 'pl', spellcheck: true,
+        placeholder: 'np. poprawione kroki 1–3, dziennik do sprawdzenia w grze' });
+      const box = el('label', { className: 'group-note', hidden: !notes[noteId] }, [
+        el('span', { textContent: '📝 Moja notatka (widzisz ją tylko Ty, nie jest wysyłana)' }), area,
+      ]);
+      const noteButton = el('button', { textContent: '📝 Notatka' });
+      noteButton.onclick = () => {
+        box.hidden = !box.hidden;
+        if (!box.hidden) area.focus();
+      };
+      area.oninput = () => {
+        if (area.value.trim()) notes[noteId] = area.value; else delete notes[noteId];
+        noteButton.classList.toggle('has-note', !!notes[noteId]);
+        persist();
+      };
+      noteButton.classList.toggle('has-note', !!notes[noteId]);
+      head.append(noteButton, mark, box);
     }
     if (place.search && shown < rows.length) {
       const all = el('button', { textContent: place.quest ? 'Pokaż całego questa' : place.icon === '🎬' ? 'Pokaż całą cutscenkę' : 'Pokaż całego skilla' });

@@ -218,3 +218,7 @@ input#search { flex: 0 0 min(680px, 100%); min-width: 0; margin-inline: max(0px,
 .group.complete { border-left-color: var(--ok); }
 .group.complete .group-name { color: var(--ok); }
 .group.complete .group-done { color: var(--bg); background: var(--ok); border-color: var(--ok); font-weight: 600; }
+.group button.has-note { border-color: var(--accent); color: var(--accent); }
+.group-note { flex-basis: 100%; display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+.group-note[hidden] { display: none; }
+.group-note textarea { width: 100%; box-sizing: border-box; min-height: 58px; resize: vertical; padding: 8px 10px; font: inherit; font-size: 14px; }
