@@ -302,6 +302,7 @@
     history.replaceState(null, '', '#' + slug);
     renderCategories();
     $('#rows').replaceChildren();
+    $('#classes').hidden = true;
     $('#pager').hidden = true;
     say('Wczytuję: ' + CATEGORIES[slug] + '…');
     try {
@@ -401,7 +402,7 @@
     if (place.search && shown < rows.length) {
       const all = el('button', { textContent: place.quest ? 'Pokaż całego questa' : place.icon === '🎬' ? 'Pokaż całą cutscenkę' : 'Pokaż całego skilla' });
       all.onclick = () => {
-        filter = 'all'; season = ''; gender = ''; page = 0; query = place.search;
+        filter = 'all'; season = ''; gender = ''; klass = ''; page = 0; query = place.search;
         $('#search').value = query;
         $('#gender').value = ''; $('#gender').classList.remove('on');
         for (const other of $('#filters').children) other.classList.toggle('on', other.dataset.filter === 'all');
@@ -411,6 +412,34 @@
       head.append(all);
     }
     return head;
+  }
+
+  // Skille można zawęzić do jednej klasy postaci.
+  let klass = '';
+  // Tworzony tutaj, a nie w index.html: przeglądarka może mieć w pamięci starszy HTML.
+  if (!$('#classes')) $('#message').before(el('div', { id: 'classes', hidden: true }));
+  const CLASS_EXTRA = { efekty: '✨ Buffy i debuffy', npc: '👹 Potwory i NPC', inne: 'Inne' };
+  function classOf(key) {
+    const match = /^SkillString_STR_SKILL_PC_([A-Z]+)_/.exec(key);
+    if (match && CLASSES[match[1]]) return match[1];
+    if (key.startsWith('SkillAbnormalString_')) return 'efekty';
+    if (key.startsWith('SkillString_SkillString_NPC_')) return 'npc';
+    return 'inne';
+  }
+  function renderClasses() {
+    const box = $('#classes');
+    box.hidden = current !== 'skille';
+    if (box.hidden) { klass = ''; return; }
+    const counts = {};
+    for (const row of loaded.get(current).rows) counts[classOf(row.key)] = (counts[classOf(row.key)] || 0) + 1;
+    const options = [['', 'Wszystkie klasy'],
+      ...Object.entries(CLASSES).map(([id, name]) => [id, id === 'COMMON' ? 'Wspólne' : '⚔ ' + name]),
+      ...Object.entries(CLASS_EXTRA)].filter(([id]) => !id || counts[id]);
+    box.replaceChildren(...options.map(([id, name]) => {
+      const button = el('button', { textContent: id ? name + ' (' + counts[id].toLocaleString('pl') + ')' : name, className: id === klass ? 'on' : '' });
+      button.onclick = () => { klass = id; page = 0; applyFilters(); };
+      return button;
+    }));
   }
 
   function applyFilters() {
@@ -426,7 +455,8 @@
       conflict: isConflict,
     };
     renderSeasonSelect();
-    matches = data.rows.filter((row) => tests[filter](row) && inSeason(row, season) && inGender(valueOf(row).uw, gender) && (!needle
+    renderClasses();
+    matches = data.rows.filter((row) => (!klass || classOf(row.key) === klass) && tests[filter](row) && inSeason(row, season) && inGender(valueOf(row).uw, gender) && (!needle
       || row.key.toLocaleLowerCase('pl').includes(needle)
       || row.en.toLocaleLowerCase('pl').includes(needle)
       || valueOf(row).pl.toLocaleLowerCase('pl').includes(needle))).sort(byPlace);

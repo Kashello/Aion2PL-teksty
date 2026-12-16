@@ -136,6 +136,10 @@ dialog a { color: var(--accent); }
 .files { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; margin-top: 6px; }
 .files button { font-size: 13px; text-align: left; overflow-wrap: anywhere; }
 .warning { color: var(--warn); font-size: 13px; }
+#classes { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
+#classes[hidden] { display: none; }
+#classes button { font-size: 13px; padding: 6px 12px; border-radius: 99px; }
+#classes button.on { color: var(--bg); background: var(--accent); border-color: var(--accent); font-weight: 600; }
 .group {
   display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
   margin: 26px 0 2px; padding: 10px 14px; border-left: 3px solid var(--accent); border-radius: 8px; background: var(--panel-2);
