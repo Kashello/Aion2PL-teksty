@@ -141,6 +141,11 @@ dialog a { color: var(--accent); }
 .taken a { color: inherit; }
 .oneclick { display: flex; flex-direction: column; gap: 12px; align-items: stretch; margin-top: 12px; }
 .oneclick input[type=text] { padding: 9px 11px; }
+.oneclick .why { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.oneclick .why textarea {
+  width: 100%; box-sizing: border-box; resize: vertical; padding: 9px 11px; font: inherit; color: var(--text);
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px;
+}
 .oneclick .drop {
   border: 1px dashed var(--line); border-radius: 8px; padding: 14px; text-align: center; color: var(--muted); font-size: 13px;
 }

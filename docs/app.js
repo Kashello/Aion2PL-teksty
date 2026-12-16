@@ -539,6 +539,8 @@
     try { nickValue = localStorage.getItem('aion2pl.nick') || ''; } catch { /* bez zapamiętanego nicku */ }
     const nick = el('input', { type: 'text', placeholder: 'Twój nick', maxLength: 40, value: nickValue });
     const trap = el('input', { type: 'text', name: 'strona', tabIndex: -1, autocomplete: 'off', hidden: true });
+    const why = el('textarea', { rows: 3, maxLength: 2000, lang: 'pl', spellcheck: true,
+      placeholder: 'np. w grze to przycisk, a nie nazwa miejsca / literówka / tak mówi ta postać w innych questach' });
     const thumbs = el('div', { className: 'thumbs' });
     const picker = el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true });
     const pick = el('button', { type: 'button', textContent: 'Wybierz plik' });
@@ -563,6 +565,7 @@
     picker.onchange = () => { addScreens([...picker.files]); picker.value = ''; };
     const form = el('div', { className: 'oneclick' }, [
       nick, trap,
+      el('label', { className: 'why' }, ['💬 Dlaczego ta poprawka? (nieobowiązkowe, ale pomaga Kashello zdecydować)', why]),
       el('div', { className: 'drop' }, [
         '📸 Masz screena z gry? Wklej go tutaj: Ctrl+V (nieobowiązkowe, najwyżej 3).', el('br'), pick, picker, thumbs,
       ]),
@@ -576,7 +579,7 @@
       try {
         const response = await fetch(SENDER + '/poprawki', {
           method: 'POST', signal: AbortSignal.timeout(90000), headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nick: nick.value, strona: trap.value, changes, screens: screens.map((data) => data.split(',')[1]) }),
+          body: JSON.stringify({ nick: nick.value, why: why.value, strona: trap.value, changes, screens: screens.map((data) => data.split(',')[1]) }),
         });
         const answer = await response.json();
         if (!response.ok) throw new Error(answer.error || 'Nie udało się wysłać.');
