@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aion2PL by Kashello — edytor spolszczenia AION 2</title>
+  <link rel="icon" type="image/png" href="logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <div class="bar">
-      <strong class="brand">Aion2PL <span>edytor tłumaczenia</span></strong>
+      <strong class="brand"><img src="logo.png" alt="Logo spolszczenia Aion2PL" width="44" height="44">
+        <span><b>Aion2PL</b><small>edytor spolszczenia</small></span></strong>
       <nav id="categories"></nav>
       <button id="send" class="primary" disabled>Wyślij poprawki</button>
     </div>
@@ -36,6 +38,7 @@
         <a href="https://www.twitch.tv/kashelloo" target="_blank" rel="noopener">Twitch</a>
         <a href="https://www.youtube.com/@Kashello" target="_blank" rel="noopener">YouTube</a>
       </span></p>
+    <p id="version"></p>
     <p id="message" role="status"></p>
     <div id="rows"></div>
     <div id="pager" hidden>
@@ -44,7 +47,6 @@
       <button id="next">Następne →</button>
     </div>
     <p class="hint">Poprawki zapisują się same w tej przeglądarce. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> oznacza tekst jako gotowy i przechodzi do następnego.</p>
-    <p id="version" class="hint"></p>
   </main>
 
   <dialog id="dialog">

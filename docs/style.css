@@ -1,15 +1,27 @@
 :root {
-  --bg: #0f1218; --panel: #181d27; --panel-2: #1f2633; --line: #2d3646;
-  --text: #e6e9ef; --muted: #8e9aaf; --accent: #e0b056; --accent-text: #171104;
-  --ok: #58b87a; --warn: #e0a030; --bad: #e06464; --token: #7db8ff;
+  /* paleta z kashello.pl */
+  --bg: #07120e; --panel: #0e1f18; --panel-2: #142b21; --line: #26443a;
+  --text: #eef8f3; --muted: #9ab8ac; --accent: #e8c26a; --accent-text: #171104;
+  --ok: #2fbf8f; --warn: #e0913a; --bad: #e06464; --token: #7fe0bc;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+body {
+  margin: 0; min-height: 100vh; color: var(--text); font: 15px/1.5 Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgb(31 107 83 / .33), transparent),
+    radial-gradient(900px 600px at 90% 10%, rgb(184 145 58 / .2), transparent),
+    radial-gradient(1200px 800px at 50% 120%, rgb(18 69 47 / .27), transparent)
+    var(--bg);
+  background-attachment: fixed;
+}
 header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
 .bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; flex-wrap: wrap; }
 .bar.tools { padding-top: 0; }
-.brand span { font-weight: 400; color: var(--muted); }
+.brand { display: flex; align-items: center; gap: 9px; }
+.brand span { display: flex; flex-direction: column; line-height: 1.1; }
+.brand b { font: 600 21px Georgia, "Times New Roman", serif; }
+.brand small { font-weight: 400; font-size: 11px; color: var(--accent); letter-spacing: .06em; }
 #categories { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
 button {
   background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
@@ -74,7 +86,8 @@ input.remark { width: 100%; padding: 6px 9px; margin-top: 6px; font-size: 13px; 
 #pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 16px; }
 #pager[hidden] { display: none; }
 .hint { color: var(--muted); font-size: 13px; text-align: center; margin-top: 22px; }
-#version { margin-top: 6px; font-size: 12px; }
+#version { margin: -4px 0 12px; font-size: 13px; color: var(--accent); }
+#version:empty { display: none; }
 kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 12px; }
 dialog {
   background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px;

@@ -66,8 +66,11 @@
     const sha = snapshot.sha;
     let date = '';
     try {
-      const match = /^data=(\d{4})(\d{2})(\d{2})/m.exec(await fetchText('tlumaczenie/WERSJA.txt'));
+      const info = await fetchText('tlumaczenie/WERSJA.txt');
+      const match = /^data=(\d{4})(\d{2})(\d{2})/m.exec(info);
+      const build = /^build=(\d+)/m.exec(info);
       if (match) date = 'Teksty z ' + match[3] + '.' + match[2] + '.' + match[1] + ' · ';
+      if (build) date += 'AION 2, build Steam ' + build[1] + ' · ';
     } catch { /* bez daty zostaje sam numer wersji */ }
     if (snapshot.sha === sha) $('#version').textContent = date + 'wersja ' + sha.slice(0, 7);
   }
