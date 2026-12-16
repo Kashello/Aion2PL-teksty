@@ -211,6 +211,8 @@
     } catch { /* bez ostrzeżeń edytor działa jak dotąd */ }
   }
 
+  const when = (time) => time ? new Date(time).toLocaleString('pl', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+
   let checking = false;
   async function checkSent() {
     const numbers = [...new Set(Object.values(edits).filter((edit) => edit.sent).map((edit) => String(edit.sent.pr)))];
@@ -404,7 +406,7 @@
     card.showTaken = () => {
       const mine = edits[row.key]?.sent?.pr;
       others.replaceChildren(...(taken[row.key] || []).filter((other) => other.pr !== mine).map((other) => el('div', { className: 'taken' }, [
-        '⚠ ' + other.nick + ' już to poprawia:',
+        '⚠ ' + other.nick + ' już to poprawia' + (other.at ? ' · ' + when(other.at) : '') + ':',
         el('div', { className: 'theirs', textContent: other.pl }),
         el('a', { href: 'https://github.com/' + REPO + '/pull/' + Number(other.pr), target: '_blank', rel: 'noopener', textContent: 'Zobacz tę wysyłkę' }),
       ])));
@@ -424,6 +426,8 @@
       done.classList.toggle('on', status === 'done');
       revert.hidden = !changed;
       waiting.hidden = !isWaiting(edits[row.key]);
+      const sentAt = when(edits[row.key]?.sent?.at);
+      waiting.textContent = '⏳ Wysłane' + (sentAt ? ' ' + sentAt : '') + ', czeka na Kashello';
       showTags();
       conflict.replaceChildren();
       if (isConflict(row)) {
@@ -580,7 +584,7 @@
         if (answer.number) {
           for (const change of changes) {
             const edit = edits[change.key];
-            if (edit) edit.sent = { pr: answer.number, pl: change.pl, uw: change.uw };
+            if (edit) edit.sent = { pr: answer.number, at: Date.now(), pl: change.pl, uw: change.uw };
           }
           persist();
           updateCounters();
