@@ -667,14 +667,23 @@
     // Edycja w okienku: jedno pole naraz, zapis idzie tą samą drogą co pisanie na liście.
     const dirty = () => editing && editing.value !== valueOf(editing.row).pl;
     const mayLeave = () => !dirty() || confirm('Masz niezapisaną zmianę w tym okienku. Porzucić ją?');
-    const redraw = () => { const y = content.scrollTop; draw(); content.scrollTop = y; };
+    const fit = (field) => { field.style.height = 'auto'; field.style.height = (field.scrollHeight + 4) + 'px'; };
+    const redraw = () => {
+      const y = content.scrollTop;
+      previewDialog.classList.toggle('editing', !!editing);
+      draw();
+      const field = content.querySelector('.q-editor textarea');
+      if (field) fit(field);
+      content.scrollTop = y;
+    };
     const startEdit = (row) => {
       if (!mayLeave()) return;
       editing = { row, value: valueOf(row).pl };
       redraw();
       const field = content.querySelector('.q-editor textarea');
       field.focus({ preventScroll: true });
-      field.closest('.q-editor').scrollIntoView({ block: 'nearest' });
+      const box = field.closest('.q-line, .bubble');
+      content.scrollTop += box.getBoundingClientRect().top - content.getBoundingClientRect().top - 8;
     };
     const save = () => {
       const { row, value } = editing;
@@ -688,14 +697,17 @@
       const field = el('textarea', { value: editing.value, lang: 'pl', spellcheck: true });
       const problems = el('div', { className: 'q-errors' });
       const check = () => { problems.textContent = field.value === row.pl ? '' : Core.validate(row.key, row.en, field.value).join('\n'); };
-      field.oninput = () => { editing.value = field.value; check(); };
+      field.oninput = () => { editing.value = field.value; fit(field); check(); };
       field.onkeydown = (event) => {
         if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); save(); }
       };
       check();
       return el('div', { className: 'q-editor' }, [
-        el('small', { textContent: 'Angielski (oryginał)' }), highlighted(row.en),
-        el('small', { textContent: 'Polski' }), field, problems,
+        el('div', { className: 'q-editor-pair' }, [
+          el('div', {}, [el('small', { textContent: 'Angielski (oryginał)' }), highlighted(row.en)]),
+          el('div', {}, [el('small', { textContent: 'Polski' }), field]),
+        ]),
+        problems,
         el('div', { className: 'q-editor-buttons' }, [
           button('💾 Zapisz', save, true),
           button('Anuluj', () => { editing = null; redraw(); }),
@@ -750,6 +762,7 @@
         button('Zamknij', () => { if (mayLeave()) previewDialog.close(); }), ...(scene ? [next] : [])]),
     );
     previewDialog.oncancel = (event) => { if (!mayLeave()) event.preventDefault(); };
+    previewDialog.classList.remove('editing');
     draw();
     previewDialog.showModal();
     content.scrollTop = 0;

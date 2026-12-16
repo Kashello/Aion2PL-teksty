@@ -273,3 +273,10 @@ input#search { flex: 0 0 min(680px, 100%); min-width: 0; margin-inline: max(0px,
 .q-errors:empty { display: none; }
 .q-editor-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
 .q-editor-buttons button { padding: 6px 12px; font-size: 13px; }
+#preview.editing { width: min(1500px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 16px); }
+#preview.editing .preview-content { max-height: 76vh; }
+.q-editor-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.q-editor-pair > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.q-editor-pair .english, .q-editor-pair textarea { font-size: 15px; line-height: 1.55; }
+.q-editor .q-editor-pair textarea { min-height: 120px; overflow-y: hidden; resize: none; }
+@media (max-width: 900px) { .q-editor-pair { grid-template-columns: 1fr; } }
