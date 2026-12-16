@@ -136,3 +136,18 @@ dialog a { color: var(--accent); }
 .files { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; margin-top: 6px; }
 .files button { font-size: 13px; text-align: left; overflow-wrap: anywhere; }
 .warning { color: var(--warn); font-size: 13px; }
+.oneclick { display: flex; flex-direction: column; gap: 12px; align-items: stretch; margin-top: 12px; }
+.oneclick input[type=text] { padding: 9px 11px; }
+.oneclick .drop {
+  border: 1px dashed var(--line); border-radius: 8px; padding: 14px; text-align: center; color: var(--muted); font-size: 13px;
+}
+.oneclick .drop button { margin-top: 8px; font-size: 13px; }
+.thumbs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.thumbs:not(:empty) { margin-top: 10px; }
+.thumbs figure { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.thumbs img { width: 150px; height: 90px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+.thumbs button { margin: 0 !important; padding: 2px 6px; }
+.oneclick .primary { padding: 11px; }
+.done-box { border: 1px solid var(--ok); border-radius: 8px; padding: 14px; margin-top: 12px; }
+dialog details { margin-top: 16px; }
+dialog summary { cursor: pointer; color: var(--muted); font-size: 13px; }

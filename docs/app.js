@@ -6,6 +6,8 @@
   const REPO = 'Kashello/Aion2PL-teksty';
   const BRANCH = 'main';
   const PER_PAGE = 50;
+  // Pośrednik, który otwiera pull request za tłumacza. Gdy nie odpowiada, zostaje wysyłka ręczna.
+  const SENDER = 'https://aion2pl.bieda.it';
   const CATEGORIES = {
     'questy': 'Questy', 'dialogi-cutscenki': 'Dialogi', 'interfejs': 'Interfejs', 'skille': 'Skille',
     'przedmioty': 'Przedmioty', 'komunikaty': 'Komunikaty', 'pozostale': 'Pozostałe',
@@ -432,6 +434,91 @@
     return card;
   }
 
+  async function senderReady() {
+    try {
+      const response = await fetch(SENDER + '/status', { signal: AbortSignal.timeout(5000), cache: 'no-store' });
+      return response.ok && (await response.json()).ok === true;
+    } catch { return false; }
+  }
+
+  async function toJpeg(file) {
+    const image = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+    const canvas = el('canvas', { width: Math.round(image.width * scale), height: Math.round(image.height * scale) });
+    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', 0.82);
+  }
+
+  let addScreens = null;  // ustawiane, gdy widać formularz wysyłki; obsługuje Ctrl+V
+  document.addEventListener('paste', (event) => {
+    if (!addScreens || !$('#dialog').open) return;
+    const images = [...(event.clipboardData?.files || [])].filter((file) => file.type.startsWith('image/'));
+    if (!images.length) return;
+    event.preventDefault();
+    addScreens(images);
+  });
+
+  function oneClickForm(changes) {
+    const screens = [];
+    let nickValue = '';
+    try { nickValue = localStorage.getItem('aion2pl.nick') || ''; } catch { /* bez zapamiętanego nicku */ }
+    const nick = el('input', { type: 'text', placeholder: 'Twój nick', maxLength: 40, value: nickValue });
+    const trap = el('input', { type: 'text', name: 'strona', tabIndex: -1, autocomplete: 'off', hidden: true });
+    const thumbs = el('div', { className: 'thumbs' });
+    const picker = el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true });
+    const pick = el('button', { type: 'button', textContent: 'Wybierz plik' });
+    const status = el('div', { className: 'warning', role: 'status' });
+    const submit = el('button', { type: 'button', className: 'primary', textContent: 'Wyślij do Kashello (' + changes.length + ')' });
+    function draw() {
+      thumbs.replaceChildren(...screens.map((data, index) => {
+        const remove = el('button', { type: 'button', textContent: 'Usuń' });
+        remove.onclick = () => { screens.splice(index, 1); draw(); };
+        return el('figure', {}, [el('img', { src: data, alt: 'Screen ' + (index + 1) }), remove]);
+      }));
+    }
+    addScreens = async (files) => {
+      status.textContent = '';
+      for (const file of files) {
+        if (screens.length >= 3) { status.textContent = 'Można dołączyć najwyżej 3 screeny.'; break; }
+        try { screens.push(await toJpeg(file)); } catch { status.textContent = 'Tego pliku nie da się wczytać jako obrazka.'; }
+      }
+      draw();
+    };
+    pick.onclick = () => picker.click();
+    picker.onchange = () => { addScreens([...picker.files]); picker.value = ''; };
+    const form = el('div', { className: 'oneclick' }, [
+      nick, trap,
+      el('div', { className: 'drop' }, [
+        '📸 Masz screena z gry? Wklej go tutaj: Ctrl+V (nieobowiązkowe, najwyżej 3).', el('br'), pick, picker, thumbs,
+      ]),
+      submit, status,
+    ]);
+    submit.onclick = async () => {
+      if (nick.value.trim().length < 2) { status.textContent = 'Wpisz nick.'; nick.focus(); return; }
+      try { localStorage.setItem('aion2pl.nick', nick.value.trim()); } catch { /* trudno */ }
+      submit.disabled = true;
+      status.textContent = 'Wysyłam…';
+      try {
+        const response = await fetch(SENDER + '/poprawki', {
+          method: 'POST', signal: AbortSignal.timeout(90000), headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nick: nick.value, strona: trap.value, changes, screens: screens.map((data) => data.split(',')[1]) }),
+        });
+        const answer = await response.json();
+        if (!response.ok) throw new Error(answer.error || 'Nie udało się wysłać.');
+        addScreens = null;
+        form.replaceWith(el('div', { className: 'done-box' }, [
+          el('p', { textContent: '✅ Wysłane, dzięki! Poprawki czekają, aż Kashello je przejrzy.' }),
+          el('a', { href: answer.url, target: '_blank', rel: 'noopener', textContent: 'Zobacz swoją wysyłkę' }),
+        ]));
+      } catch (error) {
+        submit.disabled = false;
+        status.textContent = error instanceof TypeError || error.name === 'TimeoutError'
+          ? 'Brak odpowiedzi serwera. Spróbuj za chwilę albo użyj wysyłki ręcznej niżej.' : error.message;
+      }
+    };
+    return form;
+  }
+
   function download(name, text) {
     const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
     el('a', { href: url, download: name }).click();
@@ -440,6 +527,7 @@
 
   async function openSendDialog() {
     const body = $('#dialog-body');
+    addScreens = null;
     body.replaceChildren(el('p', { textContent: 'Sprawdzam najnowszą wersję tekstów na GitHubie…' }));
     $('#dialog').showModal();
     try {
@@ -485,7 +573,7 @@
         parts.push(el('p', { textContent: 'Potrzebujesz darmowego konta GitHub. Każda kategoria to osobna wysyłka.' }));
         if ([...folders.values()].some((files) => [...files.values()].some((changes) => [...changes]
             .some(([key, change]) => readNotes(change.uw).who !== readNotes(where.get(key).row.uw).who))))
-          parts.push(el('p', { className: 'warning', textContent: '📸 Oznaczasz płeć postaci: przy tworzeniu pull requesta wklej w opisie screena z gry (Ctrl+V), na którym widać tę postać.' }));
+          parts.push(el('p', { className: 'warning', textContent: '📸 Oznaczasz płeć postaci: dołącz screena z gry, na którym widać tę postać.' }));
       }
       for (const [slug, files] of folders) {
         const list = el('div', { className: 'files' });
@@ -515,6 +603,17 @@
         ]));
       }
       if (folders.size) parts.push(el('p', { className: 'hint', textContent: 'Poprawki zostaną w „Moje zmiany”, dopóki nie zostaną przyjęte. Potem znikną stąd same.' }));
+      if (folders.size && await senderReady()) {
+        const changes = [];
+        for (const files of folders.values()) for (const keys of files.values()) for (const [key, change] of keys) {
+          const { row, slug } = where.get(key);
+          changes.push({ key, kat: slug, en: row.en, base: { pl: row.pl, uw: row.uw }, pl: change.pl, uw: change.uw });
+        }
+        const manual = parts.filter((node) => node.classList?.contains('folder'));
+        const rest = parts.filter((node) => !manual.includes(node) && !node.textContent.startsWith('Potrzebujesz darmowego konta'));
+        parts.splice(0, parts.length, ...rest, oneClickForm(changes),
+          el('details', {}, [el('summary', { textContent: 'Wolisz wysłać ręcznie, z własnego konta GitHub?' }), ...manual]));
+      }
       body.replaceChildren(...parts);
       if (current && snapshot.files[current]) { await loadCategory(current); applyFilters(); }
     } catch (error) {
