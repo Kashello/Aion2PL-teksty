@@ -261,3 +261,7 @@ input#search { flex: 0 0 min(680px, 100%); min-width: 0; margin-inline: max(0px,
   padding: 3px 9px; font: 400 11px system-ui, sans-serif; border-radius: 99px; color: var(--text);
 }
 .q-text.q-line button { top: 6px; transform: none; }
+.q-line { display: flex; flex-direction: column; gap: 4px; margin-top: 0; padding: 10px 92px 10px 12px; background: var(--panel-2); border-radius: 8px; }
+.q-line small { font: 400 11px system-ui, sans-serif; color: var(--accent); }
+.q-line.q-objective { margin-left: 22px; }
+.q-line button { top: 6px; transform: none; }
