@@ -323,28 +323,57 @@
     complete_desc: [3, 'Oddanie questa'], quest_summary_journal_progress: [4, 'Dziennik: w trakcie'],
     quest_summary_popup_complete: [5, 'Okienko po ukończeniu'], quest_summary_journal_complete: [6, 'Dziennik: po ukończeniu'],
   };
-  const places = new Map(); // klucz -> {id, order, label} albo null
+  const CLASSES = {
+    GLADIATOR: 'Gladiator', TEMPLAR: 'Templar', ASSASSIN: 'Assassin', RANGER: 'Ranger', SORCERER: 'Sorcerer',
+    ELEMENTALIST: 'Elementalist', CLERIC: 'Cleric', CHANTER: 'Chanter', FIGHTER: 'Fighter', COMMON: 'wspólne',
+  };
+  const SKILL_PARTS = { skill_desc_effect: [0, 'Opis'], skill_spec_effect: [1, 'Cecha'], specialized_skill_desc: [2, 'Specjalizacja'] };
+  const SKILL_KINDS = { NPC: 'Skille potworów i NPC', ETC: 'Skille techniczne i inne', ITEM: 'Skille z przedmiotów' };
+  const ITEM_KINDS = {
+    TITLE: 'Tytuły', MATERIAL: 'Materiały', HOUSINGCATALOG: 'Katalog posiadłości', EVENT: 'Przedmioty z eventów',
+    AGITDECO: 'Dekoracje', TEST: 'Przedmioty testowe', BOX: 'Skrzynie', VEHICLE: 'Wierzchowce', VEHICLESOUL: 'Dusze wierzchowców',
+    WING: 'Skrzydła', GODSTONE: 'Kamienie bogów', QUESTSCROLL: 'Zwoje z questami', CARD: 'Karty', FOOD: 'Jedzenie',
+    BATTLEPASS: 'Battle pass', CANDY: 'Cukierki', DRINK: 'Napoje', ENCHANT: 'Ulepszanie', SCROLL: 'Zwoje',
+    POTION: 'Mikstury', EQUIP: 'Wyposażenie', MISC: 'Różne', KEY: 'Klucze', JELLY: 'Galaretki',
+  };
+  const places = new Map(); // klucz -> {id, order, label, ...} albo null
   function placeOf(key) {
     if (places.has(key)) return places.get(key);
     let place = null, match;
     if ((match = /^QuestString_(?:STR_([A-Z]+\d+)|(TestQuest_.+?_\d+))_(.+)$/.exec(key))) {
       const part = match[3], step = /^step(\d+)(?:_obj_(\d+))?$/.exec(part);
-      place = { id: match[1] || match[2], quest: true, test: !match[1] };
+      place = { id: match[1] || match[2], icon: '📜', quest: true, test: !match[1], search: '_' + (match[1] || match[2]) + '_' };
       if (step) Object.assign(place, { order: [2, +step[1], +(step[2] || 0)], label: 'Krok ' + step[1] + (step[2] ? ' · cel ' + step[2] : '') });
       else if (QUEST_PARTS[part]) Object.assign(place, { order: [QUEST_PARTS[part][0]], label: QUEST_PARTS[part][1] });
       else Object.assign(place, { order: [9], label: part });
     } else if ((match = /^CutsceneSubtitle_([A-Z]+\d+)_(.+?)_(\d+)_cv_text$/.exec(key))) {
-      place = { id: match[1], order: [+match[3]], label: match[3] + ' · ' + match[2].replace(/_\d+$/, '') };
+      place = { id: match[1], icon: '🎬', name: 'Cutscenka', search: '_' + match[1] + '_', order: [+match[3]], label: match[3] + ' · ' + match[2].replace(/_\d+$/, '') };
+    } else if ((match = /^SkillString_STR_SKILL_PC_([A-Z]+)_(\d{4})(\d{4})_(.+)$/.exec(key))) {
+      const part = SKILL_PARTS[match[4]] || [9, match[4]];
+      place = { id: match[1] + ' ' + match[2], icon: '⚔', name: (CLASSES[match[1]] || match[1]) + ' · skill ' + match[2],
+                search: 'SKILL_PC_' + match[1] + '_' + match[2], order: [+match[3], part[0]], label: part[1] + ' · ' + match[3] };
+    } else if ((match = /^SkillAbnormalString_SkillAbnormalString_(?:.*_)?(\d+)_desc_(summary|effect)$/.exec(key))) {
+      const summary = match[2] === 'summary';
+      place = { id: 'ZZZ1 efekty', icon: '✨', name: 'Efekty: buffy i debuffy', big: true,
+                order: [+match[1], summary ? 0 : 1], label: (summary ? 'Opis efektu' : 'Wartości efektu') + ' · ' + match[1] };
+    } else if ((match = /^SkillString_(?:SkillString|STR_SKILL)_(.+?)_(\d+)_(skill_desc_effect|skill_spec_effect|specialized_skill_desc)$/.exec(key))) {
+      const part = SKILL_PARTS[match[3]], kind = match[1];
+      place = { id: 'ZZZ2 ' + kind, icon: '⚔', name: SKILL_KINDS[kind] || 'Skille: ' + kind.replace(/_/g, ' '), big: true,
+                order: [+match[2], part[0]], label: part[1] + ' · ' + match[2] };
+    } else if ((match = /^String_STR_ITEM_([A-Za-z]+)_/.exec(key))) {
+      const kind = match[1].toUpperCase();
+      place = { id: kind, icon: '🎒', name: ITEM_KINDS[kind] || 'Przedmioty: ' + kind, big: true, order: [], label: 'Opis' };
     }
     places.set(key, place);
     return place;
   }
+  const collator = new Intl.Collator('en', { numeric: true });
   function byPlace(a, b) {
     const x = placeOf(a.key), y = placeOf(b.key);
     if (!x || !y) return x ? -1 : y ? 1 : 0;
-    if (x.id !== y.id) return (!!x.test - !!y.test) || x.id.localeCompare(y.id, 'en', { numeric: true });
+    if (x.id !== y.id) return (!!x.test - !!y.test) || collator.compare(x.id, y.id);
     for (let i = 0; i < 3; i++) if ((x.order[i] || 0) !== (y.order[i] || 0)) return (x.order[i] || 0) - (y.order[i] || 0);
-    return 0;
+    return x.big ? collator.compare(a.key, b.key) : 0;
   }
   let pageList = [[]]; // strony listy; quest ani cutscenka nie są dzielone między strony
   function paginate(rows) {
@@ -352,7 +381,9 @@
     let previous;
     for (const row of rows) {
       const id = placeOf(row.key)?.id, last = pages[pages.length - 1];
-      if (last.length >= PER_PAGE && (!id || id !== previous)) pages.push([row]); else last.push(row);
+      // Duże grupy (np. wszystkie tytuły) wolno dzielić, questa ani skilla nie.
+      const split = !id || id !== previous || placeOf(row.key).big;
+      if (last.length >= PER_PAGE && split) pages.push([row]); else last.push(row);
       previous = id;
     }
     return pages;
@@ -360,17 +391,17 @@
   function groupHeader(place) {
     const rows = loaded.get(current).rows.filter((row) => placeOf(row.key)?.id === place.id);
     const title = rows.find((row) => placeOf(row.key).label === 'Tytuł');
-    const name = title ? valueOf(title).pl || title.en : place.quest ? 'Quest bez tytułu' : 'Cutscenka';
+    const name = title ? valueOf(title).pl || title.en : place.name || 'Quest bez tytułu';
     const shown = matches.filter((row) => placeOf(row.key)?.id === place.id).length;
     const head = el('div', { className: 'group' }, [
-      el('span', { className: 'group-name', textContent: (place.quest ? '📜 ' : '🎬 ') + name }),
+      el('span', { className: 'group-name', textContent: place.icon + ' ' + name }),
       ...(title ? [el('span', { className: 'group-en', textContent: title.en })] : []),
-      el('span', { className: 'group-id', textContent: place.id + ' · tekstów: ' + rows.length }),
+      el('span', { className: 'group-id', textContent: (place.big ? '' : place.id + ' · ') + 'tekstów: ' + rows.length.toLocaleString('pl') }),
     ]);
-    if (shown < rows.length) {
-      const all = el('button', { textContent: place.quest ? 'Pokaż całego questa' : 'Pokaż całą cutscenkę' });
+    if (place.search && shown < rows.length) {
+      const all = el('button', { textContent: place.quest ? 'Pokaż całego questa' : place.icon === '🎬' ? 'Pokaż całą cutscenkę' : 'Pokaż całego skilla' });
       all.onclick = () => {
-        filter = 'all'; season = ''; gender = ''; page = 0; query = '_' + place.id + '_';
+        filter = 'all'; season = ''; gender = ''; page = 0; query = place.search;
         $('#search').value = query;
         $('#gender').value = ''; $('#gender').classList.remove('on');
         for (const other of $('#filters').children) other.classList.toggle('on', other.dataset.filter === 'all');
