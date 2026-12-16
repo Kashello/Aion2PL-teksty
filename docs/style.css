@@ -50,11 +50,33 @@ select#season.on, select#gender.on { border-color: var(--accent); color: var(--a
 #filters button { font-size: 13px; padding: 5px 9px; }
 main { max-width: 1500px; margin: 0 auto; padding: 14px 16px 60px; }
 .intro {
-  margin: 0 0 14px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line);
-  border-left: 3px solid var(--accent); border-radius: 8px;
+  display: flex; gap: 14px 24px; align-items: center; margin: 0 0 14px; padding: 14px 16px;
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px;
 }
-.intro a { color: var(--accent); white-space: nowrap; }
-.intro .links { display: flex; gap: 6px 18px; flex-wrap: wrap; margin-top: 6px; }
+.intro-main { flex: 1; min-width: 0; }
+.intro p { margin: 0; }
+.intro .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
+.intro .links a {
+  padding: 6px 13px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel-2);
+  color: var(--text); font-size: 13px; text-decoration: none; white-space: nowrap; transition: border-color .15s, color .15s;
+}
+.intro .links a:hover { border-color: var(--accent); color: var(--accent); }
+.intro .links a.main { color: var(--accent); border-color: var(--accent); }
+.coffee {
+  display: flex; align-items: center; gap: 12px; flex: 0 1 340px; padding: 12px 16px; border-radius: 12px;
+  color: var(--accent-text); text-decoration: none; background: linear-gradient(135deg, #f5d98f, var(--accent) 55%, #d9a843);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .18) inset, 0 4px 18px rgb(232 194 106 / .28);
+  transition: transform .15s, box-shadow .15s;
+}
+.coffee:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgb(255 255 255 / .25) inset, 0 7px 26px rgb(232 194 106 / .5); }
+.coffee .cup { font-size: 32px; line-height: 1; }
+.coffee:hover .cup { animation: cup .6s ease-in-out; }
+@keyframes cup { 30% { transform: rotate(-14deg); } 65% { transform: rotate(11deg); } }
+.coffee-text { display: flex; flex-direction: column; gap: 2px; }
+.coffee-text b { font-size: 16px; }
+.coffee-text small { font-size: 12px; line-height: 1.35; opacity: .85; }
+@media (max-width: 760px) { .intro { flex-direction: column; align-items: stretch; } .coffee { flex-basis: auto; } }
+@media (prefers-reduced-motion: reduce) { .coffee, .coffee:hover { transition: none; transform: none; } .coffee:hover .cup { animation: none; } }
 #message { color: var(--muted); margin: 0 0 12px; }
 #message:empty { display: none; }
 #message.error { color: var(--bad); }
