@@ -5,7 +5,7 @@ dziękujemy za każdą linijkę!
 
 ## Jak trafić na listę
 
-Robiąc pull request z tłumaczeniem, **dopisz się** na końcu tej listy (w tym samym PR):
+Po wysłaniu poprawek **dopisz się** na końcu tej listy albo napisz swój nick w pull requeście:
 
 ```
 - TwójNick — co tłumaczyłeś/aś (np. questy, interfejs)

@@ -1,12 +1,12 @@
 ---
 name: Biorę kawałek do tłumaczenia
 about: Daj znać, co tłumaczysz, żeby uniknąć dublowania pracy
-title: "[BIORĘ] kategoria / plik"
+title: "[BIORĘ] kategoria"
 labels: tłumaczenie
 ---
 
-**Co biorę** (kategoria lub nazwa pliku):
-<!-- np. questy/AION2PL-questy-20261206-03-z-12.csv -->
+**Co biorę** (kategoria albo jej część):
+<!-- np. questy Elyosów albo dialogi z cutscenek -->
 
 **Nick do listy tłumaczy:**
 
