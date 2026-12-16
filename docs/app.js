@@ -268,7 +268,7 @@
     updateCounters();
     if (!merged && !closed && !other) return;
     if (merged || other) { snapshot = null; loaded.clear(); try { await takeSnapshot(); } catch { return; } }
-    if (current) await openCategory(current);
+    if (current && !atHome()) await openCategory(current);
     const parts = [];
     if (merged) parts.push('przyjęte: ' + merged);
     if (closed) parts.push('nieprzyjęte: ' + closed);
@@ -303,21 +303,58 @@
     box.classList.toggle('error', isError);
   }
 
+  const atHome = () => document.body.classList.contains('home');
   function renderCategories() {
-    $('#categories').replaceChildren(...Object.entries(CATEGORIES)
+    const home = el('button', { textContent: '🏠 Start', className: atHome() ? 'on' : '' });
+    home.onclick = () => go('');
+    $('#categories').replaceChildren(home, ...Object.entries(CATEGORIES)
       .filter(([slug]) => snapshot.files[slug])
       .map(([slug, name]) => {
-        const button = el('button', { textContent: name, className: slug === current ? 'on' : '' });
-        button.onclick = () => openCategory(slug);
+        const button = el('button', { textContent: name, className: slug === current && !atHome() ? 'on' : '' });
+        button.onclick = () => go(slug);
         return button;
       }));
   }
+
+  // Strona startowa to adres bez „#kategoria”. Przejścia trafiają do historii, więc działa „wstecz”.
+  const TILES = {
+    'questy': ['📜', 'Tytuły, kroki, cele i dziennik'], 'dialogi-cutscenki': ['💬', 'Cutscenki i rozmowy postaci'],
+    'interfejs': ['🖥️', 'Menu, okna i przyciski'], 'skille': ['⚔️', 'Opisy umiejętności, według klas'],
+    'przedmioty': ['🎒', 'Opisy przedmiotów'], 'komunikaty': ['📢', 'Powiadomienia i komunikaty w grze'],
+    'pozostale': ['🧩', 'Wszystko, co nie pasuje gdzie indziej'],
+  };
+  function go(slug) {
+    history.pushState(null, '', slug ? '#' + slug : location.pathname + location.search);
+    if (slug) openCategory(slug); else showHome();
+    scrollTo(0, 0);
+  }
+  function showHome() {
+    opening++;
+    document.body.classList.add('home');
+    renderCategories();
+    jumpBar.hidden = true;
+    say('');
+    $('#tiles').replaceChildren(...Object.entries(CATEGORIES).filter(([slug]) => snapshot.files[slug]).map(([slug, name]) => {
+      const tile = el('button', { type: 'button', className: 'tile' }, [
+        el('span', { className: 'tile-icon', textContent: TILES[slug][0] }), el('b', { textContent: name }), el('small', { textContent: TILES[slug][1] }),
+      ]);
+      tile.onclick = () => go(slug);
+      return tile;
+    }));
+  }
+  addEventListener('popstate', () => {
+    if (!snapshot || $('#preview[open]')) return;
+    const slug = location.hash.slice(1);
+    if (snapshot.files[slug]) openCategory(slug); else showHome();
+  });
+  $('.brand').onclick = () => { if (snapshot) go(''); };
 
   let opening = 0;
   async function openCategory(slug) {
     const ticket = ++opening;
     if (slug !== current) klass = '';
     current = slug;
+    document.body.classList.remove('home');
     page = 0;
     history.replaceState(null, '', '#' + slug);
     renderCategories();
@@ -1227,7 +1264,7 @@
       return;
     }
     const wanted = location.hash.slice(1);
-    await openCategory(snapshot.files[wanted] ? wanted : 'questy');
+    if (snapshot.files[wanted]) await openCategory(wanted); else showHome();
     checkSent();
     loadTaken();
     document.addEventListener('visibilitychange', () => {

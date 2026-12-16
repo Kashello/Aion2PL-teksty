@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aion2PL by Kashello — edytor spolszczenia AION 2</title>
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=20261216o">
+  <link rel="stylesheet" href="style.css?v=20261216p">
 </head>
-<body>
+<body class="home">
+  <script>if (location.hash.length > 1) document.body.classList.remove('home');</script>
   <header>
     <div class="bar">
       <strong class="brand"><img src="logo.png" alt="Logo spolszczenia Aion2PL" width="44" height="44">
         <span><b>Aion2PL</b><small>edytor spolszczenia</small></span></strong>
       <nav id="categories"></nav>
+      <a class="coffee-small" href="https://buycoffee.to/kashello" target="_blank" rel="noopener">☕ Postaw kawę</a>
       <button id="help">📖 Instrukcja</button>
       <button id="send" class="primary" disabled>Wyślij poprawki</button>
     </div>
@@ -55,6 +57,15 @@
           <small>Podoba Ci się spolszczenie? Ja tłumaczę, Ty stawiasz kawę 😛</small></span>
       </a>
     </div>
+    <section id="home-box">
+      <h2>Od czego chcesz zacząć?</h2>
+      <div id="tiles"></div>
+      <ol class="steps">
+        <li><b>Przeczytaj</b><span>Otwórz quest albo rozmowę i przeczytaj w całości.</span></li>
+        <li><b>Popraw</b><span>Coś zgrzyta? Kliknij Edytuj i napisz to lepiej.</span></li>
+        <li><b>Wyślij</b><span>Wpisz nick i kliknij Wyślij poprawki. Konta nie trzeba.</span></li>
+      </ol>
+    </section>
     <details id="share" class="share" open>
       <summary>🤝 Baza tekstów jest publiczna <span class="toggle"></span></summary>
       <div class="share-body">
@@ -189,7 +200,7 @@
     <form method="dialog"><button>Zamknij</button></form>
   </dialog>
 
-  <script src="csv-core.js?v=20261216o"></script>
-  <script src="app.js?v=20261216o"></script>
+  <script src="csv-core.js?v=20261216p"></script>
+  <script src="app.js?v=20261216p"></script>
 </body>
 </html>

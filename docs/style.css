@@ -302,3 +302,36 @@ input#search { flex: 0 0 min(680px, 100%); min-width: 0; margin-inline: max(0px,
 .q-editor-pair .english, .q-editor-pair textarea { font-size: 15px; line-height: 1.55; }
 .q-editor .q-editor-pair textarea { min-height: 120px; overflow-y: hidden; resize: none; }
 @media (max-width: 900px) { .q-editor-pair { grid-template-columns: 1fr; } }
+
+.brand { cursor: pointer; }
+body:not(.home) .intro, body:not(.home) #share, body:not(.home) #home-box { display: none; }
+body.home .tools, body.home #rows, body.home #pager, body.home #classes, body.home #jump, body.home .hint, body.home #version, body.home .coffee-small { display: none !important; }
+.coffee-small {
+  padding: 8px 13px; border-radius: 8px; color: var(--accent-text); background: var(--accent);
+  font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+#home-box { margin: 22px 0; }
+#home-box h2 { margin: 0 0 14px; text-align: center; font: 600 22px Georgia, "Times New Roman", serif; color: var(--accent); }
+#tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.tile {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 14px; text-align: center;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; transition: transform .15s, border-color .15s;
+}
+.tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tile-icon { font-size: 34px; line-height: 1; }
+.tile b { font-size: 16px; }
+.tile small { font-size: 12px; color: var(--muted); }
+.steps {
+  list-style: none; counter-reset: step; margin: 18px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;
+}
+.steps li {
+  counter-increment: step; position: relative; padding: 12px 14px 12px 56px; display: flex; flex-direction: column; gap: 3px;
+  background: var(--panel-2); border-radius: 12px;
+}
+.steps li::before {
+  content: counter(step); position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--accent); color: var(--accent-text); font-weight: 700;
+}
+.steps span { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .tile, .tile:hover { transition: none; transform: none; } }
