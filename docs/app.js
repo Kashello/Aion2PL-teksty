@@ -197,6 +197,46 @@
     return !!edit && (edit.en !== row.en || edit.base.pl !== row.pl || edit.base.uw !== row.uw);
   }
   const valueOf = (row) => edits[row.key] || row;
+  // Poprawka wysłana i od tamtej pory nieruszana: czeka na decyzję, nie wysyłamy jej drugi raz.
+  const isWaiting = (edit) => !!edit && !!edit.sent && edit.sent.pl === edit.pl && edit.sent.uw === edit.uw;
+
+  let checking = false;
+  async function checkSent() {
+    const numbers = [...new Set(Object.values(edits).filter((edit) => edit.sent).map((edit) => String(edit.sent.pr)))];
+    if (!numbers.length || checking) return;
+    checking = true;
+    const states = {};
+    try {
+      for (let at = 0; at < numbers.length; at += 30) {
+        const response = await fetch(SENDER + '/stan?pr=' + numbers.slice(at, at + 30).join(','),
+                                     { signal: AbortSignal.timeout(15000), cache: 'no-store' });
+        if (!response.ok) break;
+        Object.assign(states, await response.json());
+      }
+    } catch { /* bez odpowiedzi nic nie kasujemy, spróbujemy przy następnym wejściu */ }
+    checking = false;
+    let merged = 0, closed = 0;
+    for (const [key, edit] of Object.entries(edits)) {
+      const state = edit.sent && states[edit.sent.pr];
+      if (state !== 'merged' && state !== 'closed') continue;
+      if (isWaiting(edit)) {
+        delete edits[key];
+        if (statuses[key] === 'done' && state === 'closed') delete statuses[key];
+        state === 'merged' ? merged++ : closed++;
+      } else delete edit.sent; // poprawiona jeszcze raz po wysłaniu: zostaje jako zwykła zmiana
+    }
+    persist();
+    updateCounters();
+    if (!merged && !closed) return;
+    if (merged) { snapshot = null; loaded.clear(); try { await takeSnapshot(); } catch { return; } }
+    if (current) await openCategory(current);
+    const parts = [];
+    if (merged) parts.push('przyjęte: ' + merged);
+    if (closed) parts.push('nieprzyjęte: ' + closed);
+    const notice = $('#notice');
+    notice.textContent = 'Kashello przejrzał Twoje poprawki (' + parts.join(', ') + '). Zniknęły z „Moich zmian”.';
+    notice.hidden = false;
+  }
   // Błędy pokazujemy tylko przy własnych poprawkach oraz pod filtrem „Z błędem”.
   const errorsOf = (row) => Core.validate(row.key, row.en, valueOf(row).pl);
 
@@ -211,7 +251,7 @@
   const isConflictEdit = (edit, row) => edit.en !== row.en || edit.base.pl !== row.pl || edit.base.uw !== row.uw;
 
   function updateCounters() {
-    const count = Object.keys(edits).length;
+    const count = Object.values(edits).filter((edit) => !isWaiting(edit)).length;
     const button = $('#send');
     button.disabled = !count || !snapshot;
     button.textContent = count ? 'Wyślij poprawki (' + count + ')' : 'Wyślij poprawki';
@@ -306,6 +346,7 @@
     const review = el('button', { textContent: 'Do korekty', className: 'status-review' });
     const done = el('button', { textContent: 'Gotowe', className: 'status-done' });
     const revert = el('button', { textContent: 'Cofnij moją zmianę' });
+    const waiting = el('span', { className: 'tag comment', textContent: '⏳ Wysłane, czeka na Kashello' });
     const metaButton = el('button', { textContent: 'Płeć i forma' });
     const choice = (options) => el('select', {}, options.map(([value, label]) => el('option', { value, textContent: label })));
     const who = choice([['', '—'], ['kobieta', '♀ kobieta'], ['mężczyzna', '♂ mężczyzna'], ['nie wiadomo', '? nie wiadomo']]);
@@ -353,6 +394,7 @@
       review.classList.toggle('on', status === 'review');
       done.classList.toggle('on', status === 'done');
       revert.hidden = !changed;
+      waiting.hidden = !isWaiting(edits[row.key]);
       showTags();
       conflict.replaceChildren();
       if (isConflict(row)) {
@@ -428,7 +470,7 @@
         el('div', {}, [el('div', { className: 'label', textContent: 'Polski' }), area]),
       ]),
       tags, meta, errors, conflict,
-      el('div', { className: 'foot' }, [done, review, metaButton, revert, length]),
+      el('div', { className: 'foot' }, [done, review, metaButton, revert, waiting, length]),
     );
     refresh();
     return card;
@@ -506,6 +548,15 @@
         const answer = await response.json();
         if (!response.ok) throw new Error(answer.error || 'Nie udało się wysłać.');
         addScreens = null;
+        if (answer.number) {
+          for (const change of changes) {
+            const edit = edits[change.key];
+            if (edit) edit.sent = { pr: answer.number, pl: change.pl, uw: change.uw };
+          }
+          persist();
+          updateCounters();
+          applyFilters();
+        }
         form.replaceWith(el('div', { className: 'done-box' }, [
           el('p', { textContent: '✅ Wysłane, dzięki! Poprawki czekają, aż Kashello je przejrzy.' }),
           el('a', { href: answer.url, target: '_blank', rel: 'noopener', textContent: 'Zobacz swoją wysyłkę' }),
@@ -542,6 +593,7 @@
       for (const [key, edit] of Object.entries(edits)) {
         const hit = where.get(key);
         if (!hit) { orphans.push(key); continue; }
+        if (isWaiting(edit)) continue;
         const found = isConflict(hit.row)
           ? ['tekst zmienił się na GitHubie — wybierz „Zostaw moje” albo „Weź z GitHuba”']
           : Core.validate(key, hit.row.en, edit.pl);
@@ -656,6 +708,8 @@
       return;
     }
     const wanted = location.hash.slice(1);
-    openCategory(snapshot.files[wanted] ? wanted : 'questy');
+    await openCategory(snapshot.files[wanted] ? wanted : 'questy');
+    checkSent();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#dialog').open) checkSent(); });
   })();
 })();
