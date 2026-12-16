@@ -8,7 +8,7 @@ Tutaj każdy może pomóc w tłumaczeniu, w wygodnym edytorze w przeglądarce.
 
 1. Wybierz kategorię (questy, dialogi, interfejs…) albo wyszukaj tekst.
 2. Popraw polski tekst. Angielski oryginał masz obok, a poprawki zapisują się same.
-3. Kliknij **Wyślij poprawki** i zrób to, co pokaże edytor. Potrzebne jest darmowe konto GitHub.
+3. Kliknij **Wyślij poprawki** i wpisz nick. Konta nie trzeba.
 
 Niczego się nie instaluje. Nawet kilka poprawionych tekstów się liczy.
 
