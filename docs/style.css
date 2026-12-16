@@ -136,6 +136,9 @@ dialog a { color: var(--accent); }
 .files { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; margin-top: 6px; }
 .files button { font-size: 13px; text-align: left; overflow-wrap: anywhere; }
 .warning { color: var(--warn); font-size: 13px; }
+.taken { margin-top: 8px; padding: 8px 10px; border: 1px solid var(--warn); border-radius: 8px; color: var(--warn); font-size: 13px; }
+.taken .theirs { color: var(--text); margin: 4px 0; white-space: pre-wrap; }
+.taken a { color: inherit; }
 .oneclick { display: flex; flex-direction: column; gap: 12px; align-items: stretch; margin-top: 12px; }
 .oneclick input[type=text] { padding: 9px 11px; }
 .oneclick .drop {
