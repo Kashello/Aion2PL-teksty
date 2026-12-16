@@ -136,6 +136,19 @@ dialog a { color: var(--accent); }
 .files { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; margin-top: 6px; }
 .files button { font-size: 13px; text-align: left; overflow-wrap: anywhere; }
 .warning { color: var(--warn); font-size: 13px; }
+.group {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  margin: 26px 0 2px; padding: 10px 14px; border-left: 3px solid var(--accent); border-radius: 8px; background: var(--panel-2);
+}
+#rows > .group:first-child { margin-top: 0; }
+.group-name { font-weight: 600; font-size: 16px; color: var(--accent); }
+.group-en { color: var(--muted); font-size: 13px; }
+.group-id { color: var(--muted); font-size: 12px; margin-left: auto; }
+.group button { font-size: 12px; padding: 4px 10px; }
+.part {
+  display: inline-block; margin-right: 8px; padding: 2px 9px; border-radius: 99px;
+  font-size: 12px; font-weight: 600; color: var(--bg); background: var(--accent);
+}
 .taken { margin-top: 8px; padding: 8px 10px; border: 1px solid var(--warn); border-radius: 8px; color: var(--warn); font-size: 13px; }
 .taken .theirs { color: var(--text); margin: 4px 0; white-space: pre-wrap; }
 .taken a { color: inherit; }

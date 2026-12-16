@@ -317,6 +317,71 @@
     applyFilters();
   }
 
+  // Grupowanie po kluczu: teksty jednego questa albo jednej cutscenki stoją razem, w kolejności z gry.
+  const QUEST_PARTS = {
+    quest_title: [0, 'Tytuł'], quest_short_summary: [1, 'Krótki opis'],
+    complete_desc: [3, 'Oddanie questa'], quest_summary_journal_progress: [4, 'Dziennik: w trakcie'],
+    quest_summary_popup_complete: [5, 'Okienko po ukończeniu'], quest_summary_journal_complete: [6, 'Dziennik: po ukończeniu'],
+  };
+  const places = new Map(); // klucz -> {id, order, label} albo null
+  function placeOf(key) {
+    if (places.has(key)) return places.get(key);
+    let place = null, match;
+    if ((match = /^QuestString_(?:STR_([A-Z]+\d+)|(TestQuest_.+?_\d+))_(.+)$/.exec(key))) {
+      const part = match[3], step = /^step(\d+)(?:_obj_(\d+))?$/.exec(part);
+      place = { id: match[1] || match[2], quest: true, test: !match[1] };
+      if (step) Object.assign(place, { order: [2, +step[1], +(step[2] || 0)], label: 'Krok ' + step[1] + (step[2] ? ' · cel ' + step[2] : '') });
+      else if (QUEST_PARTS[part]) Object.assign(place, { order: [QUEST_PARTS[part][0]], label: QUEST_PARTS[part][1] });
+      else Object.assign(place, { order: [9], label: part });
+    } else if ((match = /^CutsceneSubtitle_([A-Z]+\d+)_(.+?)_(\d+)_cv_text$/.exec(key))) {
+      place = { id: match[1], order: [+match[3]], label: match[3] + ' · ' + match[2].replace(/_\d+$/, '') };
+    }
+    places.set(key, place);
+    return place;
+  }
+  function byPlace(a, b) {
+    const x = placeOf(a.key), y = placeOf(b.key);
+    if (!x || !y) return x ? -1 : y ? 1 : 0;
+    if (x.id !== y.id) return (!!x.test - !!y.test) || x.id.localeCompare(y.id, 'en', { numeric: true });
+    for (let i = 0; i < 3; i++) if ((x.order[i] || 0) !== (y.order[i] || 0)) return (x.order[i] || 0) - (y.order[i] || 0);
+    return 0;
+  }
+  let pageList = [[]]; // strony listy; quest ani cutscenka nie są dzielone między strony
+  function paginate(rows) {
+    const pages = [[]];
+    let previous;
+    for (const row of rows) {
+      const id = placeOf(row.key)?.id, last = pages[pages.length - 1];
+      if (last.length >= PER_PAGE && (!id || id !== previous)) pages.push([row]); else last.push(row);
+      previous = id;
+    }
+    return pages;
+  }
+  function groupHeader(place) {
+    const rows = loaded.get(current).rows.filter((row) => placeOf(row.key)?.id === place.id);
+    const title = rows.find((row) => placeOf(row.key).label === 'Tytuł');
+    const name = title ? valueOf(title).pl || title.en : place.quest ? 'Quest bez tytułu' : 'Cutscenka';
+    const shown = matches.filter((row) => placeOf(row.key)?.id === place.id).length;
+    const head = el('div', { className: 'group' }, [
+      el('span', { className: 'group-name', textContent: (place.quest ? '📜 ' : '🎬 ') + name }),
+      ...(title ? [el('span', { className: 'group-en', textContent: title.en })] : []),
+      el('span', { className: 'group-id', textContent: place.id + ' · tekstów: ' + rows.length }),
+    ]);
+    if (shown < rows.length) {
+      const all = el('button', { textContent: place.quest ? 'Pokaż całego questa' : 'Pokaż całą cutscenkę' });
+      all.onclick = () => {
+        filter = 'all'; season = ''; gender = ''; page = 0; query = '_' + place.id + '_';
+        $('#search').value = query;
+        $('#gender').value = ''; $('#gender').classList.remove('on');
+        for (const other of $('#filters').children) other.classList.toggle('on', other.dataset.filter === 'all');
+        applyFilters();
+        scrollTo(0, 0);
+      };
+      head.append(all);
+    }
+    return head;
+  }
+
   function applyFilters() {
     const data = loaded.get(current);
     if (!data) return;
@@ -333,14 +398,23 @@
     matches = data.rows.filter((row) => tests[filter](row) && inSeason(row, season) && inGender(valueOf(row).uw, gender) && (!needle
       || row.key.toLocaleLowerCase('pl').includes(needle)
       || row.en.toLocaleLowerCase('pl').includes(needle)
-      || valueOf(row).pl.toLocaleLowerCase('pl').includes(needle)));
+      || valueOf(row).pl.toLocaleLowerCase('pl').includes(needle))).sort(byPlace);
+    pageList = paginate(matches);
     renderPage();
   }
 
   function renderPage() {
-    const pages = Math.max(1, Math.ceil(matches.length / PER_PAGE));
+    const pages = pageList.length;
     page = Math.min(page, pages - 1);
-    $('#rows').replaceChildren(...matches.slice(page * PER_PAGE, (page + 1) * PER_PAGE).map(renderRow));
+    const nodes = [];
+    let previous;
+    for (const row of pageList[page]) {
+      const place = placeOf(row.key);
+      if (place && place.id !== previous) nodes.push(groupHeader(place));
+      previous = place?.id;
+      nodes.push(renderRow(row));
+    }
+    $('#rows').replaceChildren(...nodes);
     say(matches.length ? 'Teksty: ' + matches.length.toLocaleString('pl') : 'Nic tu nie ma przy tym filtrze i wyszukiwaniu.');
     $('#pager').hidden = pages < 2;
     $('#page').textContent = (page + 1) + ' z ' + pages;
@@ -471,10 +545,11 @@
       persist();
       refresh();
       let next = card.nextElementSibling;
-      if (!next && (page + 1) * PER_PAGE < matches.length) {
+      while (next && !next.classList.contains('row')) next = next.nextElementSibling;
+      if (!next && page + 1 < pageList.length) {
         page++;
         renderPage();
-        next = $('#rows').firstElementChild;
+        next = $('#rows .row');
       }
       if (!next) { say('To był ostatni tekst na tej liście.'); return; }
       const field = next.querySelector('textarea');
@@ -493,7 +568,9 @@
     revert.onclick = reset;
 
     card.append(
-      el('div', {}, [el('span', { className: 'key', textContent: row.key }),
+      el('div', {}, [
+        ...(placeOf(row.key) ? [el('span', { className: 'part', textContent: placeOf(row.key).label })] : []),
+        el('span', { className: 'key', textContent: row.key }),
         ...(seasonOf.get(row.key) || []).map((tag) => el('span', {
           className: tag.typ === 'nowe' ? 'badge' : 'badge changed-english',
           textContent: tag.nazwa + (tag.typ === 'nowe' ? ' · nowy' : ' · zmieniony angielski'),
