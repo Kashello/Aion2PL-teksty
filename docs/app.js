@@ -54,12 +54,14 @@
   const edits = loadStore('aion2pl.edits');     // klucz -> {kat, en, base: {pl, uw}, pl, uw}
   const statuses = loadStore('aion2pl.status'); // klucz -> 'review' | 'done'
   const notes = loadStore('aion2pl.notes');     // „kategoria|quest” -> prywatna notatka, nigdzie nie wysyłana
+  const seen = loadStore('aion2pl.seen');       // „kategoria|quest” -> podgląd już otwierany
   let storageFailed = false;
   function persist() {
     try {
       localStorage.setItem('aion2pl.edits', JSON.stringify(edits));
       localStorage.setItem('aion2pl.status', JSON.stringify(statuses));
       localStorage.setItem('aion2pl.notes', JSON.stringify(notes));
+      localStorage.setItem('aion2pl.seen', JSON.stringify(seen));
     } catch {
       if (!storageFailed) alert('Przeglądarka nie pozwala zapisać postępu. Wyślij poprawki, zanim zamkniesz tę kartę.');
       storageFailed = true;
@@ -479,8 +481,23 @@
       noteButton.classList.toggle('has-note', !!notes[noteId]);
       head.append(noteButton, mark);
       if (list) {
-        const preview = el('button', { textContent: scene ? '💬 Symulacja rozmowy' : '👁 Podgląd questa' });
-        preview.onclick = () => openPreview(place, ordered);
+        // Najpierw czytanie całości, potem poprawki: dopóki podgląd nie był otwarty, przycisk jest dużym „krokiem 1”.
+        const preview = el('button', { type: 'button', className: 'first-read' });
+        const show = () => {
+          const read = !!seen[noteId], name = scene ? '💬 Symulacja rozmowy' : '👁 Podgląd questa';
+          preview.classList.toggle('read', read);
+          preview.replaceChildren(
+            el('b', { textContent: read ? name : 'Krok 1: ' + (scene ? '💬 Przeczytaj całą rozmowę' : '👁 Przeczytaj cały quest') }),
+            el('span', { textContent: read ? '✓ przeczytane, otwórz ponownie' : 'Dopiero potem poprawiaj. W całości dużo łatwiej wyłapać błędy.' }),
+          );
+        };
+        preview.onclick = () => {
+          seen[noteId] = 1;
+          persist();
+          show();
+          openPreview(place, ordered);
+        };
+        show();
         head.append(preview, list);
       }
       head.append(box);

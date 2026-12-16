@@ -247,3 +247,11 @@ input#search { flex: 0 0 min(680px, 100%); min-width: 0; margin-inline: max(0px,
 .bubble-head { display: flex; align-items: baseline; gap: 8px; }
 .bubble-head small { font-size: 11px; color: var(--muted); }
 .bubble-head button { margin-left: auto; padding: 2px 8px; font-size: 11px; border-radius: 99px; }
+.group button.first-read {
+  flex-basis: 100%; display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; text-align: left;
+  padding: 11px 14px; border-radius: 10px; color: var(--bg); background: var(--accent); border-color: var(--accent);
+}
+.group button.first-read b { font-size: 15px; }
+.group button.first-read span { font-size: 12px; }
+.group button.first-read.read { padding: 6px 12px; color: var(--ok); background: transparent; border-color: var(--line); }
+.group button.first-read.read b { font-size: 13px; font-weight: 500; }
