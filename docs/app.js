@@ -626,7 +626,24 @@
   // Podgląd całości tak, jak czyta to gracz: rozmowa kwestia po kwestii albo okno questa.
   const previewDialog = el('dialog', { id: 'preview' });
   document.body.append(previewDialog);
-  const clean = (text) => text.replace(/<\/?[^<>]*>/g, '');
+  const clean = (text) => text.replace(/<\/?[^<>]*>/g, '')
+    .replace(/\{pcname\}/gi, '⟨imię gracza⟩').replace(/\{[^{}]*\}|%[sd]/g, '⟨…⟩');
+  function editFromPreview(row) {
+    previewDialog.close();
+    const find = () => [...document.querySelectorAll('#rows .row')].find((card) => card.dataset.key === row.key);
+    let card = find();
+    if (!card) {
+      filter = 'all'; season = ''; gender = ''; klass = ''; page = 0; query = row.key;
+      $('#search').value = query;
+      $('#gender').value = ''; $('#gender').classList.remove('on');
+      for (const button of document.querySelectorAll('#filters button')) button.classList.toggle('on', button.dataset.filter === 'all');
+      applyFilters();
+      card = find();
+    }
+    if (!card) return;
+    card.scrollIntoView({ block: 'center' });
+    card.querySelector('textarea.polish').focus({ preventScroll: true });
+  }
   function openPreview(place, rows) {
     const scene = place.icon === '🎬';
     let english = false, visible = scene ? 1 : rows.length;
@@ -647,8 +664,15 @@
         const speakers = [...new Set(rows.map(speakerOf))];
         content.replaceChildren(...rows.slice(0, visible).map((row) => {
           const who = speakerOf(row);
+          const notes = readNotes(valueOf(row).uw), sex = notes.who || notes.known;
+          const sign = { 'kobieta': ' ♀ kobieta', 'mężczyzna': ' ♂ mężczyzna' }[sex] || ' ? płeć nieznana';
           return el('div', { className: 'bubble' + (speakers.indexOf(who) % 2 ? ' right' : '') }, [
-            el('b', { textContent: who === NOBODY ? '???' : who }), el('span', { textContent: textOf(row) }),
+            el('div', { className: 'bubble-head' }, [
+              el('b', { textContent: who === NOBODY ? '???' : who }),
+              el('small', { textContent: sign }),
+              button('✏ Edytuj', () => editFromPreview(row)),
+            ]),
+            el('span', { textContent: textOf(row) }),
           ]);
         }));
         next.disabled = all.disabled = visible >= rows.length;
@@ -735,6 +759,7 @@
 
   function renderRow(row) {
     const card = el('div', { className: 'row' });
+    card.dataset.key = row.key;
     const area = el('textarea', { className: 'polish', value: valueOf(row).pl, lang: 'pl', spellcheck: true });
     const errors = el('div', { className: 'errors' });
     const length = el('span', { className: 'length' });
