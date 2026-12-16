@@ -335,3 +335,16 @@ body.home .tools, body.home #rows, body.home #pager, body.home #classes, body.ho
 }
 .steps span { font-size: 13px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .tile, .tile:hover { transition: none; transform: none; } }
+.guide-first {
+  display: flex; align-items: center; gap: 14px; width: min(680px, 100%); margin: 0 auto 22px; padding: 14px 18px; text-align: left;
+  color: var(--accent-text); background: var(--accent); border-color: var(--accent); border-radius: 14px;
+}
+.guide-icon { font-size: 34px; line-height: 1; }
+.guide-first .unread, .guide-first .read { display: flex; flex-direction: column; gap: 2px; }
+.guide-first b { font-size: 17px; }
+.guide-first small { font-size: 13px; opacity: .85; }
+.guide-first .read, body.guide-read .guide-first .unread { display: none; }
+body.guide-read .guide-first .read { display: flex; }
+body.guide-read .guide-first { color: var(--ok); background: var(--panel); border-color: var(--line); padding: 9px 16px; }
+body.guide-read .guide-first b { font-size: 14px; }
+body.guide-read .guide-icon { font-size: 22px; }

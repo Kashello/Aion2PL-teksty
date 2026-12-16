@@ -1315,7 +1315,17 @@
       try { localStorage.setItem('aion2pl.share', share.open ? 'open' : 'hidden'); } catch { /* trudno */ }
     });
   }
-  $('#help').onclick = () => { $('#guide').showModal(); $('#guide').scrollTop = 0; };
+  // Instrukcję otwiera każdy element z data-guide; po pierwszym otwarciu zachęta na starcie się wycisza.
+  const showGuideState = () => document.body.classList.toggle('guide-read', !!seen.instrukcja);
+  function openGuide() {
+    seen.instrukcja = 1;
+    persist();
+    showGuideState();
+    $('#guide').showModal();
+    $('#guide').scrollTop = 0;
+  }
+  for (const node of document.querySelectorAll('#help, [data-guide]')) node.onclick = openGuide;
+  showGuideState();
   $('#gender').onchange = (event) => {
     gender = event.target.value;
     event.target.classList.toggle('on', !!gender);
