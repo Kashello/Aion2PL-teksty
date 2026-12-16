@@ -68,6 +68,7 @@ input.remark { width: 100%; padding: 6px 9px; margin-top: 6px; font-size: 13px; 
 #pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 16px; }
 #pager[hidden] { display: none; }
 .hint { color: var(--muted); font-size: 13px; text-align: center; margin-top: 22px; }
+#version { margin-top: 6px; font-size: 12px; }
 kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 12px; }
 dialog {
   background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px;

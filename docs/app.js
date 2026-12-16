@@ -59,6 +59,17 @@
     for (const list of Object.values(files)) list.sort();
     snapshot = { sha, files };
     loaded.clear();
+    showVersion();
+  }
+
+  async function showVersion() {
+    const sha = snapshot.sha;
+    let date = '';
+    try {
+      const match = /^data=(\d{4})(\d{2})(\d{2})/m.exec(await fetchText('tlumaczenie/WERSJA.txt'));
+      if (match) date = 'Teksty z ' + match[3] + '.' + match[2] + '.' + match[1] + ' · ';
+    } catch { /* bez daty zostaje sam numer wersji */ }
+    if (snapshot.sha === sha) $('#version').textContent = date + 'wersja ' + sha.slice(0, 7);
   }
 
   async function fetchText(path) {
@@ -252,6 +263,7 @@
 
     function reset() {
       delete edits[row.key];
+      if (statuses[row.key] === 'done') delete statuses[row.key];
       persist();
       updateCounters();
       area.value = row.pl;
@@ -265,14 +277,22 @@
     }
 
     area.oninput = () => { setValue(row, 'pl', area.value); refresh(); };
-    area.onkeydown = (event) => {
-      if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey)) return;
+    card.onkeydown = (event) => {
+      if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey) || event.repeat) return;
       event.preventDefault();
       statuses[row.key] = 'done';
       persist();
       refresh();
-      const next = card.nextElementSibling?.querySelector('textarea');
-      if (next) { next.focus(); next.scrollIntoView({ block: 'center' }); }
+      let next = card.nextElementSibling;
+      if (!next && (page + 1) * PER_PAGE < matches.length) {
+        page++;
+        renderPage();
+        next = $('#rows').firstElementChild;
+      }
+      if (!next) { say('To był ostatni tekst na tej liście.'); return; }
+      const field = next.querySelector('textarea');
+      field.focus({ preventScroll: true });
+      next.scrollIntoView({ block: 'center' });
     };
     remark.oninput = () => { setValue(row, 'uw', remark.value); refresh(); };
     remarkButton.onclick = () => { remark.hidden = !remark.hidden; refresh(); if (!remark.hidden) remark.focus(); };
