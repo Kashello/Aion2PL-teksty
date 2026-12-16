@@ -178,3 +178,7 @@ dialog a { color: var(--accent); }
 .done-box { border: 1px solid var(--ok); border-radius: 8px; padding: 14px; margin-top: 12px; }
 dialog details { margin-top: 16px; }
 dialog summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+
+.intro .share { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.intro .share strong { color: var(--text); }
+.intro .share a { color: var(--accent); }
