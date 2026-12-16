@@ -255,3 +255,9 @@ input#search { flex: 0 0 min(680px, 100%); min-width: 0; margin-inline: max(0px,
 .group button.first-read span { font-size: 12px; }
 .group button.first-read.read { padding: 6px 12px; color: var(--ok); background: transparent; border-color: var(--line); }
 .group button.first-read.read b { font-size: 13px; font-weight: 500; }
+.q-line { position: relative; padding-right: 92px; }
+.q-line button {
+  position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+  padding: 3px 9px; font: 400 11px system-ui, sans-serif; border-radius: 99px; color: var(--text);
+}
+.q-text.q-line button { top: 6px; transform: none; }

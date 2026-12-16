@@ -700,7 +700,8 @@
           const type = kind === 0 ? 'q-title' : kind === 2 ? (place.order[2] ? 'q-objective' : 'q-step') : 'q-text';
           const nodes = type === 'q-text' ? [el('small', { textContent: place.label })] : [];
           nodes.push(el('span', { textContent: (type === 'q-objective' ? '◇ ' : '') + textOf(row) }));
-          return el('div', { className: type }, nodes);
+          nodes.push(button('✏ Edytuj', () => editFromPreview(row)));
+          return el('div', { className: 'q-line ' + type }, nodes);
         }));
       }
     }
