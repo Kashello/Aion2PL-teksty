@@ -5,6 +5,14 @@ Teksty z gry **AION 2** do tłumaczenia na polski — część projektu **Aion2P
 Tutaj każdy może pomóc w tłumaczeniu: baza gry jest podzielona na pliki CSV, które otwierają się
 jako tabela i edytuje wprost w przeglądarce.
 
+## 🖊️ Najwygodniej: edytor w przeglądarce
+
+### 👉 [Otwórz edytor tłumaczenia](https://kashello.github.io/Aion2PL-teksty/)
+
+Angielski i polski obok siebie, wyszukiwarka i kontrola znaczników, bez instalowania czegokolwiek.
+Poprawiasz teksty, klikasz **Wyślij poprawki** i postępujesz według instrukcji na ekranie.
+Do wysłania potrzebne jest darmowe konto GitHub.
+
 ## 📂 Gdzie są teksty
 
 Wszystkie pliki do tłumaczenia leżą w folderze
