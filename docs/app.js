@@ -698,9 +698,8 @@
         content.replaceChildren(...rows.map((row) => {
           const place = placeOf(row.key), kind = place.order[0];
           const type = kind === 0 ? 'q-title' : kind === 2 ? (place.order[2] ? 'q-objective' : 'q-step') : 'q-text';
-          const nodes = [el('small', { textContent: place.label })];
+          const nodes = [el('div', { className: 'q-head' }, [el('small', { textContent: place.label }), button('✏ Edytuj', () => editFromPreview(row))])];
           nodes.push(el('span', { textContent: (type === 'q-objective' ? '◇ ' : '') + textOf(row) }));
-          nodes.push(button('✏ Edytuj', () => editFromPreview(row)));
           return el('div', { className: 'q-line ' + type }, nodes);
         }));
       }
