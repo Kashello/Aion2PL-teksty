@@ -424,7 +424,28 @@
       const noun = place.quest ? 'Cały quest' : place.icon === '🎬' ? 'Cała scenka' : 'Cały skill';
       const ready = place.icon === '🎬' ? 'gotowa' : 'gotowy';
       const mark = el('button', { className: 'group-done' });
+      // Checklista: każdy tekst questa albo scenki jako pole do odhaczenia.
+      const scene = place.icon === '🎬';
+      const list = place.quest || scene ? el('div', { className: 'checklist' }) : null;
+      const ordered = [...rows].sort(byPlace);
+      const items = list ? ordered.map((row) => {
+        const item = el('button', { type: 'button', title: valueOf(row).pl });
+        item.onclick = () => {
+          if (statuses[row.key] === 'done') delete statuses[row.key]; else statuses[row.key] = 'done';
+          persist();
+          const y = scrollY;
+          renderPage();
+          scrollTo(0, y);
+        };
+        list.append(item);
+        return { row, item };
+      }) : [];
       head.showDone = () => {
+        for (const { row, item } of items) {
+          const checked = statuses[row.key] === 'done', edited = !!edits[row.key];
+          item.textContent = (checked ? '☑ ' : '☐ ') + placeOf(row.key).label + (edited ? ' ✏' : '');
+          item.classList.toggle('checked', checked);
+        }
         const done = rows.filter((row) => statuses[row.key] === 'done').length, all = done === rows.length;
         mark.textContent = all ? '✓ ' + noun + ' ' + ready : noun + ' ' + ready + '? (' + done + ' z ' + rows.length + ')';
         mark.title = all ? 'Kliknij, żeby zdjąć oznaczenie' : 'Oznacz wszystkie teksty jako gotowe';
@@ -456,7 +477,13 @@
         persist();
       };
       noteButton.classList.toggle('has-note', !!notes[noteId]);
-      head.append(noteButton, mark, box);
+      head.append(noteButton, mark);
+      if (list) {
+        const preview = el('button', { textContent: scene ? '💬 Symulacja rozmowy' : '👁 Podgląd questa' });
+        preview.onclick = () => openPreview(place, ordered);
+        head.append(preview, list);
+      }
+      head.append(box);
     }
     if (place.search && shown < rows.length) {
       const all = el('button', { textContent: place.quest ? 'Pokaż całego questa' : place.icon === '🎬' ? 'Pokaż całą cutscenkę' : 'Pokaż całego skilla' });
@@ -595,6 +622,58 @@
     event.preventDefault();
     jump(event.key === 'ArrowDown' ? 1 : -1);
   });
+
+  // Podgląd całości tak, jak czyta to gracz: rozmowa kwestia po kwestii albo okno questa.
+  const previewDialog = el('dialog', { id: 'preview' });
+  document.body.append(previewDialog);
+  const clean = (text) => text.replace(/<\/?[^<>]*>/g, '');
+  function openPreview(place, rows) {
+    const scene = place.icon === '🎬';
+    let english = false, visible = scene ? 1 : rows.length;
+    const content = el('div', { className: 'preview-content' });
+    const textOf = (row) => clean(english ? row.en : valueOf(row).pl);
+    const button = (text, action, primary) => {
+      const node = el('button', { type: 'button', textContent: text, className: primary ? 'primary' : '' });
+      node.onclick = action;
+      return node;
+    };
+    const next = button('Dalej ▶', () => { visible = Math.min(rows.length, visible + 1); draw(); }, true);
+    const all = button('Pokaż całą', () => { visible = rows.length; draw(); });
+    const again = button('Od początku', () => { visible = 1; draw(); });
+    const language = button('', () => { english = !english; draw(); });
+    function draw() {
+      language.textContent = english ? '🇵🇱 Pokaż po polsku' : '🇬🇧 Pokaż po angielsku';
+      if (scene) {
+        const speakers = [...new Set(rows.map(speakerOf))];
+        content.replaceChildren(...rows.slice(0, visible).map((row) => {
+          const who = speakerOf(row);
+          return el('div', { className: 'bubble' + (speakers.indexOf(who) % 2 ? ' right' : '') }, [
+            el('b', { textContent: who === NOBODY ? '???' : who }), el('span', { textContent: textOf(row) }),
+          ]);
+        }));
+        next.disabled = all.disabled = visible >= rows.length;
+        content.scrollTop = content.scrollHeight;
+      } else {
+        content.replaceChildren(...rows.map((row) => {
+          const place = placeOf(row.key), kind = place.order[0];
+          const type = kind === 0 ? 'q-title' : kind === 2 ? (place.order[2] ? 'q-objective' : 'q-step') : 'q-text';
+          const nodes = type === 'q-text' ? [el('small', { textContent: place.label })] : [];
+          nodes.push(el('span', { textContent: (type === 'q-objective' ? '◇ ' : '') + textOf(row) }));
+          return el('div', { className: type }, nodes);
+        }));
+      }
+    }
+    previewDialog.replaceChildren(
+      el('h2', { textContent: scene ? '💬 Symulacja rozmowy · ' + place.id : '👁 Podgląd questa · ' + place.id }),
+      content,
+      el('div', { className: 'preview-buttons' }, [...(scene ? [again, all] : []), language,
+        button('Zamknij', () => previewDialog.close()), ...(scene ? [next] : [])]),
+    );
+    draw();
+    previewDialog.showModal();
+    content.scrollTop = 0;
+    if (scene) next.focus();
+  }
 
   function showGroupsDone() {
     for (const head of document.querySelectorAll('#rows .group')) head.showDone?.();
