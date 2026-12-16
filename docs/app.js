@@ -727,7 +727,7 @@
     const again = button('Od początku', () => { visible = 1; draw(); });
     const language = button('', () => { english = !english; draw(); });
     function draw() {
-      language.textContent = english ? '🇵🇱 Pokaż po polsku' : '🇬🇧 Pokaż po angielsku';
+      language.textContent = english ? 'PL Pokaż po polsku' : 'EN Pokaż po angielsku';
       if (scene) {
         const speakers = [...new Set(rows.map(speakerOf))];
         content.replaceChildren(...rows.slice(0, visible).map((row) => {
