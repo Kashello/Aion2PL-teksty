@@ -663,7 +663,46 @@
   }
   function openPreview(place, rows) {
     const scene = place.icon === '🎬';
-    let english = false, visible = scene ? 1 : rows.length;
+    let english = false, visible = scene ? 1 : rows.length, editing = null;
+    // Edycja w okienku: jedno pole naraz, zapis idzie tą samą drogą co pisanie na liście.
+    const dirty = () => editing && editing.value !== valueOf(editing.row).pl;
+    const mayLeave = () => !dirty() || confirm('Masz niezapisaną zmianę w tym okienku. Porzucić ją?');
+    const redraw = () => { const y = content.scrollTop; draw(); content.scrollTop = y; };
+    const startEdit = (row) => {
+      if (!mayLeave()) return;
+      editing = { row, value: valueOf(row).pl };
+      redraw();
+      const field = content.querySelector('.q-editor textarea');
+      field.focus({ preventScroll: true });
+      field.closest('.q-editor').scrollIntoView({ block: 'nearest' });
+    };
+    const save = () => {
+      const { row, value } = editing;
+      editing = null;
+      const area = [...document.querySelectorAll('#rows .row')].find((card) => card.dataset.key === row.key)?.querySelector('textarea.polish');
+      if (area) { area.value = value; area.dispatchEvent(new Event('input')); } else setValue(row, 'pl', value);
+      showGroupsDone();
+      redraw();
+    };
+    function editor(row) {
+      const field = el('textarea', { value: editing.value, lang: 'pl', spellcheck: true });
+      const problems = el('div', { className: 'q-errors' });
+      const check = () => { problems.textContent = field.value === row.pl ? '' : Core.validate(row.key, row.en, field.value).join('\n'); };
+      field.oninput = () => { editing.value = field.value; check(); };
+      field.onkeydown = (event) => {
+        if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); save(); }
+      };
+      check();
+      return el('div', { className: 'q-editor' }, [
+        el('small', { textContent: 'Angielski (oryginał)' }), highlighted(row.en),
+        el('small', { textContent: 'Polski' }), field, problems,
+        el('div', { className: 'q-editor-buttons' }, [
+          button('💾 Zapisz', save, true),
+          button('Anuluj', () => { editing = null; redraw(); }),
+          button('Przejdź do tekstu ↗', () => { if (mayLeave()) { editing = null; editFromPreview(row); } }),
+        ]),
+      ]);
+    }
     const content = el('div', { className: 'preview-content' });
     const textOf = (row) => clean(english ? row.en : valueOf(row).pl);
     const button = (text, action, primary) => {
@@ -687,9 +726,9 @@
             el('div', { className: 'bubble-head' }, [
               el('b', { textContent: who === NOBODY ? '???' : who }),
               el('small', { textContent: sign }),
-              button('✏ Edytuj', () => editFromPreview(row)),
+              ...(editing?.row === row ? [] : [button('✏ Edytuj', () => startEdit(row))]),
             ]),
-            el('span', { textContent: textOf(row) }),
+            editing?.row === row ? editor(row) : el('span', { textContent: textOf(row) }),
           ]);
         }));
         next.disabled = all.disabled = visible >= rows.length;
@@ -698,8 +737,8 @@
         content.replaceChildren(...rows.map((row) => {
           const place = placeOf(row.key), kind = place.order[0];
           const type = kind === 0 ? 'q-title' : kind === 2 ? (place.order[2] ? 'q-objective' : 'q-step') : 'q-text';
-          const nodes = [el('div', { className: 'q-head' }, [el('small', { textContent: place.label }), button('✏ Edytuj', () => editFromPreview(row))])];
-          nodes.push(el('span', { textContent: (type === 'q-objective' ? '◇ ' : '') + textOf(row) }));
+          const nodes = [el('div', { className: 'q-head' }, [el('small', { textContent: place.label }), ...(editing?.row === row ? [] : [button('✏ Edytuj', () => startEdit(row))])])];
+          nodes.push(editing?.row === row ? editor(row) : el('span', { textContent: (type === 'q-objective' ? '◇ ' : '') + textOf(row) }));
           return el('div', { className: 'q-line ' + type }, nodes);
         }));
       }
@@ -708,8 +747,9 @@
       el('h2', { textContent: scene ? '💬 Symulacja rozmowy · ' + place.id : '👁 Podgląd questa · ' + place.id }),
       content,
       el('div', { className: 'preview-buttons' }, [...(scene ? [again, all] : []), language,
-        button('Zamknij', () => previewDialog.close()), ...(scene ? [next] : [])]),
+        button('Zamknij', () => { if (mayLeave()) previewDialog.close(); }), ...(scene ? [next] : [])]),
     );
+    previewDialog.oncancel = (event) => { if (!mayLeave()) event.preventDefault(); };
     draw();
     previewDialog.showModal();
     content.scrollTop = 0;

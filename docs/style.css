@@ -263,3 +263,13 @@ input#search { flex: 0 0 min(680px, 100%); min-width: 0; margin-inline: max(0px,
 .q-head { display: flex; align-items: center; gap: 10px; }
 .q-head small { font: 600 12px system-ui, sans-serif; color: var(--accent); }
 .q-head button { padding: 3px 10px; font: 400 11px system-ui, sans-serif; border-radius: 99px; color: var(--accent); border-color: var(--accent); }
+.bubble:has(.q-editor) { max-width: 100%; align-self: stretch; }
+.q-editor { display: flex; flex-direction: column; gap: 6px; font: 400 14px system-ui, sans-serif; color: var(--text); }
+.q-editor small { font-size: 11px; color: var(--muted); }
+.q-editor .english { white-space: pre-wrap; overflow-wrap: anywhere; }
+.q-editor .english span { white-space: inherit; }
+.q-editor textarea { width: 100%; box-sizing: border-box; min-height: 84px; resize: vertical; padding: 8px 10px; font: inherit; }
+.q-errors { color: #e06c5c; font-size: 12px; white-space: pre-wrap; }
+.q-errors:empty { display: none; }
+.q-editor-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.q-editor-buttons button { padding: 6px 12px; font-size: 13px; }
