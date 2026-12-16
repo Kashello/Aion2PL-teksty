@@ -372,6 +372,7 @@
       return;
     }
     if (ticket !== opening) return;
+    makePacks(loaded.get(slug).rows, slug);
     updateCounters();
     applyFilters();
   }
@@ -395,36 +396,122 @@
     BATTLEPASS: 'Battle pass', CANDY: 'Cukierki', DRINK: 'Napoje', ENCHANT: 'Ulepszanie', SCROLL: 'Zwoje',
     POTION: 'Mikstury', EQUIP: 'Wyposażenie', MISC: 'Różne', KEY: 'Klucze', JELLY: 'Galaretki',
   };
-  const places = new Map(); // klucz -> {id, order, label, ...} albo null
+  // Rodzaj grupy tekstów. Lista, checklista, podgląd i przeskakiwanie pytają obiekt, a nie sprawdzają typu,
+  // więc nowy rodzaj to nowa klasa plus reguła w placeOf().
+  class Group {
+    icon = '📦';
+    whole = 'Cała grupa';
+    ready = 'gotowa';
+    read = 'Przeczytaj całą grupę';
+    preview = '👁 Podgląd';
+    showAll = 'Pokaż całą grupę';
+    jump = ['Poprzednia', 'Następna'];
+    conversation = false; // podgląd jako dymki rozmowy, odsłaniane po jednym
+    showId = true;
+    previewTitle(place) { return this.preview + ' · ' + (place.name || place.id); }
+    lineClass() { return 'q-text'; }
+    linePrefix() { return ''; }
+  }
+  class Quest extends Group {
+    icon = '📜';
+    whole = 'Cały quest';
+    ready = 'gotowy';
+    read = '👁 Przeczytaj cały quest';
+    preview = '👁 Podgląd questa';
+    showAll = 'Pokaż całego questa';
+    jump = ['Poprzedni quest', 'Następny quest'];
+    previewTitle(place) { return this.preview + ' · ' + place.id; }
+    lineClass(place) { return place.order[0] === 0 ? 'q-title' : place.order[0] !== 2 ? 'q-text' : place.order[2] ? 'q-objective' : 'q-step'; }
+    linePrefix(place) { return this.lineClass(place) === 'q-objective' ? '◇ ' : ''; }
+  }
+  class Scene extends Group {
+    icon = '🎬';
+    whole = 'Cała scenka';
+    read = '💬 Przeczytaj całą rozmowę';
+    preview = '💬 Symulacja rozmowy';
+    showAll = 'Pokaż całą cutscenkę';
+    jump = ['Poprzednia scenka', 'Następna scenka'];
+    conversation = true;
+    previewTitle(place) { return this.preview + ' · ' + place.id; }
+  }
+  class Skill extends Group {
+    icon = '⚔';
+    whole = 'Cały skill';
+    ready = 'gotowy';
+    read = '👁 Przeczytaj cały skill';
+    preview = '👁 Podgląd skilla';
+    showAll = 'Pokaż całego skilla';
+    jump = ['Poprzedni skill', 'Następny skill'];
+  }
+  class Pack extends Group {
+    whole = 'Cała paczka';
+    read = '👁 Przeczytaj całą paczkę';
+    preview = '👁 Podgląd paczki';
+    jump = ['Poprzednia paczka', 'Następna paczka'];
+    showId = false;
+    constructor(icon) { super(); if (icon) this.icon = icon; }
+  }
+  const QUEST = new Quest(), SCENE = new Scene(), SKILL = new Skill(), PACKS = new Map();
+  const packKind = (icon) => PACKS.get(icon) || PACKS.set(icon, new Pack(icon)).get(icon);
+
+  const places = new Map(); // klucz -> {kind, id, order, label, ...} albo null
   function placeOf(key) {
     if (places.has(key)) return places.get(key);
     let place = null, match;
     if ((match = /^QuestString_(?:STR_([A-Z]+\d+)|(TestQuest_.+?_\d+))_(.+)$/.exec(key))) {
       const part = match[3], step = /^step(\d+)(?:_obj_(\d+))?$/.exec(part);
-      place = { id: match[1] || match[2], icon: '📜', quest: true, test: !match[1], search: '_' + (match[1] || match[2]) + '_' };
+      place = { id: match[1] || match[2], kind: QUEST, test: !match[1], search: '_' + (match[1] || match[2]) + '_' };
       if (step) Object.assign(place, { order: [2, +step[1], +(step[2] || 0)], label: 'Krok ' + step[1] + (step[2] ? ' · cel ' + step[2] : '') });
       else if (QUEST_PARTS[part]) Object.assign(place, { order: [QUEST_PARTS[part][0]], label: QUEST_PARTS[part][1] });
       else Object.assign(place, { order: [9], label: part });
     } else if ((match = /^CutsceneSubtitle_([A-Z]+\d+)_(.+?)_(\d+)_cv_text$/.exec(key))) {
-      place = { id: match[1], icon: '🎬', name: 'Cutscenka', search: '_' + match[1] + '_', order: [+match[3]], label: match[3] + ' · ' + match[2].replace(/_\d+$/, '') };
+      place = { id: match[1], kind: SCENE, name: 'Cutscenka', search: '_' + match[1] + '_', order: [+match[3]], label: match[3] + ' · ' + match[2].replace(/_\d+$/, '') };
     } else if ((match = /^SkillString_STR_SKILL_PC_([A-Z]+)_(\d{4})(\d{4})_(.+)$/.exec(key))) {
       const part = SKILL_PARTS[match[4]] || [9, match[4]];
-      place = { id: match[1] + ' ' + match[2], icon: '⚔', name: (CLASSES[match[1]] || match[1]) + ' · skill ' + match[2],
+      place = { id: match[1] + ' ' + match[2], kind: SKILL, name: (CLASSES[match[1]] || match[1]) + ' · skill ' + match[2],
                 search: 'SKILL_PC_' + match[1] + '_' + match[2], order: [+match[3], part[0]], label: part[1] + ' · ' + match[3] };
     } else if ((match = /^SkillAbnormalString_SkillAbnormalString_(?:.*_)?(\d+)_desc_(summary|effect)$/.exec(key))) {
       const summary = match[2] === 'summary';
-      place = { id: 'ZZZ1 efekty', icon: '✨', name: 'Efekty: buffy i debuffy', big: true,
+      place = { id: 'ZZZ1 efekty', kind: packKind('✨'), name: 'Efekty: buffy i debuffy', big: true,
                 order: [+match[1], summary ? 0 : 1], label: (summary ? 'Opis efektu' : 'Wartości efektu') + ' · ' + match[1] };
     } else if ((match = /^SkillString_(?:SkillString|STR_SKILL)_(.+?)_(\d+)_(skill_desc_effect|skill_spec_effect|specialized_skill_desc)$/.exec(key))) {
       const part = SKILL_PARTS[match[3]], kind = match[1];
-      place = { id: 'ZZZ2 ' + kind, icon: '⚔', name: SKILL_KINDS[kind] || 'Skille: ' + kind.replace(/_/g, ' '), big: true,
+      place = { id: 'ZZZ2 ' + kind, kind: packKind('⚔'), name: SKILL_KINDS[kind] || 'Skille: ' + kind.replace(/_/g, ' '), big: true,
                 order: [+match[2], part[0]], label: part[1] + ' · ' + match[2] };
     } else if ((match = /^String_STR_ITEM_([A-Za-z]+)_/.exec(key))) {
       const kind = match[1].toUpperCase();
-      place = { id: kind, icon: '🎒', name: ITEM_KINDS[kind] || 'Przedmioty: ' + kind, big: true, order: [], label: 'Opis' };
+      place = { id: kind, kind: packKind('🎒'), name: ITEM_KINDS[kind] || 'Przedmioty: ' + kind, big: true, order: [], label: 'Opis' };
     }
     places.set(key, place);
     return place;
+  }
+  // Teksty, które nie składają się w questa, scenkę ani skilla, idą w paczki po 25,
+  // żeby w każdej kategorii działało to samo: checklista, podgląd, notatka, przeskakiwanie.
+  const PACK = 25, packed = new WeakSet();
+  function makePacks(rows, slug) {
+    if (packed.has(rows)) return;
+    packed.add(rows);
+    const groups = new Map();
+    for (const row of rows) {
+      places.delete(row.key);
+      const base = placeOf(row.key);
+      if (base && !base.big) continue;
+      const id = base ? base.id : 'ZZZ9 ' + slug;
+      if (!groups.has(id)) groups.set(id, []);
+      groups.get(id).push({ row, base });
+    }
+    for (const [id, list] of groups) {
+      list.sort((a, b) => ((a.base?.order[0] || 0) - (b.base?.order[0] || 0)) || ((a.base?.order[1] || 0) - (b.base?.order[1] || 0)) || collator.compare(a.row.key, b.row.key));
+      const total = Math.ceil(list.length / PACK);
+      list.forEach(({ row, base }, index) => {
+        const number = Math.floor(index / PACK) + 1, at = index % PACK, text = [...clean(row.pl || row.en).replace(/\s+/g, ' ')];
+        places.set(row.key, {
+          id: id + ' #' + String(number).padStart(5, '0'), kind: base ? base.kind : packKind(), order: [at],
+          name: (base ? base.name : CATEGORIES[slug]) + ' · paczka ' + number.toLocaleString('pl') + ' z ' + total.toLocaleString('pl'),
+          label: (at + 1) + '. ' + text.slice(0, 32).join('') + (text.length > 32 ? '…' : ''),
+        });
+      });
+    }
   }
   const collator = new Intl.Collator('en', { numeric: true });
   function byPlace(a, b) {
@@ -453,21 +540,19 @@
     const name = title ? valueOf(title).pl || title.en : place.name || 'Quest bez tytułu';
     const shown = matches.filter((row) => placeOf(row.key)?.id === place.id).length;
     const head = el('div', { className: 'group' }, [
-      el('span', { className: 'group-name', textContent: place.icon + ' ' + name }),
+      el('span', { className: 'group-name', textContent: place.kind.icon + ' ' + name }),
       ...(title ? [el('span', { className: 'group-en', textContent: title.en })] : []),
-      el('span', { className: 'group-id', textContent: (place.big ? '' : place.id + ' · ') + 'tekstów: ' + rows.length.toLocaleString('pl') }),
+      el('span', { className: 'group-id', textContent: (place.kind.showId ? place.id + ' · ' : '') + 'tekstów: ' + rows.length.toLocaleString('pl') }),
     ]);
     if (!place.big) {
       head.dataset.id = place.id;
       // Oznaczenie całości: to samo „Gotowe” co przy pojedynczym tekście, tylko dla wszystkich naraz.
-      const noun = place.quest ? 'Cały quest' : place.icon === '🎬' ? 'Cała scenka' : 'Cały skill';
-      const ready = place.icon === '🎬' ? 'gotowa' : 'gotowy';
+      const { whole: noun, ready } = place.kind;
       const mark = el('button', { className: 'group-done' });
-      // Checklista: każdy tekst questa albo scenki jako pole do odhaczenia.
-      const scene = place.icon === '🎬';
-      const list = place.quest || scene ? el('div', { className: 'checklist' }) : null;
+      // Checklista: każdy tekst grupy jako pole do odhaczenia.
+      const list = el('div', { className: 'checklist' });
       const ordered = [...rows].sort(byPlace);
-      const items = list ? ordered.map((row) => {
+      const items = ordered.map((row) => {
         const item = el('button', { type: 'button', title: valueOf(row).pl });
         item.onclick = () => {
           if (statuses[row.key] === 'done') delete statuses[row.key]; else statuses[row.key] = 'done';
@@ -478,7 +563,7 @@
         };
         list.append(item);
         return { row, item };
-      }) : [];
+      });
       head.showDone = () => {
         for (const { row, item } of items) {
           const checked = statuses[row.key] === 'done', edited = !!edits[row.key];
@@ -517,14 +602,15 @@
       };
       noteButton.classList.toggle('has-note', !!notes[noteId]);
       head.append(noteButton, mark);
-      if (list) {
+      {
         // Najpierw czytanie całości, potem poprawki: dopóki podgląd nie był otwarty, przycisk jest dużym „krokiem 1”.
         const preview = el('button', { type: 'button', className: 'first-read' });
         const show = () => {
-          const read = !!seen[noteId], name = scene ? '💬 Symulacja rozmowy' : '👁 Podgląd questa';
+          const read = !!seen[noteId];
+          const { preview: name, read: ask } = place.kind;
           preview.classList.toggle('read', read);
           preview.replaceChildren(
-            el('b', { textContent: read ? name : 'Krok 1: ' + (scene ? '💬 Przeczytaj całą rozmowę' : '👁 Przeczytaj cały quest') }),
+            el('b', { textContent: read ? name : 'Krok 1: ' + ask }),
             el('span', { textContent: read ? '✓ przeczytane, otwórz ponownie' : 'Dopiero potem poprawiaj. W całości dużo łatwiej wyłapać błędy.' }),
           );
         };
@@ -540,7 +626,7 @@
       head.append(box);
     }
     if (place.search && shown < rows.length) {
-      const all = el('button', { textContent: place.quest ? 'Pokaż całego questa' : place.icon === '🎬' ? 'Pokaż całą cutscenkę' : 'Pokaż całego skilla' });
+      const all = el('button', { textContent: place.kind.showAll });
       all.onclick = () => {
         filter = 'all'; season = ''; gender = ''; klass = ''; page = 0; query = place.search;
         $('#search').value = query;
@@ -639,6 +725,9 @@
     if (jumpBar.hidden) return;
     const index = jumpIndex();
     jumpCount.textContent = Math.max(index + 1, 1).toLocaleString('pl') + ' z ' + jumpList.length.toLocaleString('pl');
+    const near = (step) => (jumpList[index + step] || jumpList[Math.max(index, 0)]).kind.jump;
+    jumpPrev.textContent = '◀ ' + near(-1)[0];
+    jumpNext.textContent = near(1)[1] + ' ▶';
     jumpPrev.disabled = index <= 0;
     jumpNext.disabled = index >= jumpList.length - 1;
   }
@@ -659,13 +748,9 @@
     pageList.forEach((rows, index) => {
       for (const row of rows) {
         const place = placeOf(row.key);
-        if (place && !place.big && !seen.has(place.id)) { seen.add(place.id); jumpList.push({ id: place.id, page: index }); }
+        if (place && !place.big && !seen.has(place.id)) { seen.add(place.id); jumpList.push({ id: place.id, kind: place.kind, page: index }); }
       }
     });
-    const word = { 'questy': 'quest', 'dialogi-cutscenki': 'scenka', 'skille': 'skill' }[current];
-    if (!word) jumpList = [];
-    jumpPrev.textContent = '◀ ' + (word === 'scenka' ? 'Poprzednia scenka' : 'Poprzedni ' + word);
-    jumpNext.textContent = (word === 'scenka' ? 'Następna scenka' : 'Następny ' + word) + ' ▶';
   }
   jumpPrev.onclick = () => jump(-1);
   jumpNext.onclick = () => jump(1);
@@ -699,7 +784,7 @@
     card.querySelector('textarea.polish').focus({ preventScroll: true });
   }
   function openPreview(place, rows) {
-    const scene = place.icon === '🎬';
+    const scene = place.kind.conversation;
     let english = false, visible = scene ? 1 : rows.length, editing = null;
     // Edycja w okienku: jedno pole naraz, zapis idzie tą samą drogą co pisanie na liście.
     const dirty = () => editing && editing.value !== valueOf(editing.row).pl;
@@ -784,16 +869,15 @@
         content.scrollTop = content.scrollHeight;
       } else {
         content.replaceChildren(...rows.map((row) => {
-          const place = placeOf(row.key), kind = place.order[0];
-          const type = kind === 0 ? 'q-title' : kind === 2 ? (place.order[2] ? 'q-objective' : 'q-step') : 'q-text';
+          const place = placeOf(row.key), type = place.kind.lineClass(place);
           const nodes = [el('div', { className: 'q-head' }, [el('small', { textContent: place.label }), ...(editing?.row === row ? [] : [button('✏ Edytuj', () => startEdit(row))])])];
-          nodes.push(editing?.row === row ? editor(row) : el('span', { textContent: (type === 'q-objective' ? '◇ ' : '') + textOf(row) }));
+          nodes.push(editing?.row === row ? editor(row) : el('span', { textContent: place.kind.linePrefix(place) + textOf(row) }));
           return el('div', { className: 'q-line ' + type }, nodes);
         }));
       }
     }
     previewDialog.replaceChildren(
-      el('h2', { textContent: scene ? '💬 Symulacja rozmowy · ' + place.id : '👁 Podgląd questa · ' + place.id }),
+      el('h2', { textContent: place.kind.previewTitle(place) }),
       content,
       el('div', { className: 'preview-buttons' }, [...(scene ? [again, all] : []), language,
         button('Zamknij', () => { if (mayLeave()) previewDialog.close(); }), ...(scene ? [next] : [])]),
