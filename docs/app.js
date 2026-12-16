@@ -297,6 +297,7 @@
   let opening = 0;
   async function openCategory(slug) {
     const ticket = ++opening;
+    if (slug !== current) klass = '';
     current = slug;
     page = 0;
     history.replaceState(null, '', '#' + slug);
@@ -426,10 +427,45 @@
     if (key.startsWith('SkillString_SkillString_NPC_')) return 'npc';
     return 'inne';
   }
+  // Dialogi zawęża się tak samo, ale do postaci, która mówi.
+  const NOBODY = '?';
+  function speakerOf(row) {
+    const name = readNotes(row.uw).name;
+    if (name) return name;
+    const match = /^CutsceneSubtitle_[A-Z]+\d+_(.+?)_\d+_cv_text$/.exec(row.key);
+    return match ? match[1].replace(/_\d+$/, '') : NOBODY;
+  }
+  const inClass = (row) => !klass || (current === 'skille' ? classOf(row.key) : speakerOf(row)) === klass;
+  function renderSpeakers(box) {
+    const counts = new Map();
+    for (const row of loaded.get(current).rows) counts.set(speakerOf(row), (counts.get(speakerOf(row)) || 0) + 1);
+    const named = [...counts].filter(([name]) => name !== NOBODY).sort((a, b) => b[1] - a[1]);
+    const pick = (id) => { klass = id; page = 0; applyFilters(); };
+    const chip = (id, text) => {
+      const button = el('button', { textContent: text, className: id === klass ? 'on' : '' });
+      button.onclick = () => pick(id);
+      return button;
+    };
+    const top = named.slice(0, 12), rest = named.slice(12).sort((a, b) => a[0].localeCompare(b[0], 'pl'));
+    const label = ([name, count]) => name + ' (' + count.toLocaleString('pl') + ')';
+    const nodes = [chip('', 'Wszystkie postacie'), ...top.map((entry) => chip(entry[0], '💬 ' + label(entry)))];
+    if (rest.length) {
+      const inRest = rest.some(([name]) => name === klass);
+      const select = el('select', { className: inRest ? 'on' : '' }, [
+        el('option', { value: '', textContent: 'Więcej postaci (' + rest.length + ')…' }),
+        ...rest.map((entry) => el('option', { value: entry[0], textContent: label(entry), selected: entry[0] === klass })),
+      ]);
+      select.onchange = () => pick(select.value);
+      nodes.push(select);
+    }
+    if (counts.has(NOBODY)) nodes.push(chip(NOBODY, 'Nie wiadomo, kto mówi (' + counts.get(NOBODY).toLocaleString('pl') + ')'));
+    box.replaceChildren(...nodes);
+  }
   function renderClasses() {
     const box = $('#classes');
-    box.hidden = current !== 'skille';
+    box.hidden = current !== 'skille' && current !== 'dialogi-cutscenki';
     if (box.hidden) { klass = ''; return; }
+    if (current === 'dialogi-cutscenki') return renderSpeakers(box);
     const counts = {};
     for (const row of loaded.get(current).rows) counts[classOf(row.key)] = (counts[classOf(row.key)] || 0) + 1;
     const options = [['', 'Wszystkie klasy'],
@@ -456,7 +492,7 @@
     };
     renderSeasonSelect();
     renderClasses();
-    matches = data.rows.filter((row) => (!klass || classOf(row.key) === klass) && tests[filter](row) && inSeason(row, season) && inGender(valueOf(row).uw, gender) && (!needle
+    matches = data.rows.filter((row) => inClass(row) && tests[filter](row) && inSeason(row, season) && inGender(valueOf(row).uw, gender) && (!needle
       || row.key.toLocaleLowerCase('pl').includes(needle)
       || row.en.toLocaleLowerCase('pl').includes(needle)
       || valueOf(row).pl.toLocaleLowerCase('pl').includes(needle))).sort(byPlace);

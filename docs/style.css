@@ -139,6 +139,8 @@ dialog a { color: var(--accent); }
 #classes { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
 #classes[hidden] { display: none; }
 #classes button { font-size: 13px; padding: 6px 12px; border-radius: 99px; }
+#classes select { font-size: 13px; padding: 6px 10px; border-radius: 99px; max-width: 240px; }
+#classes select.on { border-color: var(--accent); color: var(--accent); }
 #classes button.on { color: var(--bg); background: var(--accent); border-color: var(--accent); font-weight: 600; }
 .group {
   display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
