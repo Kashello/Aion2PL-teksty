@@ -886,6 +886,13 @@
   function openSendDialogAgain() { $('#dialog').close(); openSendDialog(); }
 
   $('#send').onclick = openSendDialog;
+  const share = $('#share');
+  if (share) {
+    try { share.open = localStorage.getItem('aion2pl.share') !== 'hidden'; } catch { /* zostaje rozwinięte */ }
+    share.addEventListener('toggle', () => {
+      try { localStorage.setItem('aion2pl.share', share.open ? 'open' : 'hidden'); } catch { /* trudno */ }
+    });
+  }
   $('#help').onclick = () => { $('#guide').showModal(); $('#guide').scrollTop = 0; };
   $('#gender').onchange = (event) => {
     gender = event.target.value;

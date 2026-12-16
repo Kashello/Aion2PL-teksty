@@ -179,6 +179,25 @@ dialog a { color: var(--accent); }
 dialog details { margin-top: 16px; }
 dialog summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 
-.intro .share { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-.intro .share strong { color: var(--text); }
-.intro .share a { color: var(--accent); }
+.share {
+  margin: 10px 0 12px; border: 1px solid var(--line); border-left: 3px solid var(--ok); border-radius: 8px;
+  background: var(--panel); font-size: 14px;
+}
+.share summary {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px; cursor: pointer; list-style: none; font-weight: 600;
+}
+.share summary::-webkit-details-marker { display: none; }
+.share .toggle { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--muted); }
+.share .toggle::after { content: 'Pokaż ▾'; }
+.share[open] .toggle::after { content: 'Ukryj ▴'; }
+.share summary:hover .toggle { color: var(--accent); }
+.share-body { padding: 0 14px 6px; border-top: 1px solid var(--line); color: var(--muted); line-height: 1.55; max-width: 900px; }
+.share-body p { margin: 12px 0; }
+.share-body strong { color: var(--text); }
+.share-body a { color: var(--accent); }
+.share-body .share-button {
+  display: inline-block; margin-left: 8px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 99px;
+  background: var(--panel-2); text-decoration: none; font-size: 13px;
+}
+.share-body .share-button:hover { border-color: var(--accent); }
+.share-body .share-tip { padding: 10px 12px; border-radius: 8px; background: var(--panel-2); color: var(--text); }
