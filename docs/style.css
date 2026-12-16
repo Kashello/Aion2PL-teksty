@@ -36,6 +36,16 @@ input[type=search], textarea, input[type=text] {
 }
 input[type=search] { padding: 7px 10px; flex: 1; min-width: 240px; }
 input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+select#season {
+  background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+  font: inherit; padding: 7px 8px;
+}
+select#season.on { border-color: var(--accent); color: var(--accent); }
+.badge {
+  display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 99px; font: 11px/18px system-ui, sans-serif;
+  border: 1px solid var(--ok); color: var(--token); user-select: none;
+}
+.badge.changed-english { border-color: var(--warn); color: var(--warn); }
 #filters { display: flex; gap: 4px; flex-wrap: wrap; }
 #filters button { font-size: 13px; padding: 5px 9px; }
 main { max-width: 1500px; margin: 0 auto; padding: 14px 16px 60px; }

@@ -37,6 +37,9 @@
   let snapshot = null;          // {sha, files: {slug: [ścieżki]}}
   const loaded = new Map();     // slug -> {rows: [{key, en, pl, uw, path}], texts: Map ścieżka -> treść}
   let current = null, filter = 'all', query = '', page = 0, matches = [];
+  // Podział na sezony z tlumaczenie/SEZONY.json; pusty, dopóki pliku nie ma.
+  let seasons = [], season = '';
+  const seasonOf = new Map();  // klucz -> [{nazwa, typ: 'nowe' | 'zmienione'}]
 
   async function getJSON(url) {
     const response = await fetch(url, { cache: 'no-store' });
@@ -60,6 +63,53 @@
     snapshot = { sha, files };
     loaded.clear();
     showVersion();
+    await loadSeasons();
+  }
+
+  async function loadSeasons() {
+    seasons = [];
+    seasonOf.clear();
+    try {
+      seasons = JSON.parse(await fetchText('tlumaczenie/SEZONY.json')).sezony || [];
+    } catch { /* bez pliku edytor działa jak dotąd, tylko bez filtra sezonów */ }
+    for (const { nazwa, nowe, zmienione } of seasons) {
+      for (const [typ, keys] of [['nowe', nowe], ['zmienione', zmienione]]) {
+        for (const key of keys) {
+          if (!seasonOf.has(key)) seasonOf.set(key, []);
+          seasonOf.get(key).push({ nazwa, typ });
+        }
+      }
+    }
+    renderSeasonSelect();
+  }
+
+  function seasonOptions() {
+    const options = [['', 'Sezon: wszystkie']];
+    for (const { nazwa } of [...seasons].reverse()) {
+      options.push(['nowe|' + nazwa, nazwa + ' — nowe'], ['zmienione|' + nazwa, nazwa + ' — zmieniony angielski']);
+    }
+    if (seasons.length) options.push(['starsze', 'Starsze niż ' + seasons[0].nazwa]);
+    return options;
+  }
+
+  function inSeason(row, value) {
+    if (!value) return true;
+    const tags = seasonOf.get(row.key) || [];
+    if (value === 'starsze') return !tags.some((tag) => tag.typ === 'nowe');
+    const [typ, nazwa] = value.split('|');
+    return tags.some((tag) => tag.typ === typ && tag.nazwa === nazwa);
+  }
+
+  function renderSeasonSelect() {
+    const select = $('#season'), rows = loaded.get(current)?.rows;
+    select.hidden = !seasons.length;
+    const options = seasonOptions();
+    if (!options.some(([value]) => value === season)) season = '';
+    select.replaceChildren(...options.map(([value, label]) => el('option', {
+      value, selected: value === season,
+      textContent: value && rows ? label + ' (' + rows.filter((row) => inSeason(row, value)).length.toLocaleString('pl') + ')' : label,
+    })));
+    select.classList.toggle('on', !!season);
   }
 
   async function showVersion() {
@@ -188,7 +238,8 @@
       error: (row) => errorsOf(row).length > 0,
       conflict: isConflict,
     };
-    matches = data.rows.filter((row) => tests[filter](row) && (!needle
+    renderSeasonSelect();
+    matches = data.rows.filter((row) => tests[filter](row) && inSeason(row, season) && (!needle
       || row.key.toLocaleLowerCase('pl').includes(needle)
       || row.en.toLocaleLowerCase('pl').includes(needle)
       || valueOf(row).pl.toLocaleLowerCase('pl').includes(needle)));
@@ -304,7 +355,11 @@
     revert.onclick = reset;
 
     card.append(
-      el('div', { className: 'key', textContent: row.key }),
+      el('div', {}, [el('span', { className: 'key', textContent: row.key }),
+        ...(seasonOf.get(row.key) || []).map((tag) => el('span', {
+          className: tag.typ === 'nowe' ? 'badge' : 'badge changed-english',
+          textContent: tag.nazwa + (tag.typ === 'nowe' ? ' · nowy' : ' · zmieniony angielski'),
+        }))]),
       el('div', { className: 'pair' }, [
         el('div', {}, [el('div', { className: 'label', textContent: 'Angielski (oryginał)' }), highlighted(row.en)]),
         el('div', {}, [el('div', { className: 'label', textContent: 'Polski' }), area]),
@@ -405,6 +460,7 @@
   function openSendDialogAgain() { $('#dialog').close(); openSendDialog(); }
 
   $('#send').onclick = openSendDialog;
+  $('#season').onchange = (event) => { season = event.target.value; page = 0; applyFilters(); };
   $('#prev').onclick = () => { page--; renderPage(); scrollTo(0, 0); };
   $('#next').onclick = () => { page++; renderPage(); scrollTo(0, 0); };
   let searchTimer;
