@@ -308,7 +308,7 @@
     const choice = (options) => el('select', {}, options.map(([value, label]) => el('option', { value, textContent: label })));
     const who = choice([['', '—'], ['kobieta', '♀ kobieta'], ['mężczyzna', '♂ mężczyzna'], ['nie wiadomo', '? nie wiadomo']]);
     const form = choice([['', '—'], ['żeńska', 'żeńska (widziałam)'], ['męska', 'męska (widziałem)'], ['bez płci', 'bez płci (udało się)']]);
-    const comment = el('input', { type: 'text', placeholder: 'np. widać w cutscence, że to kobieta' });
+    const comment = el('input', { type: 'text', placeholder: 'np. sprawdzone w grze, screen w pull requeście' });
     const meta = el('div', { className: 'meta', hidden: true }, [
       el('label', {}, ['Kto mówi', who]),
       el('label', {}, ['Jak to pisać', form]),
@@ -483,6 +483,9 @@
         parts.push(el('p', { textContent: 'Nie ma teraz żadnych poprawek gotowych do wysłania.' }));
       } else {
         parts.push(el('p', { textContent: 'Potrzebujesz darmowego konta GitHub. Każda kategoria to osobna wysyłka.' }));
+        if ([...folders.values()].some((files) => [...files.values()].some((changes) => [...changes]
+            .some(([key, change]) => readNotes(change.uw).who !== readNotes(where.get(key).row.uw).who))))
+          parts.push(el('p', { className: 'warning', textContent: '📸 Oznaczasz płeć postaci: przy tworzeniu pull requesta wklej w opisie screena z gry (Ctrl+V), na którym widać tę postać.' }));
       }
       for (const [slug, files] of folders) {
         const list = el('div', { className: 'files' });
