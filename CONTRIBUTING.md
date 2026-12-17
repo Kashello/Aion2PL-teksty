@@ -18,6 +18,7 @@ Checklista questa, podgląd, symulacja rozmowy i notatki są opisane w edytorze,
 - **Nazwy umiejętności (skille) zostaw po angielsku.** Podobnie inne nazwy własne, które w grze są po angielsku.
 - **Dialogi i cutscenki.** Pod tekstem bywa podpowiedź „Mówi: … (kobieta/mężczyzna)" — dobierz rodzaj
   wypowiedzi (np. „powiedziałem" vs „powiedziałam") do płci mówiącej postaci.
+  Płeć każdej postaci jest zapisana raz, w pliku [`postacie/postacie.csv`](postacie/postacie.csv) (kolumna `plec`: `kobieta`, `mężczyzna` albo puste), a wszystkie jej kwestie ją dziedziczą. W pull requeście zmieniaj tam wyłącznie kolumnę `plec`.
 - **Zachowaj znaczniki** z oryginału: `{0}`, `<b>`, `%s`, znaki nowej linii itp. — przenieś je bez zmian.
 
 ## Częste pytania

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aion2PL by Kashello — edytor spolszczenia AION 2</title>
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=20261216t">
+  <link rel="stylesheet" href="style.css?v=20261216w">
 </head>
 <body class="home">
   <script>if (location.hash.length > 1) document.body.classList.remove('home');</script>
@@ -103,6 +103,26 @@
     <form method="dialog"><button>Zamknij</button></form>
   </dialog>
 
+  <dialog id="cast">
+    <h2>👥 Postacie i ich płeć</h2>
+    <p>Płeć ustawiasz <b>raz na postać</b>, a dostają ją wszystkie jej kwestie w całej grze. Nie klikasz jej przy każdym tekście.
+      Płeć sprawdzamy w grze: jeśli nie jesteś pewien, zostaw <b>?</b>.</p>
+    <div class="cast-tools">
+      <input id="cast-search" type="search" placeholder="Szukaj postaci…">
+      <select id="cast-mode" aria-label="Pokaż postacie">
+        <option value="">Wszystkie postacie</option>
+        <option value="unknown">Bez ustalonej płci</option>
+        <option value="mine">Moje zmiany</option>
+      </select>
+      <small id="cast-count"></small>
+    </div>
+    <div id="cast-list"></div>
+    <div class="cast-foot">
+      <button id="cast-send" class="primary" disabled>Wyślij płeć postaci</button>
+      <button id="cast-close">Zamknij</button>
+    </div>
+  </dialog>
+
   <dialog id="guide">
     <h2>Instrukcja tłumaczenia</h2>
 
@@ -130,6 +150,15 @@
       <li><b>👁 Podgląd questa</b> pokazuje cały quest na jednym ekranie: tytuł, kroki, cele, dziennik.</li>
       <li><b>💬 Symulacja rozmowy</b> (w Dialogach) pokazuje scenkę kwestia po kwestii. Sprawdź, czy rozmowa się klei.</li>
       <li>Oba podglądy pokazują już Twoje poprawki, mają przełącznik na angielski i przycisk <b>✏ Edytuj</b> przy każdym tekście. Poprawiasz w tym samym okienku i klikasz <b>Zapisz</b>.</li>
+    </ul>
+
+    <h3>Kto mówi i jaką ma płeć</h3>
+    <ul>
+      <li>Nad każdą scenką jest pasek <b>Mówią</b>, a nad questem <b>Wspomniane w tekście</b>, z postaciami i przyciskami <b>♀ ♂ ?</b>. Klikasz raz, a płeć dostają wszystkie kwestie tej postaci.
+          W questach nie ma pola „kto zleca”, więc są tam tylko postacie, których imię pada w tekście.</li>
+      <li><b>👥 Postacie</b> (na górze i na starcie) to cała lista: ile kwestii ma każda postać, kto jest jeszcze bez płci, i skok do jej kwestii w Dialogach.</li>
+      <li>Płeć postaci jest <b>wspólna dla wszystkich</b> i trafia do Kashello razem z poprawkami, w osobnej wysyłce. Do czasu przyjęcia widzisz ją u siebie jako swoją zmianę.</li>
+      <li><b>Płeć i forma</b> przy pojedynczym tekście zostaje na wyjątki, np. gdy ta jedna kwestia jest inna niż reszta.</li>
     </ul>
 
     <h3>Co widzą inni, a co tylko Ty</h3>
@@ -207,7 +236,8 @@
     <form method="dialog"><button>Zamknij</button></form>
   </dialog>
 
-  <script src="csv-core.js?v=20261216t"></script>
-  <script src="app.js?v=20261216t"></script>
+  <script src="csv-core.js?v=20261216w"></script>
+  <script src="roster-core.js?v=20261216w"></script>
+  <script src="app.js?v=20261216w"></script>
 </body>
 </html>

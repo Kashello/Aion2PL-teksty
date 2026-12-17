@@ -348,3 +348,29 @@ body.guide-read .guide-first .read { display: flex; }
 body.guide-read .guide-first { color: var(--ok); background: var(--panel); border-color: var(--line); padding: 9px 16px; }
 body.guide-read .guide-first b { font-size: 14px; }
 body.guide-read .guide-icon { font-size: 22px; }
+
+/* Postacie: przyciski płci przy scenkach, questach i w oknie „Postacie”. */
+.cast-bar { flex-basis: 100%; display: flex; gap: 8px 10px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+.cast-label { color: var(--muted); }
+.cast-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 3px 2px 11px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); }
+.cast-chip.f { border-color: #e58bb4; } .cast-chip.m { border-color: #6fa8e8; } .cast-chip.u { border-color: var(--warn); }
+.cast-chip.mine { box-shadow: 0 0 0 2px rgb(232 194 106 / .5); }
+.cast-chip .cast-name { font-weight: 600; margin-right: 4px; }
+.cast-chip small { color: var(--muted); padding-right: 8px; }
+.cast-chip button { min-width: 30px; padding: 1px 8px; border-radius: 99px; font-size: 14px; }
+.cast-chip button.on { color: var(--accent-text); background: var(--accent); border-color: var(--accent); }
+.cast-chip.f button.on { background: #e58bb4; border-color: #e58bb4; }
+.cast-chip.m button.on { background: #6fa8e8; border-color: #6fa8e8; }
+#cast { width: min(780px, 94vw); }
+.cast-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.cast-tools input { flex: 1 1 200px; }
+.cast-tools small { color: var(--muted); }
+#cast-list { max-height: 52vh; overflow-y: auto; display: grid; gap: 6px; padding-right: 4px; }
+.cast-row { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+.cast-who { flex: 1 1 170px; min-width: 0; }
+.cast-who small { display: block; color: var(--muted); overflow-wrap: anywhere; }
+.cast-lines { font-size: 12px; padding: 3px 10px; border-radius: 99px; }
+.cast-foot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+#preview .cast-bar { margin: 0 0 10px; }
+.cast-row .cast-name { display: none; }
+.cast-row .cast-chip { padding-left: 3px; }

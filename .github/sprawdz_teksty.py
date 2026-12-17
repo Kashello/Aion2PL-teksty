@@ -17,6 +17,42 @@ HEADERS = ('klucz', 'angielski', 'polski', 'uwagi')
 PREFIX = 'tlumaczenie/'
 
 
+class RosterFile:
+    """Wspólna lista postaci: wolno zmieniać tylko kolumnę „plec”, nazw, aliasów i wierszy nie."""
+    PATH = 'postacie/postacie.csv'
+    HEADERS = ('postac', 'plec', 'aliasy', 'uwagi')
+    GENDERS = ('kobieta', 'mężczyzna', '')
+
+    def __init__(self, base):
+        self.base = base
+
+    def changed(self):
+        out = _run('git', 'diff', '--name-only', '--diff-filter=d', f'{self.base}...HEAD', '--', self.PATH)
+        return out.returncode == 0 and bool(out.stdout.strip())
+
+    def check(self):
+        before = _run('git', 'show', f'{self.base}:{self.PATH}')
+        if before.returncode != 0:
+            return [f'{self.PATH}: nie można odczytać wersji bazowej.']
+        old = list(csv.reader(io.StringIO(before.stdout.lstrip('\ufeff'))))
+        new = list(csv.reader(io.StringIO(open(self.PATH, encoding='utf-8-sig').read())))
+        errors = []
+        if tuple(c.strip() for c in (new[0] if new else ())) != self.HEADERS:
+            errors.append(f'{self.PATH}: nagłówek ma być dokładnie: {",".join(self.HEADERS)}')
+        if len(old) != len(new):
+            return errors + [f'{self.PATH}: zmieniono liczbę wierszy ({len(old)} → {len(new)}). Nie dodawaj ani nie usuwaj postaci.']
+        for number, (a, b) in enumerate(zip(old[1:], new[1:]), start=2):
+            if len(b) != len(self.HEADERS):
+                errors.append(f'{self.PATH}, wiersz {number}: ma być {len(self.HEADERS)} kolumn.')
+                continue
+            for column in (0, 2, 3):
+                if a[column] != b[column]:
+                    errors.append(f'{self.PATH}, wiersz {number}: zmieniona kolumna „{self.HEADERS[column]}”. Zmieniaj tylko „plec”.')
+            if b[1] not in self.GENDERS:
+                errors.append(f'{self.PATH}, wiersz {number}: płeć „{b[1]}” jest niedozwolona. Dozwolone: kobieta, mężczyzna albo puste.')
+        return errors
+
+
 def _run(*args):
     return subprocess.run(args, capture_output=True, text=True)
 
@@ -95,20 +131,24 @@ def resolve_base():
 def main():
     base = resolve_base()
     files = changed_csv_files(base)
-    if not files:
-        print('Brak zmian w plikach CSV z tłumaczeniami — nic do sprawdzenia.')
+    roster = RosterFile(base)
+    roster_changed = roster.changed()
+    if not files and not roster_changed:
+        print('Brak zmian w plikach CSV z tłumaczeniami ani w liście postaci — nic do sprawdzenia.')
         return 0
     all_errors = []
     for path in files:
         all_errors += check_file(base, path)
+    if roster_changed:
+        all_errors += roster.check()
     if all_errors:
-        print('❌ Znaleziono niedozwolone zmiany w kolumnach „klucz" lub „angielski":\n')
+        print('❌ Znaleziono niedozwolone zmiany:\n')
         for message in all_errors:
             print('  • ' + message)
-        print('\nTłumacz wyłącznie kolumnę „polski" (i ewentualnie „uwagi"). '
-              'Kolumny „klucz" i „angielski" zostaw bez zmian.')
+        print('\nW tłumaczeniach zmieniaj wyłącznie kolumnę „polski" (i ewentualnie „uwagi"), '
+              'a na liście postaci wyłącznie kolumnę „plec". Reszta ma zostać bez zmian.')
         return 1
-    print(f'✅ OK — sprawdzono {len(files)} plik(ów), kolumny „klucz" i „angielski" nietknięte.')
+    print(f'✅ OK — sprawdzono {len(files)} plik(ów) z tłumaczeniami' + (' i listę postaci' if roster_changed else '') + '.')
     return 0
 
 

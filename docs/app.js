@@ -6,12 +6,15 @@
   const REPO = 'Kashello/Aion2PL-teksty';
   const BRANCH = 'main';
   const PER_PAGE = 50;
+  const PER_SEND = 300; // tyle poprawek naraz przyjmuje pośrednik (LIMITS.changes w edytor-serwer/server.js)
   // Pośrednik, który otwiera pull request za tłumacza. Gdy nie odpowiada, zostaje wysyłka ręczna.
   const SENDER = 'https://aion2pl.bieda.it';
   const CATEGORIES = {
     'questy': 'Questy', 'dialogi-cutscenki': 'Dialogi', 'interfejs': 'Interfejs', 'skille': 'Skille',
     'przedmioty': 'Przedmioty', 'komunikaty': 'Komunikaty', 'pozostale': 'Pozostałe',
   };
+
+  const { Gender, Roster } = RosterCore;
 
   // Kolumna „uwagi”: podpowiedź programu („Mówi: …”), a po „ || ” to, co dopisali tłumacze.
   const SEPARATOR = ' || ';
@@ -33,11 +36,23 @@
     const parts = [who && '[mówi: ' + who + ']', form && '[forma: ' + form + ']', comment].filter(Boolean);
     return parts.length ? auto + SEPARATOR + parts.join(' ') : auto;
   }
-  function inGender(uw, value) {
+  // Płeć mówiącego: najpierw to, co tłumacz ustawił dla tej jednej kwestii, potem płeć postaci
+  // (wspólna lista na GitHubie i moje zmiany), na końcu to, co program zgadł do uwag.
+  function speakerGender(name, known) {
+    const fromCast = cast.genderOf(name);
+    return fromCast !== Gender.of('') ? fromCast : Gender.of(known) || fromCast;
+  }
+  function genderOfRow(row) {
+    const notes = readNotes(valueOf(row).uw), own = Gender.of(notes.who);
+    if (own && own.id) return own;
+    const speaker = speakerOf(row);
+    return speaker === NOBODY ? Gender.of('') : speakerGender(speaker, notes.known);
+  }
+  function inGender(row, value) {
     if (!value) return true;
-    const notes = readNotes(uw), gender = notes.who || notes.known;
-    if (value === 'nieznana') return !!notes.name && gender !== 'kobieta' && gender !== 'mężczyzna';
-    return gender === value;
+    const found = genderOfRow(row);
+    if (value === 'nieznana') return speakerOf(row) !== NOBODY && !found.id;
+    return found.filter === value;
   }
   let gender = '';
 
@@ -55,9 +70,64 @@
   const statuses = loadStore('aion2pl.status'); // klucz -> 'review' | 'done'
   const notes = loadStore('aion2pl.notes');     // „kategoria|quest” -> prywatna notatka, nigdzie nie wysyłana
   const seen = loadStore('aion2pl.seen');       // „kategoria|quest” -> podgląd już otwierany
+  // Postacie i ich płeć: wspólna lista z GitHuba (postacie/postacie.csv) plus moje niewysłane zmiany.
+  // Zmiana płci postaci obejmuje wszystkie jej kwestie, a nie jeden tekst.
+  class Cast {
+    roster = new Roster('');
+    text = '';
+    available = false;
+    mine = loadStore('aion2pl.chars'); // nazwa -> {plec, base, sent?: {pr, at, plec}}
+    pattern = null;
+    load(text) {
+      const roster = new Roster(text);
+      if (!roster.size) return;
+      Object.assign(this, { roster, text, available: true, pattern: null });
+      // Zmiana, która jest już na GitHubie, albo dotyczy postaci spoza listy, przestaje być „moja”.
+      for (const [name, entry] of Object.entries(this.mine)) {
+        const now = roster.has(name) ? roster.genderOf(name).id : null;
+        if (now === null || entry.plec === now) delete this.mine[name]; else entry.base = now;
+      }
+    }
+    canonical(name) { return this.roster.canonical(name); }
+    has(name) { return this.roster.has(this.canonical(name)); }
+    genderOf(name) {
+      const canon = this.canonical(name), entry = this.mine[canon];
+      return (entry ? Gender.of(entry.plec) : this.roster.genderOf(canon)) || Gender.of('');
+    }
+    isMine(name) { return !!this.mine[this.canonical(name)]; }
+    set(name, gender) {
+      const canon = this.canonical(name);
+      if (!this.roster.has(canon)) return;
+      const base = this.roster.genderOf(canon).id;
+      if (gender.id === base) delete this.mine[canon]; else this.mine[canon] = { plec: gender.id, base };
+    }
+    isWaiting(entry) { return !!entry.sent && entry.sent.plec === entry.plec; }
+    pending() {
+      return Object.entries(this.mine).filter(([, entry]) => !this.isWaiting(entry))
+        .map(([name, entry]) => ({ name, plec: entry.plec, base: entry.base }));
+    }
+    markSent(items, pr) {
+      for (const { name, plec } of items) if (this.mine[name]) this.mine[name].sent = { pr, at: Date.now(), plec };
+    }
+    names() { return this.roster.names(); }
+    // Znane postacie wspomniane w tekście (nazwa albo alias), w kolejności pierwszego wystąpienia.
+    mentioned(text) {
+      if (!this.pattern) {
+        const words = this.roster.searchWords()
+          .sort((a, b) => b.length - a.length).map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        this.pattern = words.length ? new RegExp('(?<![\\p{L}\\p{N}_])(?:' + words.join('|') + ')(?![\\p{L}\\p{N}_])', 'gu') : /$^/g;
+      }
+      const found = new Set();
+      for (const match of text.matchAll(this.pattern)) found.add(this.canonical(match[0]));
+      return [...found];
+    }
+  }
+  const cast = new Cast();
+
   let storageFailed = false;
   function persist() {
     try {
+      localStorage.setItem('aion2pl.chars', JSON.stringify(cast.mine));
       localStorage.setItem('aion2pl.edits', JSON.stringify(edits));
       localStorage.setItem('aion2pl.status', JSON.stringify(statuses));
       localStorage.setItem('aion2pl.notes', JSON.stringify(notes));
@@ -113,6 +183,13 @@
     loaded.clear();
     showVersion();
     await loadSeasons();
+    await loadCast();
+  }
+
+  async function loadCast() {
+    try { cast.load(await fetchText('postacie/postacie.csv')); } catch { /* bez listy edytor działa jak dotąd, tylko bez postaci */ }
+    persist();
+    updateCounters();
   }
 
   async function loadSeasons() {
@@ -234,7 +311,7 @@
 
   let checking = false;
   async function checkSent() {
-    const numbers = [...new Set(Object.values(edits).filter((edit) => edit.sent).map((edit) => String(edit.sent.pr)))];
+    const numbers = [...new Set([...Object.values(edits), ...Object.values(cast.mine)].filter((edit) => edit.sent).map((edit) => String(edit.sent.pr)))];
     if (!numbers.length || checking) return;
     checking = true;
     const states = {};
@@ -264,6 +341,14 @@
         state === 'merged' ? merged++ : closed++;
       } else delete edit.sent; // poprawiona jeszcze raz po wysłaniu: zostaje jako zwykła zmiana
     }
+    for (const [name, entry] of Object.entries(cast.mine)) {
+      const state = entry.sent && states[entry.sent.pr];
+      if (state !== 'merged' && state !== 'closed') continue;
+      if (cast.isWaiting(entry)) {
+        delete cast.mine[name];
+        state === 'merged' ? merged++ : closed++;
+      } else delete entry.sent; // zmieniona jeszcze raz po wysłaniu: zostaje jako zwykła zmiana
+    }
     persist();
     updateCounters();
     if (!merged && !closed && !other) return;
@@ -291,7 +376,7 @@
   const isConflictEdit = (edit, row) => edit.en !== row.en || edit.base.pl !== row.pl || edit.base.uw !== row.uw;
 
   function updateCounters() {
-    const count = Object.values(edits).filter((edit) => !isWaiting(edit)).length;
+    const count = Object.values(edits).filter((edit) => !isWaiting(edit)).length + (cast.available ? cast.pending().length : 0);
     const button = $('#send');
     button.disabled = !count || !snapshot;
     button.textContent = count ? 'Wyślij poprawki (' + count + ')' : 'Wyślij poprawki';
@@ -314,6 +399,11 @@
         button.onclick = () => go(slug);
         return button;
       }));
+    if (cast.available) {
+      const people = el('button', { textContent: '👥 Postacie', title: 'Kto mówi i jaką ma płeć' });
+      people.onclick = () => castPanel.open();
+      $('#categories').append(people);
+    }
   }
 
   // Strona startowa to adres bez „#kategoria”. Przejścia trafiają do historii, więc działa „wstecz”.
@@ -341,6 +431,13 @@
       tile.onclick = () => go(slug);
       return tile;
     }));
+    if (cast.available) {
+      const people = el('button', { type: 'button', className: 'tile' }, [
+        el('span', { className: 'tile-icon', textContent: '👥' }), el('b', { textContent: 'Postacie' }), el('small', { textContent: 'Kto mówi i jaką ma płeć' }),
+      ]);
+      people.onclick = () => castPanel.open();
+      $('#tiles').append(people);
+    }
   }
   addEventListener('popstate', () => {
     if (!snapshot || $('#preview[open]')) return;
@@ -397,7 +494,7 @@
     POTION: 'Mikstury', EQUIP: 'Wyposażenie', MISC: 'Różne', KEY: 'Klucze', JELLY: 'Galaretki',
   };
   // Rodzaj grupy tekstów. Lista, checklista, podgląd i przeskakiwanie pytają obiekt, a nie sprawdzają typu,
-  // więc nowy rodzaj to nowa klasa plus reguła w placeOf().
+  // więc nowy rodzaj to nowa klasa plus reguła w PLACE_RULES.
   class Group {
     icon = '📦';
     whole = 'Cała grupa';
@@ -408,6 +505,8 @@
     jump = ['Poprzednia', 'Następna'];
     conversation = false; // podgląd jako dymki rozmowy, odsłaniane po jednym
     showId = true;
+    castLabel = 'Postacie';
+    speakers() { return []; } // kto mówi albo jest wspomniany; domyślnie nikt
     previewTitle(place) { return this.preview + ' · ' + (place.name || place.id); }
     lineClass() { return 'q-text'; }
     linePrefix() { return ''; }
@@ -420,6 +519,8 @@
     preview = '👁 Podgląd questa';
     showAll = 'Pokaż całego questa';
     jump = ['Poprzedni quest', 'Następny quest'];
+    castLabel = 'Wspomniane w tekście';
+    speakers(rows) { return cast.mentioned(rows.map((row) => row.en).join('\n')); } // questy nie mają pola „kto zleca”
     previewTitle(place) { return this.preview + ' · ' + place.id; }
     lineClass(place) { return place.order[0] === 0 ? 'q-title' : place.order[0] !== 2 ? 'q-text' : place.order[2] ? 'q-objective' : 'q-step'; }
     linePrefix(place) { return this.lineClass(place) === 'q-objective' ? '◇ ' : ''; }
@@ -432,6 +533,8 @@
     showAll = 'Pokaż całą cutscenkę';
     jump = ['Poprzednia scenka', 'Następna scenka'];
     conversation = true;
+    castLabel = 'Mówią';
+    speakers(rows) { return [...new Set(rows.map(speakerOf))].filter((name) => name !== NOBODY); }
     previewTitle(place) { return this.preview + ' · ' + place.id; }
   }
   class Skill extends Group {
@@ -454,36 +557,75 @@
   const QUEST = new Quest(), SCENE = new Scene(), SKILL = new Skill(), PACKS = new Map();
   const packKind = (icon) => PACKS.get(icon) || PACKS.set(icon, new Pack(icon)).get(icon);
 
+  // Rozpoznawanie kluczy: każda reguła ma swój wzorzec i sama buduje miejsce tekstu w grupie.
+  // Nowy rodzaj tekstu to nowa podklasa PlaceRule dopisana do PLACE_RULES; placeOf() się nie zmienia.
+  class PlaceRule {
+    pattern = /$^/;
+    place(key) {
+      const match = this.pattern.exec(key);
+      return match ? this.build(match) : null;
+    }
+    build() { return null; }
+  }
+  class QuestRule extends PlaceRule {
+    pattern = /^QuestString_(?:STR_([A-Z]+\d+)|(TestQuest_.+?_\d+))_(.+)$/;
+    step = /^step(\d+)(?:_obj_(\d+))?$/;
+    build(match) {
+      const id = match[1] || match[2];
+      return { id, kind: QUEST, test: !match[1], search: '_' + id + '_', ...this.part(match[3]) };
+    }
+    part(part) {
+      const step = this.step.exec(part);
+      if (step) return { order: [2, +step[1], +(step[2] || 0)], label: 'Krok ' + step[1] + (step[2] ? ' · cel ' + step[2] : '') };
+      const [order, label] = QUEST_PARTS[part] || [9, part];
+      return { order: [order], label };
+    }
+  }
+  class SceneRule extends PlaceRule {
+    pattern = /^CutsceneSubtitle_([A-Z]+\d+)_(.+?)_(\d+)_cv_text$/;
+    build(match) {
+      return { id: match[1], kind: SCENE, name: 'Cutscenka', search: '_' + match[1] + '_', order: [+match[3]], label: match[3] + ' · ' + match[2].replace(/_\d+$/, '') };
+    }
+  }
+  class PlayerSkillRule extends PlaceRule {
+    pattern = /^SkillString_STR_SKILL_PC_([A-Z]+)_(\d{4})(\d{4})_(.+)$/;
+    build(match) {
+      const [order, label] = SKILL_PARTS[match[4]] || [9, match[4]];
+      return { id: match[1] + ' ' + match[2], kind: SKILL, name: (CLASSES[match[1]] || match[1]) + ' · skill ' + match[2],
+               search: 'SKILL_PC_' + match[1] + '_' + match[2], order: [+match[3], order], label: label + ' · ' + match[3] };
+    }
+  }
+  // Reguły paczek: teksty zbierane w duże paczki po PACK sztuk (big), każda z własną ikoną.
+  class EffectRule extends PlaceRule {
+    pattern = /^SkillAbnormalString_SkillAbnormalString_(?:.*_)?(\d+)_desc_(summary|effect)$/;
+    parts = { summary: [0, 'Opis efektu'], effect: [1, 'Wartości efektu'] };
+    build(match) {
+      const [order, label] = this.parts[match[2]];
+      return { id: 'ZZZ1 efekty', kind: packKind('✨'), name: 'Efekty: buffy i debuffy', big: true, order: [+match[1], order], label: label + ' · ' + match[1] };
+    }
+  }
+  class OtherSkillRule extends PlaceRule {
+    pattern = /^SkillString_(?:SkillString|STR_SKILL)_(.+?)_(\d+)_(skill_desc_effect|skill_spec_effect|specialized_skill_desc)$/;
+    build(match) {
+      const [order, label] = SKILL_PARTS[match[3]], kind = match[1];
+      return { id: 'ZZZ2 ' + kind, kind: packKind('⚔'), name: SKILL_KINDS[kind] || 'Skille: ' + kind.replace(/_/g, ' '), big: true,
+               order: [+match[2], order], label: label + ' · ' + match[2] };
+    }
+  }
+  class ItemRule extends PlaceRule {
+    pattern = /^String_STR_ITEM_([A-Za-z]+)_/;
+    build(match) {
+      const kind = match[1].toUpperCase();
+      return { id: kind, kind: packKind('🎒'), name: ITEM_KINDS[kind] || 'Przedmioty: ' + kind, big: true, order: [], label: 'Opis' };
+    }
+  }
+  // Kolejność ma znaczenie: pierwsza pasująca reguła wygrywa (skille graczy przed pozostałymi skillami).
+  const PLACE_RULES = [new QuestRule(), new SceneRule(), new PlayerSkillRule(), new EffectRule(), new OtherSkillRule(), new ItemRule()];
+
   const places = new Map(); // klucz -> {kind, id, order, label, ...} albo null
   function placeOf(key) {
-    if (places.has(key)) return places.get(key);
-    let place = null, match;
-    if ((match = /^QuestString_(?:STR_([A-Z]+\d+)|(TestQuest_.+?_\d+))_(.+)$/.exec(key))) {
-      const part = match[3], step = /^step(\d+)(?:_obj_(\d+))?$/.exec(part);
-      place = { id: match[1] || match[2], kind: QUEST, test: !match[1], search: '_' + (match[1] || match[2]) + '_' };
-      if (step) Object.assign(place, { order: [2, +step[1], +(step[2] || 0)], label: 'Krok ' + step[1] + (step[2] ? ' · cel ' + step[2] : '') });
-      else if (QUEST_PARTS[part]) Object.assign(place, { order: [QUEST_PARTS[part][0]], label: QUEST_PARTS[part][1] });
-      else Object.assign(place, { order: [9], label: part });
-    } else if ((match = /^CutsceneSubtitle_([A-Z]+\d+)_(.+?)_(\d+)_cv_text$/.exec(key))) {
-      place = { id: match[1], kind: SCENE, name: 'Cutscenka', search: '_' + match[1] + '_', order: [+match[3]], label: match[3] + ' · ' + match[2].replace(/_\d+$/, '') };
-    } else if ((match = /^SkillString_STR_SKILL_PC_([A-Z]+)_(\d{4})(\d{4})_(.+)$/.exec(key))) {
-      const part = SKILL_PARTS[match[4]] || [9, match[4]];
-      place = { id: match[1] + ' ' + match[2], kind: SKILL, name: (CLASSES[match[1]] || match[1]) + ' · skill ' + match[2],
-                search: 'SKILL_PC_' + match[1] + '_' + match[2], order: [+match[3], part[0]], label: part[1] + ' · ' + match[3] };
-    } else if ((match = /^SkillAbnormalString_SkillAbnormalString_(?:.*_)?(\d+)_desc_(summary|effect)$/.exec(key))) {
-      const summary = match[2] === 'summary';
-      place = { id: 'ZZZ1 efekty', kind: packKind('✨'), name: 'Efekty: buffy i debuffy', big: true,
-                order: [+match[1], summary ? 0 : 1], label: (summary ? 'Opis efektu' : 'Wartości efektu') + ' · ' + match[1] };
-    } else if ((match = /^SkillString_(?:SkillString|STR_SKILL)_(.+?)_(\d+)_(skill_desc_effect|skill_spec_effect|specialized_skill_desc)$/.exec(key))) {
-      const part = SKILL_PARTS[match[3]], kind = match[1];
-      place = { id: 'ZZZ2 ' + kind, kind: packKind('⚔'), name: SKILL_KINDS[kind] || 'Skille: ' + kind.replace(/_/g, ' '), big: true,
-                order: [+match[2], part[0]], label: part[1] + ' · ' + match[2] };
-    } else if ((match = /^String_STR_ITEM_([A-Za-z]+)_/.exec(key))) {
-      const kind = match[1].toUpperCase();
-      place = { id: kind, kind: packKind('🎒'), name: ITEM_KINDS[kind] || 'Przedmioty: ' + kind, big: true, order: [], label: 'Opis' };
-    }
-    places.set(key, place);
-    return place;
+    if (!places.has(key)) places.set(key, PLACE_RULES.reduce((place, rule) => place || rule.place(key), null));
+    return places.get(key);
   }
   // Teksty, które nie składają się w questa, scenkę ani skilla, idą w paczki po 25,
   // żeby w każdej kategorii działało to samo: checklista, podgląd, notatka, przeskakiwanie.
@@ -621,7 +763,8 @@
           openPreview(place, ordered);
         };
         show();
-        head.append(preview, list);
+        const names = place.kind.speakers(rows);
+        head.append(preview, ...(names.length ? [castBar(place.kind.castLabel, names)] : []), list);
       }
       head.append(box);
     }
@@ -640,6 +783,113 @@
     return head;
   }
 
+  // Jedna postać z przyciskami płci. Zmiana dotyczy wszystkich jej kwestii.
+  class CastChip {
+    constructor(name, onChange) {
+      this.name = name;
+      this.onChange = onChange;
+      this.node = el('span');
+      this.draw();
+    }
+    draw() {
+      const { name } = this, now = cast.genderOf(name);
+      this.node.className = 'cast-chip ' + now.kind + (cast.isMine(name) ? ' mine' : '');
+      this.node.title = cast.isMine(name) ? 'Twoja zmiana, jeszcze niewysłana' : '';
+      const buttons = cast.has(name) ? Gender.all.map((gender) => {
+        const button = el('button', { type: 'button', textContent: gender.sign, className: gender === now ? 'on' : '',
+                                      title: gender === now ? 'Teraz: ' + gender.label : 'Ustaw: ' + gender.label });
+        button.setAttribute('aria-pressed', String(gender === now));
+        button.onclick = () => {
+          const target = gender === now ? Gender.of('') : gender;
+          if (target === now) return;
+          cast.set(name, target);
+          this.draw();
+          this.onChange();
+        };
+        return button;
+      }) : [el('small', { textContent: 'nie ma na liście', title: 'Tej postaci nie ma jeszcze na wspólnej liście' })];
+      this.node.replaceChildren(el('span', { className: 'cast-name', textContent: name }), ...buttons);
+    }
+  }
+  function castBar(label, names, onChange = castChanged) {
+    return el('div', { className: 'cast-bar' }, [el('span', { className: 'cast-label', textContent: label + ':' }),
+      ...names.map((name) => new CastChip(name, onChange).node)]);
+  }
+  // Po zmianie płci odświeża się wszystko, co ją pokazuje: lista, filtry, liczniki i otwarty panel.
+  function castChanged() {
+    persist();
+    updateCounters();
+    castPanel.draw();
+    if (!snapshot || !current || atHome()) return;
+    if (gender) { applyFilters(); return; }
+    const y = scrollY;
+    renderPage();
+    scrollTo(0, y);
+  }
+  async function showCharacterLines(name) {
+    castPanel.dialog.close();
+    history.pushState(null, '', '#dialogi-cutscenki');
+    await openCategory('dialogi-cutscenki');
+    klass = name;
+    page = 0;
+    applyFilters();
+    scrollTo(0, 0);
+  }
+
+  // Okno „Postacie”: wszystkie postacie z liczbą kwestii i płcią do ustawienia jednym kliknięciem.
+  class CastPanel {
+    constructor() {
+      this.dialog = $('#cast');
+      this.counts = new Map();
+      this.filtered = '';
+      $('#cast-search').oninput = () => this.draw();
+      $('#cast-mode').onchange = () => this.draw();
+      $('#cast-close').onclick = () => this.dialog.close();
+      $('#cast-send').onclick = () => { this.dialog.close(); openSendDialog(); };
+    }
+    async open() {
+      this.dialog.showModal();
+      $('#cast-list').replaceChildren(el('p', { textContent: 'Liczę kwestie…' }));
+      try {
+        const rows = (await loadCategory('dialogi-cutscenki')).rows;
+        this.counts = new Map();
+        for (const row of rows) {
+          const name = speakerOf(row);
+          if (name !== NOBODY) this.counts.set(name, (this.counts.get(name) || 0) + 1);
+        }
+      } catch { /* bez liczników lista nadal działa */ }
+      this.draw();
+    }
+    draw() {
+      if (!this.dialog.open) return;
+      const needle = $('#cast-search').value.trim().toLocaleLowerCase('pl'), mode = $('#cast-mode').value;
+      const list = $('#cast-list'), top = list.scrollTop;
+      const names = cast.names().filter((name) => {
+        const entry = cast.roster.characters.get(name);
+        if (needle && ![name, ...entry.aliases].some((word) => word.toLocaleLowerCase('pl').includes(needle))) return false;
+        if (mode === 'unknown') return !cast.genderOf(name).id;
+        return mode === 'mine' ? cast.isMine(name) : true;
+      }).sort((a, b) => (this.counts.get(b) || 0) - (this.counts.get(a) || 0) || collator.compare(a, b));
+      list.replaceChildren(...names.map((name) => {
+        const aliases = cast.roster.characters.get(name).aliases, lines = this.counts.get(name) || 0;
+        const show = el('button', { type: 'button', className: 'cast-lines', textContent: lines.toLocaleString('pl') + ' kwestii', disabled: !lines,
+                                    title: 'Pokaż kwestie tej postaci w Dialogach' });
+        show.onclick = () => showCharacterLines(name);
+        return el('div', { className: 'cast-row' }, [
+          el('div', { className: 'cast-who' }, [el('b', { textContent: name }), ...(aliases.length ? [el('small', { textContent: 'też: ' + aliases.join(', ') })] : [])]),
+          show, new CastChip(name, castChanged).node,
+        ]);
+      }));
+      list.scrollTop = top;
+      if (!names.length) list.replaceChildren(el('p', { textContent: 'Nie ma takich postaci.' }));
+      const pending = cast.pending().length;
+      $('#cast-count').textContent = 'Postaci: ' + names.length + ' z ' + cast.names().length;
+      $('#cast-send').disabled = !pending;
+      $('#cast-send').textContent = pending ? 'Wyślij płeć postaci (' + pending + ')' : 'Wyślij płeć postaci';
+    }
+  }
+  const castPanel = new CastPanel();
+
   // Skille można zawęzić do jednej klasy postaci.
   let klass = '';
   // Tworzony tutaj, a nie w index.html: przeglądarka może mieć w pamięci starszy HTML.
@@ -656,51 +906,74 @@
   const NOBODY = '?';
   function speakerOf(row) {
     const name = readNotes(row.uw).name;
-    if (name) return name;
+    if (name) return cast.canonical(name);
     const match = /^CutsceneSubtitle_[A-Z]+\d+_(.+?)_\d+_cv_text$/.exec(row.key);
-    return match ? match[1].replace(/_\d+$/, '') : NOBODY;
+    return match ? cast.canonical(match[1].replace(/_\d+$/, '')) : NOBODY;
   }
-  const inClass = (row) => !klass || (current === 'skille' ? classOf(row.key) : speakerOf(row)) === klass;
-  function renderSpeakers(box) {
-    const counts = new Map();
-    for (const row of loaded.get(current).rows) counts.set(speakerOf(row), (counts.get(speakerOf(row)) || 0) + 1);
-    const named = [...counts].filter(([name]) => name !== NOBODY).sort((a, b) => b[1] - a[1]);
-    const pick = (id) => { klass = id; page = 0; applyFilters(); };
-    const chip = (id, text) => {
-      const button = el('button', { textContent: text, className: id === klass ? 'on' : '' });
-      button.onclick = () => pick(id);
-      return button;
-    };
-    const top = named.slice(0, 12), rest = named.slice(12).sort((a, b) => a[0].localeCompare(b[0], 'pl'));
-    const label = ([name, count]) => name + ' (' + count.toLocaleString('pl') + ')';
-    const nodes = [chip('', 'Wszystkie postacie'), ...top.map((entry) => chip(entry[0], '💬 ' + label(entry)))];
-    if (rest.length) {
-      const inRest = rest.some(([name]) => name === klass);
-      const select = el('select', { className: inRest ? 'on' : '' }, [
-        el('option', { value: '', textContent: 'Więcej postaci (' + rest.length + ')…' }),
-        ...rest.map((entry) => el('option', { value: entry[0], textContent: label(entry), selected: entry[0] === klass })),
-      ]);
-      select.onchange = () => pick(select.value);
-      nodes.push(select);
+  // Pasek zawężania pod kategorią. Kategoria ma swój obiekt filtra, a reszta programu pyta go
+  // tylko o keyOf() i render(); kategoria bez filtra dostaje NoFilter, który niczego nie pokazuje.
+  class NoFilter {
+    shown = false;
+    keyOf() { return ''; }
+    render() {}
+  }
+  class RowFilter extends NoFilter {
+    shown = true;
+    count(rows) {
+      const counts = new Map();
+      for (const row of rows) { const id = this.keyOf(row); counts.set(id, (counts.get(id) || 0) + 1); }
+      return counts;
     }
-    if (counts.has(NOBODY)) nodes.push(chip(NOBODY, 'Nie wiadomo, kto mówi (' + counts.get(NOBODY).toLocaleString('pl') + ')'));
-    box.replaceChildren(...nodes);
-  }
-  function renderClasses() {
-    const box = $('#classes');
-    box.hidden = current !== 'skille' && current !== 'dialogi-cutscenki';
-    if (box.hidden) { klass = ''; return; }
-    if (current === 'dialogi-cutscenki') return renderSpeakers(box);
-    const counts = {};
-    for (const row of loaded.get(current).rows) counts[classOf(row.key)] = (counts[classOf(row.key)] || 0) + 1;
-    const options = [['', 'Wszystkie klasy'],
-      ...Object.entries(CLASSES).map(([id, name]) => [id, id === 'COMMON' ? 'Wspólne' : '⚔ ' + name]),
-      ...Object.entries(CLASS_EXTRA)].filter(([id]) => !id || counts[id]);
-    box.replaceChildren(...options.map(([id, name]) => {
-      const button = el('button', { textContent: id ? name + ' (' + counts[id].toLocaleString('pl') + ')' : name, className: id === klass ? 'on' : '' });
-      button.onclick = () => { klass = id; page = 0; applyFilters(); };
+    pick(id) { klass = id; page = 0; applyFilters(); }
+    chip(id, text) {
+      const button = el('button', { textContent: text, className: id === klass ? 'on' : '' });
+      button.onclick = () => this.pick(id);
       return button;
-    }));
+    }
+    label(name, count) { return name + ' (' + count.toLocaleString('pl') + ')'; }
+  }
+  // Skille: klasa postaci, a dla reszty efekty, NPC i inne.
+  class ClassFilter extends RowFilter {
+    keyOf(row) { return classOf(row.key); }
+    options() {
+      return [...Object.entries(CLASSES).map(([id, name]) => [id, id === 'COMMON' ? 'Wspólne' : '⚔ ' + name]), ...Object.entries(CLASS_EXTRA)];
+    }
+    render(box, rows) {
+      const counts = this.count(rows);
+      box.replaceChildren(this.chip('', 'Wszystkie klasy'),
+        ...this.options().filter(([id]) => counts.has(id)).map(([id, name]) => this.chip(id, this.label(name, counts.get(id)))));
+    }
+  }
+  // Dialogi: postać, która mówi. Najczęstsze jako przyciski, resztę w liście.
+  class SpeakerFilter extends RowFilter {
+    top = 12;
+    keyOf(row) { return speakerOf(row); }
+    render(box, rows) {
+      const counts = this.count(rows);
+      const named = [...counts].filter(([name]) => name !== NOBODY).sort((a, b) => b[1] - a[1]);
+      const top = named.slice(0, this.top), rest = named.slice(this.top).sort((a, b) => a[0].localeCompare(b[0], 'pl'));
+      const nodes = [this.chip('', 'Wszystkie postacie'), ...top.map(([name, count]) => this.chip(name, '💬 ' + this.label(name, count)))];
+      if (rest.length) {
+        const select = el('select', { className: rest.some(([name]) => name === klass) ? 'on' : '' }, [
+          el('option', { value: '', textContent: 'Więcej postaci (' + rest.length + ')…' }),
+          ...rest.map(([name, count]) => el('option', { value: name, textContent: this.label(name, count), selected: name === klass })),
+        ]);
+        select.onchange = () => this.pick(select.value);
+        nodes.push(select);
+      }
+      if (counts.has(NOBODY)) nodes.push(this.chip(NOBODY, this.label('Nie wiadomo, kto mówi', counts.get(NOBODY))));
+      box.replaceChildren(...nodes);
+    }
+  }
+  const NO_FILTER = new NoFilter();
+  const FILTERS = { 'skille': new ClassFilter(), 'dialogi-cutscenki': new SpeakerFilter() };
+  const filterOf = (slug) => FILTERS[slug] || NO_FILTER;
+  const inClass = (row) => !klass || filterOf(current).keyOf(row) === klass;
+  function renderClasses() {
+    const box = $('#classes'), rowFilter = filterOf(current);
+    box.hidden = !rowFilter.shown;
+    if (box.hidden) { klass = ''; return; }
+    rowFilter.render(box, loaded.get(current).rows);
   }
 
   // Przeskakiwanie po całych questach (cutscenkach, skillach): pasek na dole i Alt+strzałki.
@@ -854,8 +1127,7 @@
         const speakers = [...new Set(rows.map(speakerOf))];
         content.replaceChildren(...rows.slice(0, visible).map((row) => {
           const who = speakerOf(row);
-          const notes = readNotes(valueOf(row).uw), sex = notes.who || notes.known;
-          const sign = { 'kobieta': ' ♀ kobieta', 'mężczyzna': ' ♂ mężczyzna' }[sex] || ' ? płeć nieznana';
+          const sex = genderOfRow(row), sign = ' ' + sex.sign + ' ' + (sex.id || 'płeć nieznana');
           return el('div', { className: 'bubble' + (speakers.indexOf(who) % 2 ? ' right' : '') }, [
             el('div', { className: 'bubble-head' }, [
               el('b', { textContent: who === NOBODY ? '???' : who }),
@@ -876,8 +1148,11 @@
         }));
       }
     }
+    const names = place.kind.speakers(rows);
+    const refresh = () => { const top = content.scrollTop; draw(); content.scrollTop = top; };
     previewDialog.replaceChildren(
       el('h2', { textContent: place.kind.previewTitle(place) }),
+      ...(names.length ? [castBar(place.kind.castLabel, names, () => { castChanged(); refresh(); })] : []),
       content,
       el('div', { className: 'preview-buttons' }, [...(scene ? [again, all] : []), language,
         button('Zamknij', () => { if (mayLeave()) previewDialog.close(); }), ...(scene ? [next] : [])]),
@@ -908,7 +1183,7 @@
     };
     renderSeasonSelect();
     renderClasses();
-    matches = data.rows.filter((row) => inClass(row) && tests[filter](row) && inSeason(row, season) && inGender(valueOf(row).uw, gender) && (!needle
+    matches = data.rows.filter((row) => inClass(row) && tests[filter](row) && inSeason(row, season) && inGender(row, gender) && (!needle
       || row.key.toLocaleLowerCase('pl').includes(needle)
       || row.en.toLocaleLowerCase('pl').includes(needle)
       || valueOf(row).pl.toLocaleLowerCase('pl').includes(needle))).sort(byPlace);
@@ -977,15 +1252,14 @@
     }
     function showTags() {
       const notes = readNotes(valueOf(row).uw), found = [];
-      const look = { 'kobieta': ['f', '♀'], 'mężczyzna': ['m', '♂'] };
       const tag = (kind, text) => found.push(el('span', { className: 'tag ' + kind, textContent: text }));
       if (notes.name) {
-        const [kind, sign] = look[notes.known] || ['u', '?'];
-        tag(kind, sign + ' Mówi: ' + notes.name + ' — ' + (notes.known || 'płeć nieznana'));
+        const speaker = cast.canonical(notes.name), sex = speakerGender(speaker, notes.known);
+        tag(sex.kind, sex.sign + ' Mówi: ' + speaker + ' — ' + (sex.id || 'płeć nieznana') + (cast.isMine(speaker) ? ' (Twoja zmiana)' : ''));
       } else if (notes.auto) tag('comment', notes.auto);
       if (notes.who) {
-        const [kind, sign] = look[notes.who] || ['u', '?'];
-        tag(kind, sign + ' Według tłumaczy: ' + notes.who);
+        const own = Gender.of(notes.who) || Gender.of('');
+        tag(own.kind, own.sign + ' Według tłumaczy: ' + notes.who);
       }
       if (notes.form) tag('form', 'Forma: ' + notes.form);
       if (notes.comment) tag('comment', '💬 ' + notes.comment);
@@ -1129,7 +1403,36 @@
     addScreens(images);
   });
 
-  function oneClickForm(changes) {
+  // Rodzaj wysyłki: własny adres u pośrednika, własne dane i własny sposób oznaczania „wysłane”.
+  class Submission {
+    constructor(items) { this.items = items; }
+    get size() { return this.items.length; }
+    unsent() { return this.items; }
+    body(part) { return { items: part }; }
+    markSent() {}
+  }
+  class TextSubmission extends Submission {
+    endpoint = '/poprawki';
+    perSend = PER_SEND;
+    unsent() { return this.items.filter((change) => !isWaiting(edits[change.key])); }
+    body(part) { return { changes: part }; }
+    markSent(part, number) {
+      for (const change of part) {
+        const edit = edits[change.key];
+        if (edit) edit.sent = { pr: number, at: Date.now(), pl: change.pl, uw: change.uw };
+      }
+    }
+  }
+  class CastSubmission extends Submission {
+    endpoint = '/postacie';
+    perSend = 200; // LIMITS.characters w edytor-serwer/server.js
+    unsent() { return this.items.filter(({ name }) => cast.mine[name] && !cast.isWaiting(cast.mine[name])); }
+    body(part) { return { postacie: part }; }
+    markSent(part, number) { cast.markSent(part, number); }
+  }
+
+  function oneClickForm(submissions) {
+    const total = submissions.reduce((sum, submission) => sum + submission.size, 0);
     const screens = [];
     let nickValue = '';
     try { nickValue = localStorage.getItem('aion2pl.nick') || ''; } catch { /* bez zapamiętanego nicku */ }
@@ -1141,7 +1444,7 @@
     const picker = el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true });
     const pick = el('button', { type: 'button', textContent: 'Wybierz plik' });
     const status = el('div', { className: 'warning', role: 'status' });
-    const submit = el('button', { type: 'button', className: 'primary', textContent: 'Wyślij do Kashello (' + changes.length + ')' });
+    const submit = el('button', { type: 'button', className: 'primary', textContent: 'Wyślij do Kashello (' + total + ')' });
     function draw() {
       thumbs.replaceChildren(...screens.map((data, index) => {
         const remove = el('button', { type: 'button', textContent: 'Usuń' });
@@ -1171,33 +1474,49 @@
       if (nick.value.trim().length < 2) { status.textContent = 'Wpisz nick.'; nick.focus(); return; }
       try { localStorage.setItem('aion2pl.nick', nick.value.trim()); } catch { /* trudno */ }
       submit.disabled = true;
-      status.textContent = 'Wysyłam…';
+      // Serwer przyjmuje najwyżej PER_SEND poprawek naraz, więc większa wysyłka idzie w kilku częściach,
+      // każda jako osobny pull request. Po przerwie „Wyślij” wysyła tylko to, co jeszcze nie poszło.
+      // Każdy rodzaj wysyłki idzie na swój adres, a duża wysyłka w kilku częściach, każda jako osobny pull request.
+      const parts = submissions.flatMap((submission) => {
+        const unsent = submission.unsent(), pieces = [];
+        for (let at = 0; at < unsent.length; at += submission.perSend) pieces.push({ submission, part: unsent.slice(at, at + submission.perSend) });
+        return pieces;
+      });
+      const links = [];
       try {
-        const response = await fetch(SENDER + '/poprawki', {
-          method: 'POST', signal: AbortSignal.timeout(90000), headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nick: nick.value, why: why.value, strona: trap.value, changes, screens: screens.map((data) => data.split(',')[1]) }),
-        });
-        const answer = await response.json();
-        if (!response.ok) throw new Error(answer.error || 'Nie udało się wysłać.');
-        addScreens = null;
-        if (answer.number) {
-          for (const change of changes) {
-            const edit = edits[change.key];
-            if (edit) edit.sent = { pr: answer.number, at: Date.now(), pl: change.pl, uw: change.uw };
+        for (const [index, { submission, part }] of parts.entries()) {
+          status.textContent = parts.length > 1 ? 'Wysyłam część ' + (index + 1) + ' z ' + parts.length + '…' : 'Wysyłam…';
+          const response = await fetch(SENDER + submission.endpoint, {
+            method: 'POST', signal: AbortSignal.timeout(90000), headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nick: nick.value, why: why.value, strona: trap.value, ...submission.body(part),
+                                   screens: index ? [] : screens.map((data) => data.split(',')[1]) }),
+          });
+          const answer = await response.json();
+          if (!response.ok) throw new Error(answer.error || 'Nie udało się wysłać.');
+          screens.length = 0; // screeny idą tylko z pierwszą częścią
+          if (answer.number) {
+            submission.markSent(part, answer.number);
+            persist();
           }
-          persist();
-          updateCounters();
-          applyFilters();
-          loadTaken();
+          links.push(answer.url);
         }
+        addScreens = null;
         form.replaceWith(el('div', { className: 'done-box' }, [
           el('p', { textContent: '✅ Wysłane, dzięki! Poprawki czekają, aż Kashello je przejrzy.' }),
-          el('a', { href: answer.url, target: '_blank', rel: 'noopener', textContent: 'Zobacz swoją wysyłkę' }),
+          ...links.map((url, index) => el('a', { href: url, target: '_blank', rel: 'noopener',
+            textContent: links.length > 1 ? 'Zobacz wysyłkę ' + (index + 1) + ' z ' + links.length : 'Zobacz swoją wysyłkę' })),
         ]));
       } catch (error) {
         submit.disabled = false;
-        status.textContent = error instanceof TypeError || error.name === 'TimeoutError'
+        draw();
+        const reason = error instanceof TypeError || error.name === 'TimeoutError'
           ? 'Brak odpowiedzi serwera. Spróbuj za chwilę albo użyj wysyłki ręcznej niżej.' : error.message;
+        status.textContent = (links.length ? 'Wysłano ' + links.length + ' z ' + parts.length + ' części. Kliknij „Wyślij”, żeby dosłać resztę. ' : '') + reason;
+      } finally {
+        updateCounters();
+        applyFilters();
+        castPanel.draw();
+        loadTaken();
       }
     };
     return form;
@@ -1236,6 +1555,7 @@
         changes.set(key, { pl: edit.pl, uw: edit.uw });
       }
 
+      const castItems = cast.available ? cast.pending() : [];
       const parts = [];
       if (problems.length) {
         parts.push(el('p', { className: 'warning', textContent: 'Te poprawki nie wejdą do wysyłki, dopóki ich nie poprawisz (' + problems.length + '):' }));
@@ -1252,11 +1572,11 @@
         };
         parts.push(el('p', { className: 'warning', textContent: 'Tych tekstów nie ma już na GitHubie: ' + orphans.join(', ') }), drop);
       }
-      if (!folders.size) {
+      if (!folders.size && !castItems.length) {
         parts.push(el('p', { textContent: 'Nie ma teraz żadnych poprawek gotowych do wysłania.' }));
       } else {
         parts.push(el('p', { textContent: 'Potrzebujesz darmowego konta GitHub. Każda kategoria to osobna wysyłka.' }));
-        if ([...folders.values()].some((files) => [...files.values()].some((changes) => [...changes]
+        if (castItems.length || [...folders.values()].some((files) => [...files.values()].some((changes) => [...changes]
             .some(([key, change]) => readNotes(change.uw).who !== readNotes(where.get(key).row.uw).who))))
           parts.push(el('p', { className: 'warning', textContent: '📸 Oznaczasz płeć postaci: dołącz screena z gry, na którym widać tę postać.' }));
       }
@@ -1287,16 +1607,37 @@
           ]),
         ]));
       }
-      if (folders.size) parts.push(el('p', { className: 'hint', textContent: 'Poprawki zostaną w „Moje zmiany”, dopóki nie zostaną przyjęte. Potem znikną stąd same.' }));
-      if (folders.size && await senderReady()) {
-        const changes = [];
-        for (const files of folders.values()) for (const keys of files.values()) for (const [key, change] of keys) {
-          const { row, slug } = where.get(key);
-          changes.push({ key, kat: slug, en: row.en, base: { pl: row.pl, uw: row.uw }, pl: change.pl, uw: change.uw });
+      if (castItems.length) {
+        const { text, bad } = Roster.apply(cast.text, new Map(castItems.map((item) => [item.name, { plec: item.plec, base: item.base }])));
+        if (bad.length) throw new Error('Lista postaci zmieniła się na GitHubie. Odśwież stronę.');
+        const download_ = el('button', { textContent: '⬇ postacie.csv' });
+        download_.onclick = () => download('postacie.csv', text);
+        parts.push(el('div', { className: 'folder' }, [
+          el('h3', { textContent: 'Płeć postaci: ' + castItems.length }),
+          el('ol', {}, [
+            el('li', {}, ['Pobierz plik:', el('div', { className: 'files' }, [download_]),
+              el('div', { className: 'warning', textContent: 'Nazwa musi zostać bez zmian.' })]),
+            el('li', {}, [el('a', { href: 'https://github.com/' + REPO + '/upload/' + BRANCH + '/postacie', target: '_blank', rel: 'noopener',
+                                    textContent: 'Otwórz stronę wysyłki na GitHubie' })]),
+            el('li', { textContent: 'Przeciągnij pobrany plik na tę stronę i kliknij „Propose changes”, a potem „Create pull request”.' }),
+          ]),
+        ]));
+      }
+      if (folders.size || castItems.length) parts.push(el('p', { className: 'hint', textContent: 'Poprawki zostaną w „Moje zmiany”, dopóki nie zostaną przyjęte. Potem znikną stąd same.' }));
+      if ((folders.size || castItems.length) && await senderReady()) {
+        const submissions = [];
+        if (folders.size) {
+          const changes = [];
+          for (const files of folders.values()) for (const keys of files.values()) for (const [key, change] of keys) {
+            const { row, slug } = where.get(key);
+            changes.push({ key, kat: slug, en: row.en, base: { pl: row.pl, uw: row.uw }, pl: change.pl, uw: change.uw });
+          }
+          submissions.push(new TextSubmission(changes));
         }
+        if (castItems.length) submissions.push(new CastSubmission(castItems));
         const manual = parts.filter((node) => node.classList?.contains('folder'));
         const rest = parts.filter((node) => !manual.includes(node) && !node.textContent.startsWith('Potrzebujesz darmowego konta'));
-        parts.splice(0, parts.length, ...rest, oneClickForm(changes),
+        parts.splice(0, parts.length, ...rest, oneClickForm(submissions),
           el('details', {}, [el('summary', { textContent: 'Wolisz wysłać ręcznie, z własnego konta GitHub?' }), ...manual]));
       }
       body.replaceChildren(...parts);
