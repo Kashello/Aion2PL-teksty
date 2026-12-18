@@ -71,8 +71,8 @@ CutsceneSubtitle_S1341_Chloris_02_cv_text,Sorry! But now we know we're not enemi
 CutsceneSubtitle_S1360_Atheron_04_cv_text,I shall devour what's left of AION!,"Pochłonę to, co zostało z AION-u!",Mówi: Atheron
 CutsceneSubtitle_S1372_Atheron_04_cv_text,Witness the power of a new era!,Oto potęga nowej ery!,Mówi: Atheron
 CutsceneSubtitle_S2050_Ulgorn_04_cv_text,What did you do with the Fafnite?,Co zrobiliście z fafnitem?,Mówi: Ulgorn (mężczyzna)
-CutsceneSubtitle_QM1001_DawnM_02_01_cv_text,A long time ago. It was a paradise before those Balaur bastards showed up.,"To było dawno temu. To był raj, zanim pojawiły się te przeklęte Balaury.",Mówi: DawnM_02
-CutsceneSubtitle_S1400_Shulak_2_01_cv_text,"So little, kru!","Taki malutki, kru!",Mówi: Shulak_2
+CutsceneSubtitle_QM1001_DawnM_02_01_cv_text,A long time ago. It was a paradise before those Balaur bastards showed up.,"To było dawno temu. To był raj, zanim pojawiły się te przeklęte Balaury.",Mówi: DawnM
+CutsceneSubtitle_S1400_Shulak_2_01_cv_text,"So little, kru!","Taki malutki, kru!",Mówi: Shulak
 CutsceneSubtitle_S1030_Luters_01_cv_text,We might never have found the Odylium without Perion.,Bez Periona być może nigdy nie znaleźlibyśmy Odylium.,Mówi: Luters
 CutsceneSubtitle_S2010_People_02_cv_text,Nemon!,Nemon!,Mówi: People
 CutsceneSubtitle_S1180_Kalid_02_cv_text,"Phernos, is that the key to the core?","Phernos, czy to klucz do rdzenia?",Mówi: Caelid (mężczyzna)
@@ -124,7 +124,7 @@ CutsceneSubtitle_QM1001_Kalid_05_cv_text,"I leave the establishment of the base 
 CutsceneSubtitle_S2190_Nemon_01_cv_text,Yes... Loud and clear.,Tak... Głośno i wyraźnie.,Mówi: Nemon (kobieta)
 CutsceneSubtitle_QM0001_Siel_05_cv_text,"Under their dominion, Daeva were ravaged mercilessly.",Pod ich panowaniem Daevy były bezlitośnie wyniszczane.,Mówi: Siel
 CutsceneSubtitle_QM0002_Light_10_cv_text,they made a desperate choice.,podjęli desperacką decyzję.,Mówi: Light
-CutsceneSubtitle_S1340_Lepharist_1_01_cv_text,I'll make an example of you.,Zrobię z ciebie przykład.,Mówi: Lepharist_1
+CutsceneSubtitle_S1340_Lepharist_1_01_cv_text,I'll make an example of you.,Zrobię z ciebie przykład.,Mówi: Lepharist
 CutsceneSubtitle_S2150_Renben_15_cv_text,Please. Promise me.,Proszę. Obiecaj mi.,Mówi: Renben
 CutsceneSubtitle_S2042_Nua_05_cv_text,I will kill you!,Zabiję cię!,Mówi: Nua
 CutsceneSubtitle_S9011_Kromede_03_cv_text,I said I'd wait.,"Mówiłam, że poczekam.",Mówi: Kromede (kobieta)
@@ -134,7 +134,7 @@ CutsceneSubtitle_S1271_Luters_02_cv_text,Good to go.,Można ruszać.,Mówi: Lute
 CutsceneSubtitle_S2173_Gerod_11_cv_text,You talk too much.,Za dużo mówisz.,Mówi: Gerod
 CutsceneSubtitle_S2245_Nemon_09_cv_text,I will reshape this world.,Odmienię ten świat.,Mówi: Nemon (kobieta)
 CutsceneSubtitle_S2093_Griscilla_02_cv_text,Ah...!,Ach...!,Mówi: Griscilla
-CutsceneSubtitle_S1278_PoetaDrakan_01_01_cv_text,Intruder!,Intruz!,Mówi: PoetaDrakan_01
+CutsceneSubtitle_S1278_PoetaDrakan_01_01_cv_text,Intruder!,Intruz!,Mówi: PoetaDrakan
 CutsceneSubtitle_QM1001_Kalid_04_cv_text,He is our last hope to cross the Bulwark.,On jest naszą ostatnią nadzieją na przekroczenie Bastionu.,Mówi: Caelid (mężczyzna)
 CutsceneSubtitle_S1180_Kalid_01_cv_text,Phernos!,Phernos!,Mówi: Caelid (mężczyzna)
 CutsceneSubtitle_S2040_Ulgorn_04_cv_text,Brok...,Brok...,Mówi: Ulgorn (mężczyzna)
@@ -241,7 +241,7 @@ CutsceneSubtitle_S2351_Kromede_01_cv_text,Valter...,Valter...,Mówi: Kromede (ko
 CutsceneSubtitle_S1081_Hitanie_01_cv_text,Is that a threat?,Czy to groźba?,Mówi: Hithanya (kobieta)
 CutsceneSubtitle_S1373_Atheron_02_cv_text,My new god was complete...,Mój nowy bóg był już gotowy...,Mówi: Atheron
 CutsceneSubtitle_S2371_Hebera_01_cv_text,There is no use resisting...,Opór na nic się nie zda...,Mówi: Hebera
-CutsceneSubtitle_S1400_Shulak_2_03_cv_text,Aaaah!,Aaaach!,Mówi: Shulak_2
+CutsceneSubtitle_S1400_Shulak_2_03_cv_text,Aaaah!,Aaaach!,Mówi: Shulak
 CutsceneSubtitle_S1041_Nania_01_cv_text,You're awake?,Nie śpisz?,Mówi: Nania (kobieta)
 CutsceneSubtitle_S1192_Kaisinel_03_cv_text,Face the true power of Kaisinel.,Staw czoła prawdziwej potędze Kaisinela.,Mówi: Kaisinel (mężczyzna)
 CutsceneSubtitle_S2230_Histan_03_cv_text,You... You're not... Destruction Archons...,Wy... Nie jesteście... Archontami Zniszczenia...,Mówi: Histan
@@ -278,7 +278,7 @@ CutsceneSubtitle_S1320_Pernos_01_cv_text,It has been too long.,Minęło zbyt wie
 CutsceneSubtitle_S2203_Nemon_03_cv_text,Let's go.,Chodźmy.,Mówi: Nemon (kobieta)
 CutsceneSubtitle_S2230_Histan_14_cv_text,beside Empyrean Lord Zikel.,"u boku Zikela, władcy Empyreum.",Mówi: Histan
 CutsceneSubtitle_S2244_Nemon_02_cv_text,Then please... Please give us the core.,"W takim razie proszę... Proszę, daj nam rdzeń.",Mówi: Nemon (kobieta)
-CutsceneSubtitle_S1441_pernos_02_cv_text,You would give us the Core without any trials?,Oddasz nam rdzeń bez żadnych prób?,Mówi: pernos
+CutsceneSubtitle_S1441_pernos_02_cv_text,You would give us the Core without any trials?,Oddasz nam rdzeń bez żadnych prób?,Mówi: Pernos
 CutsceneSubtitle_S2070_Nemon_05_cv_text,I won't hurt you.,Nie skrzywdzę cię.,Mówi: Nemon (kobieta)
 CutsceneSubtitle_S1360_Chloris_01_cv_text,No!,Nie!,Mówi: Chloris (kobieta)
 CutsceneSubtitle_S1023_Luters_04_cv_text,"Where there's life, there's hope, right?","Gdzie jest życie, tam jest nadzieja, prawda?",Mówi: Luters
@@ -511,7 +511,7 @@ CutsceneSubtitle_S2150_Renben_10_cv_text,I... must atone for my sins.,Muszę... 
 CutsceneSubtitle_S2173_Gerod_01_cv_text,Perfect.,Doskonale.,Mówi: Gerod
 CutsceneSubtitle_QM0004_Kalid_15_cv_text,Until the next dawn rises.,Aż do kolejnego świtu.,Mówi: Caelid (mężczyzna)
 CutsceneSubtitle_S1441_Yustiel_06_cv_text,Now I shall begin to fade away.,Teraz zacznę znikać.,Mówi: Yustiel
-CutsceneSubtitle_S1440_Kalid_01_cv_text,Stop that!,Przestań!,Mówi: Kalid
+CutsceneSubtitle_S1440_Kalid_01_cv_text,Stop that!,Przestań!,Mówi: Caelid (mężczyzna)
 CutsceneSubtitle_QM0005_Ulgorn_12_cv_text,Imagine losing all of your loved ones in a single day. That is why she seeks the Empyrean Lords' Cores.,"Wyobraź sobie, że w jeden dzień tracisz wszystkich bliskich. Właśnie dlatego szuka rdzeni władców Empyreum.",Mówi: Ulgorn (mężczyzna)
 CutsceneSubtitle_S1373_Atheron_01_cv_text,No... No!,Nie... Nie!,Mówi: Atheron
 CutsceneSubtitle_S2180_Snotra_01_cv_text,Look at the size of it!,Ależ to wielkie!,Mówi: Snotra (kobieta)
@@ -609,10 +609,10 @@ CutsceneSubtitle_QM0002_Light_05_cv_text,But with certain doom approaching...,Al
 CutsceneSubtitle_S1192_Kaisinel_02_cv_text,You who seek the core...,To ty szukasz rdzenia...,Mówi: Kaisinel (mężczyzna)
 CutsceneSubtitle_S2092_Griscilla_01_cv_text,The purifying light...,Oczyszczające światło...,Mówi: Griscilla
 CutsceneSubtitle_S2324_Nemon_03_cv_text,How did you know?,Skąd to wiesz?,Mówi: Nemon (kobieta)
-CutsceneSubtitle_S1400_Shulak_1_01_cv_text,"So little faith, kru!","Tak mało wiary, kru!",Mówi: Shulak_1
+CutsceneSubtitle_S1400_Shulak_1_01_cv_text,"So little faith, kru!","Tak mało wiary, kru!",Mówi: Shulak
 CutsceneSubtitle_QM0006_Chloris_10_cv_text,"For our world's sake, and my own.",dla dobra naszego świata i własnego.,Mówi: Chloris (kobieta)
 CutsceneSubtitle_S1120_Siel_04_cv_text,Witness the memories left behind,Ujrzyj pozostawione wspomnienia,Mówi: Siel
-CutsceneSubtitle_S1400_Shulak_1_04_cv_text,"Th-that was nothing, k-kru.","T-to nic takiego, k-kru.",Mówi: Shulak_1
+CutsceneSubtitle_S1400_Shulak_1_04_cv_text,"Th-that was nothing, k-kru.","T-to nic takiego, k-kru.",Mówi: Shulak
 CutsceneSubtitle_S2211_Nemon_01_cv_text,"Is this all you can do, Gerod?","Tylko na tyle cię stać, Gerod?",Mówi: Nemon (kobieta)
 CutsceneSubtitle_S2323_Stophe_01_cv_text,"Surrender, Kromede!","Poddaj się, Kromede!",Mówi: Stophe
 CutsceneSubtitle_S1024_DarkLeda_04_cv_text,Until the time is right...,Aż nadejdzie właściwy czas...,Mówi: DarkLeda
@@ -644,7 +644,7 @@ CutsceneSubtitle_S1131_Laceis_04_cv_text,I can finally return to the Spirit Tree
 CutsceneSubtitle_S1061_Kalid_01_cv_text,"Ah, it's you. Are you feeling better now?","Ach, to ty. Czujesz się już lepiej?",Mówi: Caelid (mężczyzna)
 CutsceneSubtitle_S1030_Kalid_02_cv_text,There must be an end to these tragedies.,Te tragedie muszą się wreszcie skończyć.,Mówi: Caelid (mężczyzna)
 CutsceneSubtitle_S1030_Luters_02_cv_text,Let that be his eulogy.,Niech to będzie jego mowa pogrzebowa.,Mówi: Luters
-CutsceneSubtitle_S1400_Shulak_1_03_cv_text,"We're gonna earn every coin, kru!","Zarobimy każdą monetę, kru!",Mówi: Shulak_1
+CutsceneSubtitle_S1400_Shulak_1_03_cv_text,"We're gonna earn every coin, kru!","Zarobimy każdą monetę, kru!",Mówi: Shulak
 CutsceneSubtitle_S2041_Nua_01_cv_text,"Hm, uninvited pests.","Hm, nieproszone szkodniki.",Mówi: Nua
 CutsceneSubtitle_S1114_Cochirun_09_cv_text,"Were you sent here to save me, Daeva?","Przysłano cię tutaj, żeby mnie uratować, Daevo?",Mówi: Kochi (mężczyzna)
 CutsceneSubtitle_S1022_Luters_03_cv_text,Be careful!,Uważaj!,Mówi: Luters
@@ -673,7 +673,7 @@ CutsceneSubtitle_S1152_Pernos_02_cv_text,"About Teina, condolences.","Co do Tein
 CutsceneSubtitle_S2273_Nemon_01_cv_text,...Still alive?,...Wciąż żyje?,Mówi: Nemon (kobieta)
 CutsceneSubtitle_S1193_Kaisinel_03_cv_text,And bring triumph to Elysea.,I przynieś triumf Elysei.,Mówi: Kaisinel (mężczyzna)
 CutsceneSubtitle_S2340_Asar_01_cv_text,It is time.,Nadeszła pora.,Mówi: Asar
-CutsceneSubtitle_S1400_Shulak_2_02_cv_text,Noth... Nothing?,N-nic?,Mówi: Shulak_2
+CutsceneSubtitle_S1400_Shulak_2_02_cv_text,Noth... Nothing?,N-nic?,Mówi: Shulak
 CutsceneSubtitle_S2171_Ulgorn_01_cv_text,A Guardian Archon?,Archont Strażników?,Mówi: Ulgorn (mężczyzna)
 CutsceneSubtitle_S1092_Leda_02_cv_text,Teina!,Teina!,Mówi: Reda (kobieta)
 CutsceneSubtitle_QM0003_Ashar_02_cv_text,The fragments of the tower scattered far and wide.,Fragmenty wieży rozproszyły się na wszystkie strony.,Mówi: Ashar
@@ -745,12 +745,12 @@ CutsceneSubtitle_S1280_Hitanie_01_cv_text,So you made it out.,A więc udało ci 
 CutsceneSubtitle_S2241_Zikel_03_cv_text,Were you sent by Fafnir?,Przysłał cię Fafnir?,Mówi: Zikel
 CutsceneSubtitle_S2143_Nemon_02_cv_text,Answer me!,Odpowiadaj!,Mówi: Nemon (kobieta)
 CutsceneSubtitle_S2101_Urd_01_cv_text,"Hystan, high priest of Zikel.","Hystan, arcykapłan Zikela.",Mówi: Urd (kobieta)
-CutsceneSubtitle_QM1001_DawnM_01_01_cv_text,Have you been to Poeta?,Czy zdarzyło ci się być w Poecie?,Mówi: DawnM_01
+CutsceneSubtitle_QM1001_DawnM_01_01_cv_text,Have you been to Poeta?,Czy zdarzyło ci się być w Poecie?,Mówi: DawnM
 CutsceneSubtitle_S1191_Pernos_05_cv_text,Then let us begin.,A więc zaczynajmy.,Mówi: Pernos
 CutsceneSubtitle_S1441_Yustiel_01_cv_text,... I have dreamed a very long dream.,... Śnił mi się bardzo długi sen.,Mówi: Yustiel
 CutsceneSubtitle_S2045_Tasion_19_cv_text,My lady.,Moja pani.,Mówi: Tasion
 CutsceneSubtitle_S2150_Renben_12_cv_text,and burn down Moslan Forest.,i spalił las Moslan.,Mówi: Renben
-CutsceneSubtitle_S1400_Shulak_1_05_cv_text,"Save me, kru!","Ratuj mnie, kru!",Mówi: Shulak_1
+CutsceneSubtitle_S1400_Shulak_1_05_cv_text,"Save me, kru!","Ratuj mnie, kru!",Mówi: Shulak
 CutsceneSubtitle_S2045_Tasion_01_cv_text,You finally came!,Nareszcie jesteś!,Mówi: Tasion
 CutsceneSubtitle_S1271_Hitanie_01_cv_text,Perion...,Perion...,Mówi: Hithanya (kobieta)
 CutsceneSubtitle_S2083_Nemon_03_cv_text,Shut up.,Zamknij się.,Mówi: Nemon (kobieta)
@@ -814,7 +814,7 @@ CutsceneSubtitle_S1312_Nania_01_cv_text,Captain! There's a survivor!,Kapitanie! 
 CutsceneSubtitle_S2241_Nemon_02_cv_text,We need your power to save Asmodae.,"Potrzebujemy twojej mocy, by ocalić Asmodae.",Mówi: Nemon (kobieta)
 CutsceneSubtitle_S1181_Kalid_01_cv_text,We need to leave! It's too dangerous!,Musimy się stąd wydostać! Jest zbyt niebezpiecznie!,Mówi: Caelid (mężczyzna)
 CutsceneSubtitle_S1271_Hitanie_02_cv_text,Ready.,Gotowa.,Mówi: Hithanya (kobieta)
-CutsceneSubtitle_S1441_pernos_03_cv_text,The time has come.,Nadszedł czas.,Mówi: pernos
+CutsceneSubtitle_S1441_pernos_03_cv_text,The time has come.,Nadszedł czas.,Mówi: Pernos
 CutsceneSubtitle_S2340_Sigebert_04_cv_text,No!,Nie!,Mówi: Sigebert
 CutsceneSubtitle_S1152_Leda_04_cv_text,She will never abandon me. Unlike you.,Ona nigdy mnie nie porzuci. W przeciwieństwie do ciebie.,Mówi: Reda (kobieta)
 CutsceneSubtitle_S1441_Iagosh_02_cv_text,Ishtar...,Ishtar...,Mówi: Iagosh
@@ -862,15 +862,15 @@ CutsceneSubtitle_S2143_Nemon_03_cv_text,We're almost out of time!,Kończy nam si
 CutsceneSubtitle_S2373_Sigebert_07_cv_text,And yet... am I to return to AION once more?,A jednak... czy mam znów powrócić do AION-u?,Mówi: Sigebert
 CutsceneSubtitle_S2212_Gerod_02_cv_text,Is this the price I pay... for desiring you?,"Czy to cena, jaką płacę... za to, że cię pragnę?",Mówi: Gerod
 CutsceneSubtitle_QM0007_Kromede_13_cv_text,with which the world may yet be saved.,dzięki któremu świat może jeszcze zostać ocalony.,Mówi: Kromede (kobieta)
-CutsceneSubtitle_S1441_pernos_04_cv_text,Elysium is our next stop...,Naszym następnym przystankiem jest Elysium...,Mówi: pernos
+CutsceneSubtitle_S1441_pernos_04_cv_text,Elysium is our next stop...,Naszym następnym przystankiem jest Elysium...,Mówi: Pernos
 CutsceneSubtitle_S2173_Ulgorn_03_cv_text,"You betrayed the Daeva, you filthy parasite!","Zdradziłeś Daevy, ty parszywy pasożycie!",Mówi: Ulgorn (mężczyzna)
-CutsceneSubtitle_S1441_pernos_01_cv_text,"O Yustiel, we have come to ask for the Core of Life.","O, Yustiel, przybyliśmy prosić o rdzeń Życia.",Mówi: pernos
+CutsceneSubtitle_S1441_pernos_01_cv_text,"O Yustiel, we have come to ask for the Core of Life.","O, Yustiel, przybyliśmy prosić o rdzeń Życia.",Mówi: Pernos
 CutsceneSubtitle_S2045_Tasion_04_cv_text,Are you pleased to see me?,"Cieszysz się, że mnie widzisz?",Mówi: Tasion
 CutsceneSubtitle_S2150_Nemon_01_cv_text,Are you... a Destruction Archon?,Czy ty... jesteś Archontem Zniszczenia?,Mówi: Nemon (kobieta)
 CutsceneSubtitle_QM0006_Chloris_03_cv_text,"In her absence, the Fountain of Life soon dried up.",Podczas jej nieobecności Źródło Życia wkrótce wyschło.,Mówi: Chloris (kobieta)
 CutsceneSubtitle_S2144_Nemon_03_cv_text,There's still something more you can do for the high priest. You can help him.,Wciąż możesz zrobić coś więcej dla arcykapłana. Możesz mu pomóc.,Mówi: Nemon (kobieta)
 CutsceneSubtitle_S1060_Leda_08_cv_text,But why...,Ale dlaczego...,Mówi: Reda (kobieta)
-CutsceneSubtitle_S1340_Lepharist_2_01_cv_text,"Shut it, or we'll kill you first.","Zamknij się, bo inaczej zabijemy cię w pierwszej kolejności.",Mówi: Lepharist_2
+CutsceneSubtitle_S1340_Lepharist_2_01_cv_text,"Shut it, or we'll kill you first.","Zamknij się, bo inaczej zabijemy cię w pierwszej kolejności.",Mówi: Lepharist
 CutsceneSubtitle_S2272_Hugo_06_cv_text,Because... you're a Daeva...,Bo... jesteś Daevą...,Mówi: Hugo
 CutsceneSubtitle_S9011_Kromede_01_cv_text,Robstin? Are you finally here?,Robstin? W końcu jesteś?,Mówi: Kromede (kobieta)
 CutsceneSubtitle_S2323_Kromede_01_cv_text,Shit...,Cholera...,Mówi: Kromede (kobieta)
@@ -1026,10 +1026,10 @@ CutsceneSubtitle_S2045_Tasion_12_cv_text,"Haha, I believe our noble lady has a q
 CutsceneSubtitle_S2093_Griscilla_01_cv_text,Please... This time...,Proszę... Tym razem...,Mówi: Griscilla
 CutsceneSubtitle_S2350_Kromede_02_cv_text,I will have you again!,Jeszcze cię dopadnę!,Mówi: Kromede (kobieta)
 CutsceneSubtitle_S2381_Markutan_06_cv_text,Can you bear the Core of Fate?,Czy zdołasz udźwignąć rdzeń Losu?,Mówi: Markutan
-CutsceneSubtitle_S1340_Lepharist_3_01_cv_text,Oh? Who's this?,O? Kto to?,Mówi: Lepharist_3
+CutsceneSubtitle_S1340_Lepharist_3_01_cv_text,Oh? Who's this?,O? Kto to?,Mówi: Lepharist
 CutsceneSubtitle_S2323_Stophe_02_cv_text,Another of Kromede's servants?,Kolejny sługa Kromede?,Mówi: Stophe
 CutsceneSubtitle_S2230_Histan_12_cv_text,I wish to rest... within the Impetusium...,Chcę odpocząć... w Impetusium...,Mówi: Histan
-CutsceneSubtitle_S1400_Shulak_1_02_cv_text,Your kina!,Twoja Kina!,Mówi: Shulak_1
+CutsceneSubtitle_S1400_Shulak_1_02_cv_text,Your kina!,Twoja Kina!,Mówi: Shulak
 CutsceneSubtitle_S1023_Luters_05_cv_text,Perion...,Perion...,Mówi: Luters
 CutsceneSubtitle_S1191_Pernos_04_cv_text,We are here on behalf of the high priestess.,Przybywamy tu w imieniu arcykapłanki.,Mówi: Pernos
 CutsceneSubtitle_S2024_Hiladr_01_cv_text,Giselle... is not... a Karas...,Giselle... nie jest... Karasem...,Mówi: Hiladr
